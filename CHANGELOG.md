@@ -5,6 +5,34 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/
 
 ---
 
+## [v3.9.32] - 2026-11-28
+
+### 💳 Adaptación de Stripe a 4 Payment Links + Webhook sin `sk_live_`
+- **Frontend Checkout (`js/payments.js`, `js/i18n.js`):**
+  - Agregado `PAYMENTS_CONFIG.stripePaymentLinks` para mapear los 4 enlaces directos de Stripe (`month`, `quarter`, `semester`, `year`).
+  - `handleStripeCheckout()` redirige al Payment Link del plan seleccionado adjuntando `client_reference_id` (UUID del usuario) y `prefilled_email`, eliminando la dependencia de cupones automáticos y `create-stripe-checkout`.
+  - Actualizados textos y traducciones ES/EN para reflejar que **1 Mes** es suscripción mensual recurrente (`$20` 1er mes → `$25/mes`) y **3, 6 y 12 Meses** son pagos únicos sin renovación automática.
+- **Webhook Stripe (`supabase/functions/stripe-webhook/index.ts`):**
+  - Implementada verificación nativa HMAC-SHA256 (`verifyStripeWebhookSignature`) usando solo `STRIPE_WEBHOOK_SECRET` (`whsec_...`), sin requerir `STRIPE_SECRET_KEY`.
+  - Soporte completo para `checkout.session.completed` en modo `subscription` (1M) y `payment` (3M/6M/12M pago único), detectando el plan por `STRIPE_LINK_*` o `amount_total` y sumando días de trial restantes.
+
+---
+
+## [v3.9.31] - 2026-11-28
+
+### 🎬 Kit Evergreen de Instagram, Animaciones Remotion (Intro/Outro) y Pipeline Cloud Colab T4
+- **Guion Promocional Evergreen y Copy de Instagram (`content/deliverables/copies/promo_evergreen_instagram_kit.md`):**
+  - Diseñado guion completo atemporal (evergreen) en español para formato **9:16 Vertical Reels (`1080×1920`, `30 fps`, `60 segundos`: 4s Intro + 50s Cuerpo + 6s Outro)** con compatibilidad de cuadrícula `4:5` y política estricta de **Marca Blanca** (sin menciones a firmas de fondeo de terceros ni ofertas temporales).
+  - Aborda dolores reales de traders en cuentas de fondeo y cuentas reales, presentando los cuatro pilares de AsTrade (**Control de Drawdown y Reglas Prop Firm en vivo**, **Calculadora de Lotaje Profesional `< 2s`**, **Bitácora / Trade Journal Analytics** y **Laboratorio de Backtesting Pro**), junto con descripción lista para publicar, CTAs hacia `astradehub.com` (**7 días gratis · $0 hoy**) y bloques de hashtags segmentados por alcance y nicho.
+- **Arquitectura de Animación de Logo en Remotion v4 (`remotion/`):**
+  - Creado workspace modular TypeScript/React en `remotion/` (`package.json`, `tsconfig.json`, `remotion.config.ts`, `src/Root.tsx`, `src/theme.ts`, `public/logo/astrade-mark.svg`) con estándar **Zero-Blur** (`#0b0f19`, `#10b981`, `#34d399`).
+  - Implementados `CyberGridBackground.tsx` y `AsTradeLogoMark.tsx` con la geometría vectorial canónica de 2 trazos de `assets/logo/astrade-mark.svg` y animaciones 100% deterministas basadas en `useCurrentFrame()`, `spring()` e `interpolate()` con `clamp`.
+  - Registradas las composiciones verticales `AsTradeIntro` (`120 frames`, 4.0s) y `AsTradeOutro` (`180 frames`, 6.0s) en `1080×1920` a `30 fps`.
+- **Pipeline de Renderizado 100% Cloud en Google Colab GPU T4 (`scripts/cloud/`):**
+  - Añadidos `package_remotion_intro_outro_bundle.py`, `remote_runner_remotion_intro_outro.py` y `run_colab_render_remotion_intro_outro.py` para empaquetar código fuente ligero (`< 10 MB`), instalar Node 20 LTS, dependencias de Chromium y Remotion en Google Colab vía `colab.exe`, verificar `tsc --noEmit`, y renderizar los MP4 y fotogramas de auditoría sin carga de cómputo en local.
+
+---
+
 ## [v3.9.30] - 2026-11-27
 
 ### 📱 Corrección de Nombre PWA en Android ("astrade-mark" → "AsTrade") e Íconos en Raíz

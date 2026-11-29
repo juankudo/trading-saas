@@ -22,6 +22,14 @@ function getEdgeFunctionsBase() {
 const PAYMENTS_CONFIG = {
     mode: 'live',
 
+    // Enlaces de pago de Stripe (Payment Links) generados en modo LIVE
+    stripePaymentLinks: {
+        month: 'https://buy.stripe.com/6oUdRaeWW3Ope98dDw2VG00?prefilled_promo_code=PRIMERMES',
+        quarter: 'https://buy.stripe.com/00w28scOO2Kl5CCdDw2VG01',
+        semester: 'https://buy.stripe.com/8x2aEYg10et3ghg9ng2VG02',
+        year: 'https://buy.stripe.com/eVq7sM7uubgR3uu1UO2VG03'
+    },
+
     pricing: {
         month: {
             promoPrice: 20,
@@ -50,8 +58,8 @@ const PAYMENTS_CONFIG = {
             periodText: 'por 3 Meses',
             descKey: 'checkout.quarter_desc',
             regularDescKey: 'checkout.quarter_regular_desc',
-            desc: 'Black Friday (-20% pack inicial): $56 USD hoy ($18.67/mes). Luego continúa a $25 USD/mes.',
-            regularDesc: 'Pack inicial de 3 meses por $70 USD ($23.33/mes). Luego continúa a $25 USD/mes.'
+            desc: 'Black Friday (-20%): $56 USD hoy ($18.67/mes). Pago único de 3 meses.',
+            regularDesc: 'Pack de 3 meses por $70 USD ($23.33/mes). Pago único sin renovación automática.'
         },
         semester: {
             promoPrice: 108,
@@ -65,8 +73,8 @@ const PAYMENTS_CONFIG = {
             periodText: 'por 6 Meses',
             descKey: 'checkout.semester_desc',
             regularDescKey: 'checkout.semester_regular_desc',
-            desc: 'Black Friday (-20% pack inicial): $108 USD hoy ($18.00/mes). Luego continúa a $25 USD/mes.',
-            regularDesc: 'Pack inicial de 6 meses por $135 USD ($22.50/mes). Luego continúa a $25 USD/mes.'
+            desc: 'Black Friday (-20%): $108 USD hoy ($18.00/mes). Pago único de 6 meses.',
+            regularDesc: 'Pack de 6 meses por $135 USD ($22.50/mes). Pago único sin renovación automática.'
         },
         year: {
             promoPrice: 200,
@@ -80,8 +88,8 @@ const PAYMENTS_CONFIG = {
             periodText: 'por 12 Meses',
             descKey: 'checkout.year_desc',
             regularDescKey: 'checkout.year_regular_desc',
-            desc: 'Black Friday (-20% pack inicial): $200 USD hoy ($16.67/mes). Luego continúa a $25 USD/mes.',
-            regularDesc: 'Pack inicial de 12 meses por $250 USD ($20.83/mes). Luego continúa a $25 USD/mes.'
+            desc: 'Black Friday (-20%): $200 USD hoy ($16.67/mes). Pago único de 12 meses.',
+            regularDesc: 'Pack de 12 meses por $250 USD ($20.83/mes). Pago único sin renovación automática.'
         }
     }
 };
@@ -540,8 +548,8 @@ function updateCheckoutPricingDisplay() {
                     : 'Serás redirigido a Stripe seguro para activar tu suscripción mensual recurrente de $25 USD/mes.');
         } else {
             const baseText = (typeof window.t === 'function')
-                ? window.t('checkout.card_redirect_pack', 'Serás redirigido a Stripe seguro para abonar ${0} USD por tu pack inicial ({1}). Al finalizar tu período inicial, tu membresía continúa automáticamente a $25 USD/mes.')
-                : 'Serás redirigido a Stripe seguro para abonar ${0} USD por tu pack inicial ({1}). Al finalizar tu período inicial, tu membresía continúa automáticamente a $25 USD/mes.';
+                ? window.t('checkout.card_redirect_pack', 'Serás redirigido a Stripe seguro para abonar ${0} USD ({1}). Pago único sin renovación automática.')
+                : 'Serás redirigido a Stripe seguro para abonar ${0} USD ({1}). Pago único sin renovación automática.';
             recurringNoteEl.textContent = baseText.replace('{0}', effectivePrice).replace('{1}', periodText);
         }
     }
@@ -705,19 +713,61 @@ async function startHostedCheckout({ endpoint, btnId, loadingKey, defaultLoading
 }
 
 /**
- * Procesa el pago con Tarjeta via Supabase Edge Function -> Stripe Checkout Session
+ * Procesa el pago con Tarjeta via Stripe Payment Links (1M recurrente / 3M-6M-12M pago único)
  */
-function handleStripeCheckout() {
-    return startHostedCheckout({
-        endpoint: 'create-stripe-checkout',
-        btnId: 'btn-stripe-checkout-submit',
-        loadingKey: 'checkout.loading_stripe',
-        defaultLoading: 'Conectando con Stripe...',
-        errorBoxId: 'checkout-stripe-error',
-        urlField: 'url',
-        notConfiguredKey: 'checkout.gateway_not_ready',
-        notConfiguredFallback: 'La pasarela Stripe está pendiente de activación de credenciales Live en el servidor.'
-    });
+async function handleStripeCheckout() {
+    const errorBoxId = 'checkout-stripe-error';
+    const btnId = 'btn-stripe-checkout-submit';
+    setCheckoutDrawerError(errorBoxId, '');
+
+    const rawLink = (PAYMENTS_CONFIG.stripePaymentLinks && PAYMENTS_CONFIG.stripePaymentLinks[selectedCheckoutPeriod] || '').trim();
+    if (!rawLink) {
+        const msg = (typeof window.t === 'function')
+            ? window.t('checkout.gateway_not_ready', 'La pasarela Stripe está pendiente de activación de enlaces de pago Live.')
+            : 'La pasarela Stripe está pendiente de activación de enlaces de pago Live.';
+        setCheckoutDrawerError(errorBoxId, msg);
+        if (typeof showToast === 'function') showToast(msg, false);
+        return;
+    }
+
+    const loadingText = (typeof window.t === 'function')
+        ? window.t('checkout.loading_stripe', 'Conectando con Stripe...')
+        : 'Conectando con Stripe...';
+    setCheckoutBtnLoading(btnId, true, loadingText);
+
+    try {
+        let user = (typeof getCurrentUser === 'function') ? getCurrentUser() : null;
+        if ((!user || !user.id) && typeof getSupabase === 'function') {
+            const sb = getSupabase();
+            if (sb && sb.auth) {
+                const { data } = await sb.auth.getUser();
+                if (data && data.user) user = data.user;
+            }
+        }
+
+        if (!user || !user.id) {
+            const reloginMsg = (typeof window.t === 'function')
+                ? window.t('checkout.relogin_required', 'Tu sesión expiró. Inicia sesión nuevamente para continuar al pago.')
+                : 'Tu sesión expiró. Inicia sesión nuevamente para continuar al pago.';
+            setCheckoutDrawerError(errorBoxId, reloginMsg);
+            if (typeof showToast === 'function') showToast(reloginMsg, false);
+            return;
+        }
+
+        const targetUrl = new URL(rawLink);
+        targetUrl.searchParams.set('client_reference_id', user.id);
+        if (user.email) {
+            targetUrl.searchParams.set('prefilled_email', user.email);
+        }
+
+        window.location.assign(targetUrl.toString());
+    } catch (err) {
+        const netMsg = (err && err.message) ? err.message : 'Error preparando el enlace de pago de Stripe.';
+        setCheckoutDrawerError(errorBoxId, netMsg);
+        if (typeof showToast === 'function') showToast(netMsg, false);
+    } finally {
+        setCheckoutBtnLoading(btnId, false);
+    }
 }
 
 /**

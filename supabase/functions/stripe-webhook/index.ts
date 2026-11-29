@@ -2,39 +2,118 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import Stripe from "npm:stripe@17.7.0";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import {
-  computeRemainingTrialDays,
+  computeExtendedPeriodEndIso,
   isPlanInterval,
   PLAN_CATALOG,
+  type PlanInterval,
 } from "../_shared/pricing.ts";
 
-const cryptoProvider = Stripe.createSubtleCryptoProvider();
+function timingSafeEqualHex(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
+/**
+ * Verifies Stripe webhook signature (`t=...,v1=...`) directly with Web Crypto HMAC-SHA256
+ * so the webhook works with only STRIPE_WEBHOOK_SECRET (even without STRIPE_SECRET_KEY).
+ */
+async function verifyStripeWebhookSignature(
+  rawBody: string,
+  sigHeader: string,
+  webhookSecret: string
+): Promise<boolean> {
+  let timestamp = "";
+  const signatures: string[] = [];
+
+  for (const part of sigHeader.split(",")) {
+    const [k, v] = part.split("=");
+    if (!k || !v) continue;
+    const key = k.trim();
+    const val = v.trim();
+    if (key === "t") timestamp = val;
+    if (key === "v1") signatures.push(val.toLowerCase());
+  }
+
+  if (!timestamp || signatures.length === 0) return false;
+
+  const tsNum = Number(timestamp);
+  if (!Number.isFinite(tsNum) || Math.abs(Date.now() / 1000 - tsNum) > 300) {
+    return false;
+  }
+
+  const signedPayload = `${timestamp}.${rawBody}`;
+  const cryptoKey = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(webhookSecret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const mac = await crypto.subtle.sign(
+    "HMAC",
+    cryptoKey,
+    new TextEncoder().encode(signedPayload)
+  );
+  const expectedHex = Array.from(new Uint8Array(mac))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+
+  return signatures.some((sig) => timingSafeEqualHex(sig, expectedHex));
+}
+
+function resolvePlanIntervalFromSession(session: Stripe.Checkout.Session): PlanInterval {
+  const linkId =
+    typeof session.payment_link === "string"
+      ? session.payment_link
+      : session.payment_link?.id ?? "";
+
+  if (linkId) {
+    if (linkId === Deno.env.get("STRIPE_LINK_YEAR")?.trim()) return "year";
+    if (linkId === Deno.env.get("STRIPE_LINK_SEMESTER")?.trim()) return "semester";
+    if (linkId === Deno.env.get("STRIPE_LINK_QUARTER")?.trim()) return "quarter";
+    if (linkId === Deno.env.get("STRIPE_LINK_MONTH")?.trim()) return "month";
+  }
+
+  const metaInterval = session.metadata?.plan_interval;
+  if (isPlanInterval(metaInterval)) return metaInterval;
+
+  if (session.mode === "subscription") return "month";
+
+  const amountCents = Number(session.amount_total ?? 0);
+  if (amountCents >= 18000) return "year";
+  if (amountCents >= 9500) return "semester";
+  if (amountCents >= 4500) return "quarter";
+  return "month";
+}
 
 Deno.serve(async (req: Request) => {
   if (req.method !== "POST") {
     return new Response("Method not allowed", { status: 405 });
   }
 
-  const stripeKey = Deno.env.get("STRIPE_SECRET_KEY")?.trim();
+  const stripeKey = Deno.env.get("STRIPE_SECRET_KEY")?.trim() || "";
   const webhookSecret = Deno.env.get("STRIPE_WEBHOOK_SECRET")?.trim();
   const signature = req.headers.get("stripe-signature");
 
-  if (!stripeKey || !webhookSecret || !signature) {
-    return new Response("Missing Stripe configuration or signature", { status: 400 });
+  if (!webhookSecret || !signature) {
+    return new Response("Missing Stripe webhook secret or signature", { status: 400 });
   }
-
-  const stripe = new Stripe(stripeKey, {
-    httpClient: Stripe.createFetchHttpClient(),
-  });
 
   try {
     const rawBody = await req.text();
-    const event = await stripe.webhooks.constructEventAsync(
-      rawBody,
-      signature,
-      webhookSecret,
-      undefined,
-      cryptoProvider
-    );
+    const isValidSig = await verifyStripeWebhookSignature(rawBody, signature, webhookSecret);
+    if (!isValidSig) {
+      return new Response("Webhook Error: Invalid signature", { status: 400 });
+    }
+
+    const event = JSON.parse(rawBody) as Stripe.Event;
+    const stripe = stripeKey
+      ? new Stripe(stripeKey, { httpClient: Stripe.createFetchHttpClient() })
+      : null;
 
     const supabaseAdmin = createClient(
       Deno.env.get("SUPABASE_URL") ?? "",
@@ -65,32 +144,35 @@ Deno.serve(async (req: Request) => {
           session.payment_status === "paid" ||
           session.payment_status === "no_payment_required";
 
-        if (!paymentOk || !session.subscription) {
+        if (!paymentOk) {
           break;
         }
 
         const subId =
           typeof session.subscription === "string"
             ? session.subscription
-            : session.subscription.id;
-        const sub = await stripe.subscriptions.retrieve(subId);
+            : session.subscription?.id ?? null;
 
-        const userId =
+        let userId =
           session.client_reference_id ||
           session.metadata?.user_id ||
-          sub.metadata?.user_id ||
           null;
+
+        if (!userId && session.customer_details?.email) {
+          const { data: profileMatch } = await supabaseAdmin
+            .from("profiles")
+            .select("id")
+            .eq("email", session.customer_details.email.toLowerCase())
+            .maybeSingle();
+          if (profileMatch?.id) userId = profileMatch.id;
+        }
 
         if (!userId) break;
         affectedUserId = userId;
         amountUsd = session.amount_total ? session.amount_total / 100 : null;
 
-        const rawInterval =
-          session.metadata?.plan_interval || sub.metadata?.plan_interval || "month";
-        const planInterval = isPlanInterval(rawInterval) ? rawInterval : "month";
-        const isMixedUpfront =
-          sub.metadata?.initial_upfront_paid === "true" ||
-          session.metadata?.initial_upfront_paid === "true";
+        const planInterval = resolvePlanIntervalFromSession(session);
+        const planDays = PLAN_CATALOG[planInterval].days;
 
         const { data: existingSub } = await supabaseAdmin
           .from("subscriptions")
@@ -98,18 +180,18 @@ Deno.serve(async (req: Request) => {
           .eq("user_id", userId)
           .maybeSingle();
 
-        let periodEndIso: string;
-        if (isMixedUpfront) {
-          // Mixed Cart: Stripe's sub.trial_end already represents upfrontDays + bonusRemainingTrialDays
-          const endUnix = sub.trial_end || sub.current_period_end;
-          periodEndIso = new Date(endUnix * 1000).toISOString();
-        } else {
-          // Monthly plan: start from Stripe's current_period_end and credit unused trial days
-          const stripeEndMs = sub.current_period_end * 1000;
-          const bonusDays = computeRemainingTrialDays(existingSub);
-          const planDaysMs = PLAN_CATALOG[planInterval].days * 86_400_000;
-          const minWithBonusMs = Date.now() + planDaysMs + bonusDays * 86_400_000;
-          periodEndIso = new Date(Math.max(stripeEndMs, minWithBonusMs)).toISOString();
+        let periodEndIso = computeExtendedPeriodEndIso(existingSub, planDays);
+
+        if (stripe && subId) {
+          try {
+            const sub = await stripe.subscriptions.retrieve(subId);
+            const stripeEndMs = sub.current_period_end * 1000;
+            if (stripeEndMs > Date.parse(periodEndIso)) {
+              periodEndIso = new Date(stripeEndMs).toISOString();
+            }
+          } catch (subErr) {
+            console.warn("[stripe-webhook] Optional sub retrieve skipped:", subErr);
+          }
         }
 
         const customerId =
@@ -124,9 +206,9 @@ Deno.serve(async (req: Request) => {
             status: "active",
             plan_interval: planInterval,
             stripe_customer_id: customerId,
-            stripe_subscription_id: sub.id,
+            stripe_subscription_id: subId,
             current_period_end: periodEndIso,
-            cancel_at_period_end: Boolean(sub.cancel_at_period_end),
+            cancel_at_period_end: false,
             updated_at: new Date().toISOString(),
           },
           { onConflict: "user_id" }
@@ -146,10 +228,24 @@ Deno.serve(async (req: Request) => {
           break;
         }
 
-        const sub = await stripe.subscriptions.retrieve(subId);
-        const lineEndUnix = invoice.lines?.data?.[0]?.period?.end;
-        const periodEndUnix = lineEndUnix || sub.current_period_end;
-        const newEndIso = new Date(periodEndUnix * 1000).toISOString();
+        let periodEndUnix = invoice.lines?.data?.[0]?.period?.end ?? 0;
+        let cancelAtEnd = false;
+        let metaUserId: string | null = null;
+
+        if (stripe) {
+          try {
+            const sub = await stripe.subscriptions.retrieve(subId);
+            periodEndUnix = periodEndUnix || sub.current_period_end;
+            cancelAtEnd = Boolean(sub.cancel_at_period_end);
+            metaUserId = sub.metadata?.user_id ?? null;
+          } catch (subErr) {
+            console.warn("[stripe-webhook] Optional invoice sub retrieve skipped:", subErr);
+          }
+        }
+
+        const newEndIso = periodEndUnix
+          ? new Date(periodEndUnix * 1000).toISOString()
+          : new Date(Date.now() + 30 * 86_400_000).toISOString();
         amountUsd = invoice.amount_paid ? invoice.amount_paid / 100 : null;
 
         const { data: updatedRows } = await supabaseAdmin
@@ -158,13 +254,13 @@ Deno.serve(async (req: Request) => {
             status: "active",
             plan_interval: "month",
             current_period_end: newEndIso,
-            cancel_at_period_end: Boolean(sub.cancel_at_period_end),
+            cancel_at_period_end: cancelAtEnd,
             updated_at: new Date().toISOString(),
           })
           .eq("stripe_subscription_id", subId)
           .select("user_id");
 
-        affectedUserId = updatedRows?.[0]?.user_id ?? sub.metadata?.user_id ?? null;
+        affectedUserId = updatedRows?.[0]?.user_id ?? metaUserId ?? null;
         break;
       }
 
@@ -192,14 +288,13 @@ Deno.serve(async (req: Request) => {
 
       case "customer.subscription.updated": {
         const sub = event.data.object as Stripe.Subscription;
-        const isMixedUpfront = sub.metadata?.initial_upfront_paid === "true";
 
         let mappedStatus = "active";
         if (sub.status === "past_due" || sub.status === "unpaid") {
           mappedStatus = "past_due";
         } else if (sub.status === "canceled" || sub.status === "incomplete_expired") {
           mappedStatus = "canceled";
-        } else if (sub.status === "trialing" && !isMixedUpfront) {
+        } else if (sub.status === "trialing") {
           mappedStatus = "trialing";
         }
 
