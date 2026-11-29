@@ -86,6 +86,7 @@ Deno.serve(async (req: Request) => {
       body: JSON.stringify({
         price_amount: priceUsd,
         price_currency: "usd",
+        is_fee_paid_by_user: true,
         order_id: orderId,
         order_description: `AsTrade Pro Membership (${plan.labelEn})`,
         ipn_callback_url: `${supabaseUrl}/functions/v1/nowpayments-webhook`,

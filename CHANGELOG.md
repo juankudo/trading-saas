@@ -5,6 +5,14 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/
 
 ---
 
+## [v3.9.33] - 2026-11-29
+
+### 💸 NOWPayments — Comisiones cubiertas por el comprador
+- **Edge Function (`supabase/functions/create-nowpayments-invoice/index.ts`):**
+  - Agregado `is_fee_paid_by_user: true` al generar facturas en NOWPayments (`/v1/invoice`) para que el sistema sume automáticamente el fee de servicio y red cripto al total del comprador y el comercio reciba el 100% del monto neto del plan.
+
+---
+
 ## [v3.9.32] - 2026-11-28
 
 ### 💳 Adaptación de Stripe a 4 Payment Links + Webhook sin `sk_live_`
