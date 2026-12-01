@@ -167,6 +167,7 @@ const initialTrades = [];
         let groupBalancesVisible = false;
         let editingBalanceSnapshotId = null;
         let activeSessionId = null;
+        let fondeoDashboardPhaseFilter = "current";
         let editingAccountGroupId = null;
         let quickTradeContextId = null; 
 
@@ -582,6 +583,7 @@ const initialTrades = [];
             activeRealAccountId = null; 
             activeAccountGroupId = null;
             activeSessionId = null; 
+            fondeoDashboardPhaseFilter = "current";
             monthlyCalendarSessionContextId = null;
             dailyCalendarSessionContextId = null;
             dailyCalendarRealAccountContextId = null;
@@ -840,8 +842,26 @@ const initialTrades = [];
                 return [...globalMetricsEntries].sort((a, b) => new Date((a.fecha || "") + "T" + (a.hora || "00:00")) - new Date((b.fecha || "") + "T" + (b.hora || "00:00")));
             }
             if (currentMode === 'real') return activeRealAccountId ? trades.filter(t => t.accountId === activeRealAccountId) : [];
-            if (currentMode === 'backtesting') return activeSessionId ? trades.filter(t => t.sessionId === activeSessionId) : [];
+            if (currentMode === 'backtesting') {
+                if (!activeSessionId) return [];
+                const sessionTrades = trades.filter(t => String(t.sessionId) === String(activeSessionId));
+                const activeFondeo = getActiveFondeoSession();
+                if (!activeFondeo || fondeoDashboardPhaseFilter === "all") return sessionTrades;
+                const sim = simulateFondeo(activeFondeo);
+                const targetPhase = fondeoDashboardPhaseFilter === "current"
+                    ? (sim.phase.index + 1)
+                    : Math.max(1, parseInt(fondeoDashboardPhaseFilter, 10) || (sim.phase.index + 1));
+                return sessionTrades.filter(t => {
+                    const resolvedPhase = sim.phaseByTradeId[String(t.id)] || (t.fondeoPhase ? Number(t.fondeoPhase) : null);
+                    return resolvedPhase === targetPhase;
+                });
+            }
             return [];
+        }
+
+        function setFondeoDashboardPhaseFilter(filterValue) {
+            fondeoDashboardPhaseFilter = String(filterValue || "current");
+            if (typeof renderAll === "function") renderAll();
         }
 
         async function ensureGlobalMetricsLoaded() {
@@ -1778,6 +1798,7 @@ const initialTrades = [];
                 dailyCalendarRealAccountContextId = null;
             } else {
                 activeSessionId = id;
+                fondeoDashboardPhaseFilter = "current";
                 monthlyCalendarSessionContextId = null;
                 dailyCalendarSessionContextId = null;
             }
@@ -4867,11 +4888,12 @@ const initialTrades = [];
             document.getElementById("parcialCustomContainer").classList.add("hidden");
             quickTradeContextId = null;
             configureTradePairField();
+            configureTradeFondeoPhaseField(quickTradeContextId || activeSessionId, null);
 
             if (id) {
                 const t = latestMultiEntryId
                     ? trades.find(x => String(x.id) === String(id) && x.multiEntryId === latestMultiEntryId)
-                    : getBaseTrades().find(x => String(x.id) === String(id));
+                    : (getBaseTrades().find(x => String(x.id) === String(id)) || trades.find(x => String(x.id) === String(id)));
                 if (t) {
                     document.getElementById("tradeId").value = t.id;
                     const editTitle = (typeof window.t === 'function') ? window.t('modal_trade.title_edit', 'Editar Operación') : 'Editar Operación';
@@ -4884,7 +4906,10 @@ const initialTrades = [];
                         parEl.innerHTML += `<option value="${t.par}">${t.par}</option>`;
                     }
                     parEl.value = t.par || "EURUSD";
-                    if (currentMode === "backtesting") configureTradePairField(t.sessionId, t.par);
+                    if (currentMode === "backtesting") {
+                        configureTradePairField(t.sessionId, t.par);
+                        configureTradeFondeoPhaseField(t.sessionId, t);
+                    }
                     
                     document.getElementById("inputSesion").value = normalizeSessionName(t.sesion);
                     document.getElementById("inputTendencia").value = t.tendencia;
@@ -4932,7 +4957,10 @@ const initialTrades = [];
                 const list = currentMode === 'real' ? realAccounts : backtestSessions;
                 const item = list.find(x => x.id === (currentMode === 'real' ? activeRealAccountId : activeSessionId));
                 if (item && item.pair) document.getElementById("inputPar").value = item.pair;
-                if (currentMode === "backtesting") configureTradePairField(activeSessionId, item?.pair);
+                if (currentMode === "backtesting") {
+                    configureTradePairField(activeSessionId, item?.pair);
+                    configureTradeFondeoPhaseField(activeSessionId, null);
+                }
             }
             calculateRR();
             calculatePositionSize();
@@ -5208,6 +5236,20 @@ const initialTrades = [];
                 linkDespues: document.getElementById("inputLinkDespues").value.trim(),
             };
             if(baseTrade.estado === 'Parcial') baseTrade.resultadoParcial = parseFloat(document.getElementById("inputResultadoParcial").value) || 0;
+            if (currentMode === "backtesting" && !wasGlobalTradeContext) {
+                const fondeoSession = backtestSessions.find(s => String(s.id) === String(backtestSessionId));
+                if (isFondeoSession(fondeoSession)) {
+                    const phaseSelect = document.getElementById("inputFondeoPhase");
+                    const parsedPhase = phaseSelect ? parseInt(phaseSelect.value, 10) : NaN;
+                    if (Number.isFinite(parsedPhase) && parsedPhase >= 1) {
+                        baseTrade.fondeoPhase = parsedPhase;
+                    } else if (existingTradeForPair && existingTradeForPair.fondeoPhase) {
+                        baseTrade.fondeoPhase = Number(existingTradeForPair.fondeoPhase);
+                    } else {
+                        baseTrade.fondeoPhase = simulateFondeo(fondeoSession).phase.index + 1;
+                    }
+                }
+            }
 
             if (globalMetricsEditingEntryId !== null) {
                 const globalIndex = globalMetricsEntries.findIndex(entry => Number(entry.globalId) === Number(globalMetricsEditingEntryId));
@@ -5963,6 +6005,36 @@ function renderMonthlyPerformance() {
             }
         }
 
+        function configureTradeFondeoPhaseField(sessionId = activeSessionId, trade = null) {
+            const container = document.getElementById("tradeFondeoPhaseContainer");
+            const select = document.getElementById("inputFondeoPhase");
+            if (!container || !select) return;
+            if (currentMode !== "backtesting" || isGlobalTradeContext) {
+                container.classList.add("hidden");
+                return;
+            }
+            const session = backtestSessions.find(item => String(item.id) === String(sessionId));
+            if (!isFondeoSession(session)) {
+                container.classList.add("hidden");
+                return;
+            }
+            const rules = getFondeoRules(session);
+            const _isEn = typeof window.i18n !== "undefined" && window.i18n.getLanguage() === "en";
+            const options = [];
+            for (let i = 0; i <= rules.phases; i++) {
+                const label = getFondeoPhaseLabel(i, rules);
+                options.push(`<option value="${i + 1}">${label}</option>`);
+            }
+            select.innerHTML = options.join("");
+            const sim = simulateFondeo(session);
+            const inferredPhase = trade
+                ? (Number(trade.fondeoPhase) || sim.phaseByTradeId[String(trade.id)] || (sim.phase.index + 1))
+                : (sim.phase.index + 1);
+            const clampedPhase = Math.min(rules.phases + 1, Math.max(1, inferredPhase));
+            select.value = String(clampedPhase);
+            container.classList.remove("hidden");
+        }
+
         function fondeoEventKey(fecha, hora) {
             return `${fecha || ""}T${hora || "00:00"}`;
         }
@@ -5984,7 +6056,7 @@ function renderMonthlyPerformance() {
             return index < rules.phases ? (_pEn ? `Phase ${index + 1}` : `Fase ${index + 1}`) : (_pEn ? "Funded" : "Fondeada");
         }
 
-        // Reproduce las operaciones de la sesión en orden y aplica las reglas del desafío.
+        // Reproduce las operaciones de la sesión en orden cronológico respetando el aislamiento entre fases.
         function simulateFondeo(session) {
             const rules = getFondeoRules(session);
             const base = Number(session.balance) || 10000;
@@ -5993,12 +6065,33 @@ function renderMonthlyPerformance() {
             const events = [];
             trades.forEach(trade => {
                 if (String(trade.sessionId) !== String(session.id) || !isResolvedTrade(trade) || !trade.fecha) return;
-                events.push({ type: "trade", key: fondeoEventKey(trade.fecha, trade.hora), fecha: trade.fecha, trade, pnl: base * (getTradeOutcome(trade) / 100) });
+                const rawExplicit = trade.fondeoPhase !== undefined && trade.fondeoPhase !== null && trade.fondeoPhase !== ""
+                    ? Math.round(Number(trade.fondeoPhase))
+                    : NaN;
+                const explicitPhaseIdx = Number.isFinite(rawExplicit) && rawExplicit >= 1
+                    ? Math.min(rules.phases, Math.max(0, rawExplicit - 1))
+                    : null;
+                events.push({
+                    type: "trade",
+                    key: fondeoEventKey(trade.fecha, trade.hora),
+                    fecha: trade.fecha,
+                    orderId: Number(trade.id) || 0,
+                    explicitPhaseIdx,
+                    trade,
+                    pnl: base * (getTradeOutcome(trade) / 100)
+                });
             });
             (Array.isArray(session.withdrawals) ? session.withdrawals : []).forEach(withdrawal => {
-                events.push({ type: "withdrawal", key: fondeoEventKey(withdrawal.fecha, "23:59:59"), fecha: withdrawal.fecha, withdrawal });
+                events.push({
+                    type: "withdrawal",
+                    key: fondeoEventKey(withdrawal.fecha, "23:59:59"),
+                    fecha: withdrawal.fecha,
+                    orderId: Number(withdrawal.id) || 0,
+                    explicitPhaseIdx: null,
+                    withdrawal
+                });
             });
-            events.sort((a, b) => a.key.localeCompare(b.key) || (a.type === "withdrawal") - (b.type === "withdrawal"));
+            events.sort((a, b) => a.key.localeCompare(b.key) || (a.type === "withdrawal") - (b.type === "withdrawal") || (a.orderId - b.orderId));
 
             const newPhase = (index, fecha = null) => ({ index, balance: base, hwm: base, days: {}, trades: 0, startFecha: fecha });
             let phase = newPhase(0);
@@ -6006,6 +6099,8 @@ function renderMonthlyPerformance() {
             let status = "active", failure = null;
             const history = [];
             const withdrawals = [];
+            const phaseByTradeId = {};
+            const consumed = new Set();
 
             const getTarget = index => (index === 0 ? rules.target1 : rules.target2);
             const getFloor = () => {
@@ -6034,79 +6129,122 @@ function renderMonthlyPerformance() {
                 };
             };
 
-            for (const event of events) {
-                if (startAfter && event.key <= startAfter) continue;
+            let lastEventFecha = null;
+            for (let passPhaseIdx = 0; passPhaseIdx <= rules.phases; passPhaseIdx++) {
+                if (phase.index !== passPhaseIdx || status !== "active") break;
+                let advancedInPass = false;
 
-                if (event.type === "withdrawal") {
-                    const item = { ...event.withdrawal, applied: false, reason: "" };
-                    const available = phase.balance - base;
-                    if (status !== "active") item.reason = "La cuenta estaba quemada";
-                    else if (phase.index < rules.phases) item.reason = "La cuenta aún no estaba fondeada";
-                    else if (!(item.amount > 0) || item.amount > available + 0.005) item.reason = "Monto mayor al beneficio disponible";
-                    else {
-                        item.applied = true;
-                        phase.balance -= item.amount;
-                        phase.hwm = phase.balance;
-                        // El retiro no cuenta como pérdida para los drawdowns diario/mensual
-                        if (currentDay === event.fecha) dayStartBalance -= item.amount;
-                        if (currentMonth === event.fecha.slice(0, 7)) monthStartBalance -= item.amount;
+                for (let idx = 0; idx < events.length; idx++) {
+                    if (consumed.has(idx)) continue;
+                    const event = events[idx];
+                    if (startAfter && event.key <= startAfter) {
+                        consumed.add(idx);
+                        continue;
                     }
-                    withdrawals.push(item);
-                    continue;
+
+                    if (event.type === "withdrawal") {
+                        // Los retiros corresponden al tramo Fondeado (o fallan si no estaba fondeada al evaluar la fecha)
+                        if (passPhaseIdx < rules.phases) continue;
+                        consumed.add(idx);
+                        const item = { ...event.withdrawal, applied: false, reason: "" };
+                        const available = phase.balance - base;
+                        if (status !== "active") item.reason = "La cuenta estaba quemada";
+                        else if (phase.index < rules.phases) item.reason = "La cuenta aún no estaba fondeada";
+                        else if (!(item.amount > 0) || item.amount > available + 0.005) item.reason = "Monto mayor al beneficio disponible";
+                        else {
+                            item.applied = true;
+                            phase.balance -= item.amount;
+                            phase.hwm = phase.balance;
+                            // El retiro no cuenta como pérdida para los drawdowns diario/mensual
+                            if (currentDay === event.fecha) dayStartBalance -= item.amount;
+                            if (currentMonth === event.fecha.slice(0, 7)) monthStartBalance -= item.amount;
+                        }
+                        withdrawals.push(item);
+                        continue;
+                    }
+
+                    // Respetar aislamiento estricto de fase cuando el trade está etiquetado explícitamente
+                    if (event.explicitPhaseIdx !== null && event.explicitPhaseIdx !== passPhaseIdx) {
+                        continue;
+                    }
+
+                    consumed.add(idx);
+                    phaseByTradeId[String(event.trade.id)] = passPhaseIdx + 1;
+                    lastEventFecha = event.fecha;
+
+                    if (status !== "active") continue;
+
+                    const tradeRisk = Number(event.trade.riesgo) || 0;
+                    if (rules.riskPerTrade && tradeRisk > rules.riskPerTrade + 1e-9) {
+                        status = "failed";
+                        failure = {
+                            reason: `Límite de riesgo por trade (${rules.riskPerTrade}%)`,
+                            key: event.key,
+                            fecha: event.fecha,
+                            phaseIndex: phase.index,
+                            balance: phase.balance
+                        };
+                        continue;
+                    }
+
+                    if (!phase.startFecha) phase.startFecha = event.fecha;
+                    if (event.fecha !== currentDay) { currentDay = event.fecha; dayStartBalance = phase.balance; }
+                    const month = event.fecha.slice(0, 7);
+                    if (month !== currentMonth) { currentMonth = month; monthStartBalance = phase.balance; }
+
+                    phase.balance += event.pnl;
+                    phase.hwm = Math.max(phase.hwm, phase.balance);
+                    phase.days[event.fecha] = (phase.days[event.fecha] || 0) + event.pnl;
+                    phase.trades++;
+
+                    let reason = null;
+                    const floor = getFloor();
+                    if (rules.dailyDD && phase.balance <= dayStartBalance - base * rules.dailyDD / 100 + 1e-9) reason = "Drawdown diario";
+                    else if (rules.monthlyDD && phase.balance <= monthStartBalance - base * rules.monthlyDD / 100 + 1e-9) reason = "Drawdown mensual";
+                    else if (floor !== null && phase.balance <= floor + 1e-9) reason = rules.ddType === "trailing" ? "Drawdown máximo (trailing)" : "Drawdown máximo";
+                    if (reason) {
+                        status = "failed";
+                        failure = { reason, key: event.key, fecha: event.fecha, phaseIndex: phase.index, balance: phase.balance };
+                        continue;
+                    }
+
+                    const result = evaluate();
+                    if (result.passed) {
+                        history.push({ index: phase.index, startFecha: phase.startFecha, endFecha: event.fecha, profit: result.profit, profitPct: result.profitPct, tradingDays: result.tradingDays, trades: phase.trades });
+                        // Cualquier trade explícitamente fijado en esta fase que haya quedado después cronológicamente pertenece a esta fase y no salta a la siguiente
+                        for (let remIdx = idx + 1; remIdx < events.length; remIdx++) {
+                            const remEv = events[remIdx];
+                            if (!consumed.has(remIdx) && remEv.type === "trade" && remEv.explicitPhaseIdx === passPhaseIdx) {
+                                consumed.add(remIdx);
+                                phaseByTradeId[String(remEv.trade.id)] = passPhaseIdx + 1;
+                            }
+                        }
+                        phase = newPhase(phase.index + 1);
+                        currentDay = null;
+                        currentMonth = null;
+                        advancedInPass = true;
+                        break;
+                    }
                 }
-                if (status !== "active") continue;
 
-                const tradeRisk = Number(event.trade.riesgo) || 0;
-                if (rules.riskPerTrade && tradeRisk > rules.riskPerTrade + 1e-9) {
-                    status = "failed";
-                    failure = {
-                        reason: `Límite de riesgo por trade (${rules.riskPerTrade}%)`,
-                        key: event.key,
-                        fecha: event.fecha,
-                        phaseIndex: phase.index,
-                        balance: phase.balance
-                    };
-                    continue;
-                }
-
-                if (!phase.startFecha) phase.startFecha = event.fecha;
-                if (event.fecha !== currentDay) { currentDay = event.fecha; dayStartBalance = phase.balance; }
-                const month = event.fecha.slice(0, 7);
-                if (month !== currentMonth) { currentMonth = month; monthStartBalance = phase.balance; }
-
-                phase.balance += event.pnl;
-                phase.hwm = Math.max(phase.hwm, phase.balance);
-                phase.days[event.fecha] = (phase.days[event.fecha] || 0) + event.pnl;
-                phase.trades++;
-
-                let reason = null;
-                const floor = getFloor();
-                if (rules.dailyDD && phase.balance <= dayStartBalance - base * rules.dailyDD / 100 + 1e-9) reason = "Drawdown diario";
-                else if (rules.monthlyDD && phase.balance <= monthStartBalance - base * rules.monthlyDD / 100 + 1e-9) reason = "Drawdown mensual";
-                else if (floor !== null && phase.balance <= floor + 1e-9) reason = rules.ddType === "trailing" ? "Drawdown máximo (trailing)" : "Drawdown máximo";
-                if (reason) {
-                    status = "failed";
-                    failure = { reason, key: event.key, fecha: event.fecha, phaseIndex: phase.index, balance: phase.balance };
-                    continue;
-                }
-
-                const result = evaluate();
-                if (result.passed) {
-                    history.push({ index: phase.index, startFecha: phase.startFecha, endFecha: event.fecha, profit: result.profit, profitPct: result.profitPct, tradingDays: result.tradingDays, trades: phase.trades });
-                    phase = newPhase(phase.index + 1);
-                    currentDay = null;
-                    currentMonth = null;
-                }
+                if (!advancedInPass) break;
             }
+
+            // Asignar etiqueta de fase a eventos restantes no ejecutados (para mostrar badge correcto en UI)
+            events.forEach(ev => {
+                if (ev.type === "trade" && !phaseByTradeId[String(ev.trade.id)]) {
+                    phaseByTradeId[String(ev.trade.id)] = (ev.explicitPhaseIdx !== null ? ev.explicitPhaseIdx : phase.index) + 1;
+                }
+            });
 
             const dailyUsed = currentDay ? Math.max(0, dayStartBalance - phase.balance) : 0;
             const monthlyUsed = currentMonth ? Math.max(0, monthStartBalance - phase.balance) : 0;
             return {
                 rules, base, status, failure, history, withdrawals,
-                phase, metrics: evaluate(), floor: getFloor(),
+                phase, phaseByTradeId, metrics: evaluate(), floor: getFloor(),
                 funded: phase.index >= rules.phases,
                 currentDay, dailyUsed, currentMonth, monthlyUsed,
-                lastFecha: events.length ? events[events.length - 1].fecha : null,
+                lastFecha: lastEventFecha || (events.length ? events[events.length - 1].fecha : null),
                 totalWithdrawn: withdrawals.filter(item => item.applied).reduce((sum, item) => sum + item.amount, 0)
             };
         }
@@ -6365,6 +6503,32 @@ function renderMonthlyPerformance() {
                     </div>`;
             }
 
+            const activePhaseLabel = getFondeoPhaseLabel(sim.phase.index, rules);
+            const _fpEn = typeof window.i18n !== "undefined" && window.i18n.getLanguage() === "en";
+            const phaseButtons = [
+                { val: "current", label: `${_fpEn ? "Current" : "Fase actual"} (${activePhaseLabel})` }
+            ];
+            for (let i = 0; i <= rules.phases; i++) {
+                phaseButtons.push({ val: String(i + 1), label: getFondeoPhaseLabel(i, rules) });
+            }
+            phaseButtons.push({ val: "all", label: _fpEn ? "All phases" : "Todas las fases" });
+
+            const phaseFilterHtml = `
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-main/60">
+                    <span class="text-[11px] font-semibold uppercase tracking-wide text-gray-400">
+                        <i class="fa-solid fa-layer-group mr-1 text-amber-400"></i>${_fpEn ? "Dashboard & Table View:" : "Vista en Métricas y Tabla:"}
+                    </span>
+                    <div id="fondeo-phase-filter-bar" class="inline-flex flex-wrap gap-1.5">
+                        ${phaseButtons.map(btn => {
+                            const active = String(fondeoDashboardPhaseFilter) === btn.val;
+                            const cls = active
+                                ? "bg-amber-500 text-gray-950 border-amber-400 font-bold"
+                                : "bg-gray-900/70 text-gray-300 border-main hover:text-white hover:bg-gray-800";
+                            return `<button type="button" data-fondeo-filter="${btn.val}" onclick="setFondeoDashboardPhaseFilter('${btn.val}')" class="px-2.5 py-1 rounded-lg border text-[11px] transition cursor-pointer">${btn.label}</button>`;
+                        }).join("")}
+                    </div>
+                </div>`;
+
             return `
                 <div class="bg-card border ${failed ? "border-red-900/50" : (sim.funded ? "border-emerald-900/50" : "border-amber-900/50")} rounded-xl p-5 shadow space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-3">
@@ -6380,6 +6544,7 @@ function renderMonthlyPerformance() {
                         ${restartNote}
                     </div>
                     ${withdrawalsHtml}
+                    ${phaseFilterHtml}
                 </div>`;
         }
 
@@ -6506,6 +6671,9 @@ function renderMonthlyPerformance() {
                 };
             });
 
+            const activeFondeoForTable = (currentMode === "backtesting" && !isGlobalMetricsView) ? getActiveFondeoSession() : null;
+            const activeFondeoSimForTable = activeFondeoForTable ? simulateFondeo(activeFondeoForTable) : null;
+
             // Mostramos los trades más nuevos primero (orden descendente)
             const rowsHtml = computedRows.reverse().map(({ trade: t, outcomePct, plDollar, currentBalance, acumPct }) => {
                 const stColors = {
@@ -6517,13 +6685,25 @@ function renderMonthlyPerformance() {
                     "Pendiente":"bg-purple-900/60 text-purple-400 border-purple-700",
                     "Activa":"bg-blue-900/60 text-blue-400 border-blue-700"
                 };
-                const st = `<span class="inline-block px-2 py-0.5 rounded font-semibold text-[11px] border ${stColors[t.estado] || 'bg-gray-900 text-gray-500 border-gray-800'}">${formatTradeStatus(t.estado)}</span>${t.mt5 ? `<span class="inline-block ml-1 px-1 py-0.5 rounded bg-blue-950/70 text-blue-300 border border-blue-800 text-[9px] font-bold align-middle" title="Sincronizada con MetaTrader 5">MT5</span>` : ""}`;
+                const isTableEn = typeof window.i18n !== 'undefined' && window.i18n.getLanguage() === 'en';
+                let fondeoPhaseBadge = "";
+                if (activeFondeoSimForTable) {
+                    const pNum = activeFondeoSimForTable.phaseByTradeId[String(t.id)] || (t.fondeoPhase ? Number(t.fondeoPhase) : null);
+                    if (pNum) {
+                        const isFundedPhase = pNum > activeFondeoSimForTable.rules.phases;
+                        const pShort = isFundedPhase ? (isTableEn ? "Funded" : "Fondeada") : `F${pNum}`;
+                        const pCls = isFundedPhase
+                            ? "bg-emerald-950/70 text-emerald-300 border-emerald-800"
+                            : "bg-amber-950/70 text-amber-300 border-amber-800";
+                        fondeoPhaseBadge = `<span class="inline-block ml-1 px-1.5 py-0.5 rounded border text-[9px] font-bold align-middle ${pCls}">${pShort}</span>`;
+                    }
+                }
+                const st = `<span class="inline-block px-2 py-0.5 rounded font-semibold text-[11px] border ${stColors[t.estado] || 'bg-gray-900 text-gray-500 border-gray-800'}">${formatTradeStatus(t.estado)}</span>${fondeoPhaseBadge}${t.mt5 ? `<span class="inline-block ml-1 px-1 py-0.5 rounded bg-blue-950/70 text-blue-300 border border-blue-800 text-[9px] font-bold align-middle" title="Sincronizada con MetaTrader 5">MT5</span>` : ""}`;
                 const ord = (t.orden||'').toLowerCase().includes("buy") ? `<span class="text-emerald-400 font-semibold"><i class="fa-solid fa-arrow-trend-up"></i> ${t.orden}</span>` : `<span class="text-red-400 font-semibold"><i class="fa-solid fa-arrow-trend-down"></i> ${t.orden}</span>`;
                 
                 const outColor = outcomePct > 0 ? "text-emerald-400" : (outcomePct < 0 ? "text-red-400" : "text-gray-400");
                 const acumColor = acumPct > 0 ? "text-emerald-400" : (acumPct < 0 ? "text-red-400" : "text-gray-400");
 
-                const isTableEn = typeof window.i18n !== 'undefined' && window.i18n.getLanguage() === 'en';
                 const dayName = t.fecha
                     ? new Date(`${t.fecha}T00:00:00`).toLocaleDateString(isTableEn ? 'en-US' : 'es-AR', { weekday: 'long' })
                     : '';

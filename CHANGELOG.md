@@ -5,6 +5,21 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/
 
 ---
 
+## [v3.9.35] - 2026-12-01
+
+### 🏆 Backtesting Fondeo — Aislamiento Estricto entre Fases (Fase 1 / Fase 2 / Fondeada)
+- **Asignación de Fase por Operación únicamente en Backtesting Fondeo (`app.html`, `js/app.js`):**
+  - Añadido el selector `#tradeFondeoPhaseContainer` (`#inputFondeoPhase`) en `#tradeModal`, visible exclusivamente en sesiones de Backtesting con modo `Fondeo` (`F1`, `F2`, `Fondeada`). Permite etiquetar automáticamente cada nueva operación en su fase activa y reasignar manualmente operaciones históricas al editarlas.
+- **Reinicio Limpio de Balance en `simulateFondeo()` (`js/app.js`):**
+  - Preservado el orden cronológico por fecha/hora dentro de cada fase, respetando `trade.fondeoPhase` para que ninguna operación registrada en Fase 1 (aunque tenga fecha posterior, como la fecha por defecto de creación) pueda filtrarse hacia la Fase 2 ni restarle balance al pasar de fase.
+  - Al superar la Fase 1, la Fase 2 inicia exactamente en el balance base (`0.00%`) sin contabilizar entradas anteriores de la Fase 1.
+- **Filtro y Distinción Visual en Dashboard y Tabla de Backtesting (`js/app.js`):**
+  - `getBaseTrades()` en modo `backtesting` `fondeo` muestra por defecto únicamente la **Fase actual** (reiniciando KPIs, gráfico de evolución y tabla al iniciar Fase 2), con un selector rápido en el panel (`Fase actual` / `Fase 1` / `Fase 2` / `Fondeada` / `Todas las fases`).
+  - Añadidas etiquetas de fase (`F1` / `F2` / `Fondeada`) en cada fila de la tabla de operaciones en sesiones de Backtesting Fondeo.
+  - **Cuentas Reales intactas:** Sin modificaciones ni impacto sobre la sección, cálculos, métricas o metas de Cuentas Reales (`currentMode === 'real'`).
+
+---
+
 ## [v3.9.34] - 2026-12-01
 
 ### 🔒 Aislamiento Estricto Multi-Usuario en Caché Local (`user_id`) y Sincronización Cloud

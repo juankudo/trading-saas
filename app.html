@@ -1177,6 +1177,22 @@
                     <input type="number" step="0.01" id="inputResultadoParcial" placeholder="Ej: 1.5" data-i18n-placeholder="modal_trade.partial_result_placeholder" class="w-full bg-gray-900 border border-main rounded p-2 text-emerald-400 font-bold focus:outline-none">
                 </div>
 
+                <!-- Solo Backtesting Fondeo: Fase asignada a la operación -->
+                <div id="tradeFondeoPhaseContainer" class="hidden bg-amber-950/20 border border-amber-800/40 rounded-lg p-3">
+                    <div class="flex items-center justify-between gap-3 flex-wrap">
+                        <label for="inputFondeoPhase" class="text-xs font-semibold text-amber-300 flex items-center gap-1.5">
+                            <i class="fa-solid fa-flag-checkered"></i>
+                            <span data-i18n="modal_trade.fondeo_phase">Fase de simulación (Fondeo)</span>
+                        </label>
+                        <select id="inputFondeoPhase" class="bg-gray-900 border border-main rounded px-2.5 py-1.5 text-xs font-bold text-white focus:outline-none focus:border-amber-500">
+                            <option value="1">Fase 1</option>
+                            <option value="2">Fase 2</option>
+                            <option value="3">Fondeada</option>
+                        </select>
+                    </div>
+                    <p class="text-[10px] text-gray-400 mt-1" data-i18n="modal_trade.fondeo_phase_help">Cada fase reinicia el balance al monto inicial y aísla sus operaciones.</p>
+                </div>
+
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
                     <div class="bg-gray-900/50 p-4 rounded-lg border border-dashed border-main space-y-3">
                         <h4 class="text-sm font-bold text-gray-200 flex items-center gap-2"><i class="fa-solid fa-camera text-blue-400"></i> <span data-i18n="modal_trade.capture_before">Captura y Análisis (ANTES)</span></h4>
@@ -1735,7 +1751,7 @@
     </div>
 
 
-    <script src="js/app.js?v=3.9.34"></script>
+    <script src="js/app.js?v=3.9.35"></script>
     <script>
         document.addEventListener('DOMContentLoaded', async () => {
             const user = getCurrentUser();
