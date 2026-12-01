@@ -5,6 +5,22 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/
 
 ---
 
+## [v3.9.34] - 2026-12-01
+
+### 🔒 Aislamiento Estricto Multi-Usuario en Caché Local (`user_id`) y Sincronización Cloud
+- **Aislamiento de Claves en `IndexedDB` y `localStorage` por `user_id` (`js/auth.js`, `js/app.js`, `calculadora/js/app.js`):**
+  - Añadidos `getCurrentUserId()` y `getScopedStorageKey(baseKey)` para prefijar todas las colecciones locales con `u:<user_id>:` (evitando que al iniciar sesión con otra cuenta en la misma PC se carguen cuentas, operaciones, sesiones de backtesting, balances o presets de un usuario previo).
+  - Conservado el caché offline aislado por `user_id` al cerrar sesión (`logout()`), mientras se desvinculan la sesión local, la intención de checkout pendiente y el token de Supabase Auth (`signOut()`).
+  - Purga automática única de claves heredadas globales sin `user_id` (`cleanupLegacyUnscopedStorage()`) para evitar cualquier fuga previa al parche; cada usuario recupera su estado desde Supabase al autenticarse.
+  - Aislados también por `user_id` los manejadores de carpeta de respaldo JSON (`handles`), preferencias del Dashboard (grupos colapsados, estado de guías) y todos los presets/últimos parámetros de la Calculadora de Lotaje (`calculadora/js/app.js`).
+- **Prevención de Fuga y Sobrescritura en la Nube (`js/cloud-storage.js`):**
+  - Corregido `loadFromCloud(userId)` para aplicar de forma autoritativa la respuesta de Supabase incluso cuando las listas regresan vacías (`length === 0`), reiniciando selecciones huérfanas (`activeRealAccountId`, `activeAccountGroupId`, `activeSessionId`) y verificando que `getCurrentUser().id` no haya cambiado durante peticiones asíncronas.
+  - Reemplazada la subida automática incondicional en `initCloudSync()` por un marcador por usuario (`trading_journal_pending_cloud_sync`), evitando que un usuario nuevo suba accidentalmente registros residuales de otra cuenta hacia Supabase.
+- **Cache-Busting (`index.html`, `en.html`, `app.html`, `calculadora/index.html`):**
+  - Actualizados los parámetros de versión a `?v=3.9.34` en los scripts modificados.
+
+---
+
 ## [v3.9.33] - 2026-11-29
 
 ### 💸 NOWPayments — Comisiones cubiertas por el comprador

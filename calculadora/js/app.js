@@ -7,6 +7,10 @@ let presets = [];
         let calculatorPanelCollapsed = false;
         const COLLAPSED_GROUPS_STORAGE_KEY = 'lot_calc_collapsed_groups_v1';
 
+        function resolveCalcStorageKey(baseKey) {
+            return (typeof getScopedStorageKey === 'function') ? getScopedStorageKey(baseKey) : `anon:${baseKey}`;
+        }
+
         const INSTRUMENTS = {
             fx: { pipVal: 10, label: "Pips" },       // 10 unidades de la moneda cotizada
             fx_jpy: { pipVal: 1000, label: "Pips" }, // 1000 JPY
@@ -83,7 +87,7 @@ let presets = [];
             icon.className = `fa-solid ${collapsed ? 'fa-angles-right' : 'fa-angles-left'} text-blue-500`;
             text.textContent = collapsed ? showText : hideText;
 
-            if (persist) localStorage.setItem('calculatorPanelCollapsed', collapsed ? '1' : '0');
+            if (persist) localStorage.setItem(resolveCalcStorageKey('calculatorPanelCollapsed'), collapsed ? '1' : '0');
         }
 
         function toggleCalculatorPanel() {
@@ -121,11 +125,11 @@ let presets = [];
             const atRiskText = window.t ? window.t('calc.risk_at_risk') : 'en riesgo';
             document.getElementById('riskAmount').textContent = `${formatCurrency(riskAmount, acctCur)} ${acctCur} ${atRiskText}`;
             
-            // Guardar en memoria
-            localStorage.setItem('last_calc_balance', balance);
-            localStorage.setItem('last_calc_risk', riskPct);
-            localStorage.setItem('last_calc_inst', instKey);
-            localStorage.setItem('last_calc_currency', acctCur);
+            // Guardar en memoria aislada por usuario
+            localStorage.setItem(resolveCalcStorageKey('last_calc_balance'), balance);
+            localStorage.setItem(resolveCalcStorageKey('last_calc_risk'), riskPct);
+            localStorage.setItem(resolveCalcStorageKey('last_calc_inst'), instKey);
+            localStorage.setItem(resolveCalcStorageKey('last_calc_currency'), acctCur);
         }
 
         // El estado "copiado" se mantiene hasta que cambie el valor del lote (o el SL de los setups)
@@ -154,13 +158,13 @@ let presets = [];
         let goldPipsModalShown = false;
 
         function maybeShowGoldPipsModal() {
-            if (goldPipsModalShown || localStorage.getItem('hideGoldPipsTip') === '1') return;
+            if (goldPipsModalShown || localStorage.getItem(resolveCalcStorageKey('hideGoldPipsTip')) === '1') return;
             goldPipsModalShown = true;
             document.getElementById('goldPipsModal').classList.remove('hidden');
         }
 
         function closeGoldPipsModal() {
-            if (document.getElementById('goldPipsDontShow').checked) localStorage.setItem('hideGoldPipsTip', '1');
+            if (document.getElementById('goldPipsDontShow').checked) localStorage.setItem(resolveCalcStorageKey('hideGoldPipsTip'), '1');
             document.getElementById('goldPipsModal').classList.add('hidden');
             document.getElementById('slPips').focus();
         }
@@ -200,7 +204,7 @@ let presets = [];
             const accountCurrency = document.getElementById('accountCurrency').value;
             const newPreset = { id: Date.now(), name, balance, riskPct, instKey, instName, group, quoteCurrency: quoteCur, accountCurrency };
             presets.push(newPreset);
-            localStorage.setItem('lot_calc_presets_v3', JSON.stringify(presets));
+            localStorage.setItem(resolveCalcStorageKey('lot_calc_presets_v3'), JSON.stringify(presets));
             
             closeSaveModal();
             renderPresets();
@@ -210,7 +214,7 @@ let presets = [];
             e.stopPropagation();
             presets = presets.filter(p => p.id !== id);
             selectedPresetIds.delete(id);
-            localStorage.setItem('lot_calc_presets_v3', JSON.stringify(presets));
+            localStorage.setItem(resolveCalcStorageKey('lot_calc_presets_v3'), JSON.stringify(presets));
             renderPresets();
         }
 
@@ -224,12 +228,12 @@ let presets = [];
         }
 
         function saveCollapsedGroups() {
-            localStorage.setItem(COLLAPSED_GROUPS_STORAGE_KEY, JSON.stringify([...collapsedGroups]));
+            localStorage.setItem(resolveCalcStorageKey(COLLAPSED_GROUPS_STORAGE_KEY), JSON.stringify([...collapsedGroups]));
         }
 
         function restoreCollapsedGroups() {
             try {
-                const savedGroups = JSON.parse(localStorage.getItem(COLLAPSED_GROUPS_STORAGE_KEY) || '[]');
+                const savedGroups = JSON.parse(localStorage.getItem(resolveCalcStorageKey(COLLAPSED_GROUPS_STORAGE_KEY)) || '[]');
                 const existingGroups = new Set(presets.map(p => p.group));
                 if (Array.isArray(savedGroups)) {
                     collapsedGroups = new Set(savedGroups.filter(group => typeof group === 'string' && existingGroups.has(group)));
@@ -401,24 +405,17 @@ let presets = [];
         }
 
         window.onload = () => {
-            setCalculatorPanelCollapsed(localStorage.getItem('calculatorPanelCollapsed') === '1', false);
+            setCalculatorPanelCollapsed(localStorage.getItem(resolveCalcStorageKey('calculatorPanelCollapsed')) === '1', false);
 
-            const savedV3 = localStorage.getItem('lot_calc_presets_v3');
-            const savedV2 = localStorage.getItem('lot_calc_presets_v2'); 
-            
-            if (savedV3) {
-                presets = JSON.parse(savedV3);
-            } else if (savedV2) {
-                presets = JSON.parse(savedV2);
-                localStorage.setItem('lot_calc_presets_v3', JSON.stringify(presets));
-            }
+            const savedV3 = localStorage.getItem(resolveCalcStorageKey('lot_calc_presets_v3'));
+            presets = savedV3 ? JSON.parse(savedV3) : [];
 
             restoreCollapsedGroups();
             
-            const lastBal = localStorage.getItem('last_calc_balance');
-            const lastRisk = localStorage.getItem('last_calc_risk');
-            const lastInst = localStorage.getItem('last_calc_inst');
-            const lastCur = localStorage.getItem('last_calc_currency');
+            const lastBal = localStorage.getItem(resolveCalcStorageKey('last_calc_balance'));
+            const lastRisk = localStorage.getItem(resolveCalcStorageKey('last_calc_risk'));
+            const lastInst = localStorage.getItem(resolveCalcStorageKey('last_calc_inst'));
+            const lastCur = localStorage.getItem(resolveCalcStorageKey('last_calc_currency'));
             
             if (lastBal) document.getElementById('balance').value = lastBal;
             if (lastRisk) document.getElementById('riskPct').value = lastRisk;

@@ -64,6 +64,29 @@ function getCurrentUser() {
 }
 
 /**
+ * Obtiene el ID del usuario actualmente autenticado
+ */
+function getCurrentUserId() {
+    const user = getCurrentUser();
+    return (user && user.id !== undefined && user.id !== null && String(user.id).trim() !== '')
+        ? String(user.id).trim()
+        : null;
+}
+
+/**
+ * Construye una clave aislada por user_id para IndexedDB y localStorage.
+ * Evita colisiones y fugas entre distintos usuarios en el mismo navegador.
+ */
+function getScopedStorageKey(baseKey, explicitUserId = null) {
+    const keyStr = String(baseKey || '');
+    if (/^(?:u|anon):/.test(keyStr)) return keyStr;
+    const uid = (explicitUserId !== null && explicitUserId !== undefined && String(explicitUserId).trim() !== '')
+        ? String(explicitUserId).trim()
+        : getCurrentUserId();
+    return uid ? `u:${uid}:${keyStr}` : `anon:${keyStr}`;
+}
+
+/**
  * Calcula los días restantes de la prueba gratuita
  */
 function getTrialInfo(user) {
@@ -137,12 +160,39 @@ function saveUserSession(userData) {
 }
 
 /**
- * Cierra la sesión activa
+ * Cierra la sesión activa y desvincula tokens de Supabase sin borrar el caché aislado por user_id
  */
-function logout() {
+async function logout(skipSupabaseSignOut = false) {
     currentUser = null;
-    localStorage.removeItem(AUTH_STORAGE_KEY);
-    window.location.href = 'index.html';
+    currentAuthPlanIntent = null;
+    try {
+        localStorage.removeItem(AUTH_STORAGE_KEY);
+        localStorage.removeItem('direct_checkout_after_login');
+    } catch (e) { }
+
+    if (!skipSupabaseSignOut && typeof getSupabase === 'function') {
+        try {
+            const client = getSupabase();
+            if (client && client.auth && typeof client.auth.signOut === 'function') {
+                await Promise.race([
+                    client.auth.signOut(),
+                    new Promise(resolve => setTimeout(resolve, 600))
+                ]);
+            }
+        } catch (e) { }
+    }
+
+    try {
+        for (let i = localStorage.length - 1; i >= 0; i--) {
+            const k = localStorage.key(i);
+            if (k && k.startsWith('sb-') && k.endsWith('-auth-token')) {
+                localStorage.removeItem(k);
+            }
+        }
+    } catch (e) { }
+
+    const isSubdir = typeof window !== 'undefined' && window.location && window.location.pathname.includes('/calculadora');
+    window.location.href = isSubdir ? '../index.html' : 'index.html';
 }
 
 /**

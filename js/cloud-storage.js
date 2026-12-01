@@ -7,13 +7,15 @@
 
 let isSyncingToCloud = false;
 let cloudSyncTimeout = null;
+const CLOUD_PENDING_SYNC_KEY = 'trading_journal_pending_cloud_sync';
 
 /**
  * Inicializa la sincronización al cargar la aplicación
  */
 async function initCloudSync() {
     const user = getCurrentUser();
-    if (!user) return;
+    if (!user || !user.id) return;
+    const targetUserId = String(user.id);
 
     updateCloudSyncIndicator('syncing');
 
@@ -21,14 +23,15 @@ async function initCloudSync() {
         // Refrescar estado real de suscripción desde PostgreSQL antes de sincronizar
         if (typeof apiFetchSubscription === 'function') {
             try {
-                const freshSub = await apiFetchSubscription(user.id);
-                if (freshSub) {
-                    user.subscription = freshSub;
+                const freshSub = await apiFetchSubscription(targetUserId);
+                const latestUser = getCurrentUser();
+                if (freshSub && latestUser && String(latestUser.id) === targetUserId) {
+                    latestUser.subscription = freshSub;
                     if (freshSub.trial_ends_at) {
-                        user.trial_ends_at = freshSub.trial_ends_at;
+                        latestUser.trial_ends_at = freshSub.trial_ends_at;
                     }
                     if (typeof saveUserSession === 'function') {
-                        saveUserSession(user);
+                        saveUserSession(latestUser);
                     }
                 }
             } catch (subErr) {
@@ -36,12 +39,16 @@ async function initCloudSync() {
             }
         }
 
-        await loadFromCloud(user.id);
-        
-        // Si hay datos locales que no estaban en la nube (ej. importación previa o recién migrado), sincronizarlos
-        if ((Array.isArray(realAccounts) && realAccounts.length > 0) || (Array.isArray(trades) && trades.length > 0)) {
-            await saveToCloud(user.id);
+        // Solo subir cambios locales pendientes propios de ESTE user_id (si quedaron offline)
+        const hasPendingOfflineSync = (typeof dbGet === 'function')
+            ? Boolean(await dbGet(CLOUD_PENDING_SYNC_KEY))
+            : false;
+
+        if (hasPendingOfflineSync && ((Array.isArray(realAccounts) && realAccounts.length > 0) || (Array.isArray(trades) && trades.length > 0))) {
+            await saveToCloud(targetUserId);
         }
+
+        await loadFromCloud(targetUserId);
 
         updateCloudSyncIndicator('synced');
     } catch (err) {
@@ -110,6 +117,8 @@ async function uploadBase64Image(base64Str, userId, prefix = 'trade') {
 async function loadFromCloud(userId) {
     const client = getSupabase();
     if (!client) return;
+    const activeUser = (typeof getCurrentUser === 'function') ? getCurrentUser() : null;
+    if (!activeUser || String(activeUser.id) !== String(userId)) return;
 
     // 1. Cargar Cuentas Reales
     const { data: dbAccounts, error: accErr } = await client
@@ -148,8 +157,12 @@ async function loadFromCloud(userId) {
         .eq('user_id', userId);
     if (snpErr) throw snpErr;
 
-    // Reconstruir Cuentas Reales (Fusión inteligente: nube manda si tiene datos)
-    if (Array.isArray(dbAccounts) && dbAccounts.length > 0) {
+    // Abortar si cambió el usuario durante la petición asíncrona
+    const postFetchUser = (typeof getCurrentUser === 'function') ? getCurrentUser() : null;
+    if (!postFetchUser || String(postFetchUser.id) !== String(userId)) return;
+
+    // Reconstruir Cuentas Reales (autoritativo incluso si está vacío)
+    if (Array.isArray(dbAccounts)) {
         const cloudAccounts = dbAccounts.map(a => {
             const rawAct = a.balance_actual;
             const parsedAct = (rawAct !== null && rawAct !== undefined && String(rawAct).trim() !== '') ? Number(rawAct) : null;
@@ -166,19 +179,25 @@ async function loadFromCloud(userId) {
         });
         realAccounts = cloudAccounts;
         await dbSet(STORAGE_KEY_REAL_ACCOUNTS, realAccounts);
+        if (activeRealAccountId !== null && !realAccounts.some(a => String(a.id) === String(activeRealAccountId))) {
+            activeRealAccountId = null;
+        }
     }
 
-    // Reconstruir Grupos
-    if (Array.isArray(dbGroups) && dbGroups.length > 0) {
+    // Reconstruir Grupos (autoritativo incluso si está vacío)
+    if (Array.isArray(dbGroups)) {
         accountGroups = dbGroups.map(g => ({
             id: isNaN(g.id) ? g.id : Number(g.id),
             name: g.name
         }));
         await dbSet(STORAGE_KEY_ACCOUNT_GROUPS, accountGroups);
+        if (activeAccountGroupId !== null && !accountGroups.some(g => String(g.id) === String(activeAccountGroupId))) {
+            activeAccountGroupId = null;
+        }
     }
 
-    // Reconstruir Sesiones de Backtesting
-    if (Array.isArray(dbSessions) && dbSessions.length > 0) {
+    // Reconstruir Sesiones de Backtesting (autoritativo incluso si está vacío)
+    if (!sessErr && Array.isArray(dbSessions)) {
         backtestSessions = dbSessions.map(s => ({
             id: isNaN(s.id) ? s.id : Number(s.id),
             name: s.name,
@@ -188,10 +207,13 @@ async function loadFromCloud(userId) {
             ...(s.data || {})
         }));
         await dbSet(STORAGE_KEY_SESSIONS, backtestSessions);
+        if (activeSessionId !== null && !backtestSessions.some(s => String(s.id) === String(activeSessionId))) {
+            activeSessionId = null;
+        }
     }
 
-    // Reconstruir Trades (Reales y Backtesting)
-    if (Array.isArray(dbTrades) && dbTrades.length > 0) {
+    // Reconstruir Trades (autoritativo incluso si está vacío)
+    if (Array.isArray(dbTrades)) {
         const realTradesList = [];
         const backtestTradesList = [];
 
@@ -235,20 +257,19 @@ async function loadFromCloud(userId) {
             }
         });
 
-        if (realTradesList.length > 0) {
-            await dbSet(STORAGE_KEY_REAL, realTradesList);
-            if (currentMode === 'real') trades = realTradesList;
-        }
-        if (backtestTradesList.length > 0) {
-            await dbSet(STORAGE_KEY_BACKTESTING, backtestTradesList);
-            if (currentMode === 'backtesting') trades = backtestTradesList;
-        }
+        await dbSet(STORAGE_KEY_REAL, realTradesList);
+        await dbSet(STORAGE_KEY_BACKTESTING, backtestTradesList);
+        trades = (currentMode === 'backtesting') ? backtestTradesList : realTradesList;
     }
 
-    // Reconstruir Historial de Balances
-    if (Array.isArray(dbSnapshots) && dbSnapshots.length > 0) {
+    // Reconstruir Historial de Balances (autoritativo incluso si está vacío)
+    if (Array.isArray(dbSnapshots)) {
         realBalanceHistory = dbSnapshots.map(s => s.snapshot_data || s);
         await dbSet(STORAGE_KEY_REAL_BALANCE_HISTORY, realBalanceHistory);
+    }
+
+    if (typeof dbSet === 'function') {
+        try { await dbSet(CLOUD_PENDING_SYNC_KEY, false); } catch (e) { }
     }
 
     // Refrescar vistas en pantalla
@@ -261,13 +282,18 @@ async function loadFromCloud(userId) {
  */
 function triggerCloudSave(immediate = false) {
     const user = getCurrentUser();
-    if (!user) return;
+    if (!user || !user.id) return;
+    const targetUserId = String(user.id);
+
+    if (typeof dbSet === 'function') {
+        dbSet(CLOUD_PENDING_SYNC_KEY, true).catch(() => {});
+    }
 
     updateCloudSyncIndicator('syncing');
     if (cloudSyncTimeout) clearTimeout(cloudSyncTimeout);
 
     if (immediate) {
-        return saveToCloud(user.id)
+        return saveToCloud(targetUserId)
             .then(() => updateCloudSyncIndicator('synced'))
             .catch(err => {
                 console.error("Error guardando en la nube:", err);
@@ -277,7 +303,7 @@ function triggerCloudSave(immediate = false) {
 
     cloudSyncTimeout = setTimeout(async () => {
         try {
-            await saveToCloud(user.id);
+            await saveToCloud(targetUserId);
             updateCloudSyncIndicator('synced');
         } catch (err) {
             console.error("Error guardando en la nube:", err);
@@ -291,9 +317,11 @@ function triggerCloudSave(immediate = false) {
  */
 async function saveToCloud(userId) {
     const client = getSupabase();
-    if (!client || isSyncingToCloud) return;
+    const activeUser = (typeof getCurrentUser === 'function') ? getCurrentUser() : null;
+    if (!client || isSyncingToCloud || !activeUser || String(activeUser.id) !== String(userId)) return;
 
     isSyncingToCloud = true;
+    let hadSyncError = false;
 
     try {
         // 1. Sincronizar Cuentas Reales
@@ -439,9 +467,19 @@ async function saveToCloud(userId) {
                 snapshot_at: s.createdAt || new Date().toISOString()
             }));
             const { error: snpErr } = await client.from('balance_snapshots').upsert(snpPayload, { onConflict: 'id' });
-            if (snpErr) console.error("Error upsert balance_snapshots:", snpErr);
+            if (snpErr) {
+                hadSyncError = true;
+                console.error("Error upsert balance_snapshots:", snpErr);
+            }
         }
 
+        if (!hadSyncError && typeof dbSet === 'function') {
+            try { await dbSet(CLOUD_PENDING_SYNC_KEY, false); } catch (e) { }
+        }
+
+    } catch (syncErr) {
+        hadSyncError = true;
+        throw syncErr;
     } finally {
         isSyncingToCloud = false;
     }

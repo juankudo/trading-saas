@@ -27,13 +27,88 @@ const initialTrades = [];
             });
         }
 
+        const LEGACY_UNSCOPED_APP_KEYS = [
+            "trading_journal_data",
+            "trading_journal_real_accounts",
+            "trading_journal_account_groups",
+            "trading_journal_real_balance_history",
+            "trading_journal_backtesting_data",
+            "trading_journal_backtesting_sessions",
+            "trading_journal_backtesting_pairs",
+            "trading_journal_global_metrics",
+            "trading_journal_mt5_bridge_config",
+            "trading_journal_mt5_bridge_state",
+            "trading_journal_custom_pairs",
+            "trading_journal_initial_balance_real"
+        ];
+
+        const LEGACY_UNSCOPED_LOCAL_KEYS = [
+            "journalBalanceCollapsedGroups",
+            "journal_tour_completed",
+            "journal_tour_never_show",
+            "journal_lifecycle_never_show",
+            "lot_calc_presets_v3",
+            "lot_calc_presets_v2",
+            "lot_calc_collapsed_groups_v1",
+            "calculatorPanelCollapsed",
+            "last_calc_balance",
+            "last_calc_risk",
+            "last_calc_inst",
+            "last_calc_currency",
+            "hideGoldPipsTip"
+        ];
+
+        function resolveUserStorageKey(key) {
+            return (typeof getScopedStorageKey === "function") ? getScopedStorageKey(key) : `anon:${key}`;
+        }
+
+        async function cleanupLegacyUnscopedStorage() {
+            try {
+                if (!localStorage.getItem("astrade_legacy_unscoped_purged_v1")) {
+                    const db = await openAppDB();
+                    await new Promise((resolve) => {
+                        try {
+                            const tx = db.transaction(STORE_NAME, "readwrite");
+                            const store = tx.objectStore(STORE_NAME);
+                            LEGACY_UNSCOPED_APP_KEYS.forEach(k => store.delete(k));
+                            tx.oncomplete = () => resolve();
+                            tx.onerror = () => resolve();
+                            tx.onabort = () => resolve();
+                        } catch (e) { resolve(); }
+                    });
+                    LEGACY_UNSCOPED_LOCAL_KEYS.forEach(k => {
+                        try { localStorage.removeItem(k); } catch (e) { }
+                    });
+                    localStorage.setItem("astrade_legacy_unscoped_purged_v1", "1");
+                }
+            } catch (e) { }
+        }
+
+        function resetAppMemoryState() {
+            trades = [];
+            realAccounts = [];
+            accountGroups = [];
+            backtestSessions = [];
+            realBalanceHistory = [];
+            globalMetricsEntries = [];
+            globalMetricsDeletedSourceKeys = [];
+            globalMetricsLoaded = false;
+            activeRealAccountId = null;
+            activeAccountGroupId = null;
+            activeSessionId = null;
+            monthlyCalendarSessionContextId = null;
+            dailyCalendarSessionContextId = null;
+            dailyCalendarRealAccountContextId = null;
+        }
+
         async function dbGet(key) {
             try {
+                const scopedKey = resolveUserStorageKey(key);
                 const db = await openAppDB();
                 return new Promise((resolve, reject) => {
                     const tx = db.transaction(STORE_NAME, "readonly");
                     const store = tx.objectStore(STORE_NAME);
-                    const req = store.get(key);
+                    const req = store.get(scopedKey);
                     req.onsuccess = () => resolve(req.result !== undefined ? req.result : null);
                     req.onerror = () => reject(req.error);
                 });
@@ -41,11 +116,12 @@ const initialTrades = [];
         }
 
         async function dbSet(key, value) {
+            const scopedKey = resolveUserStorageKey(key);
             const db = await openAppDB();
             return new Promise((resolve, reject) => {
                 const tx = db.transaction(STORE_NAME, "readwrite");
                 const store = tx.objectStore(STORE_NAME);
-                const req = store.put(value, key);
+                const req = store.put(value, scopedKey);
                 req.onsuccess = () => resolve();
                 req.onerror = () => reject(req.error);
             });
@@ -59,7 +135,7 @@ const initialTrades = [];
                 tx.oncomplete = () => resolve();
                 tx.onerror = () => reject(tx.error);
                 tx.onabort = () => reject(tx.error || new Error("La transacción de IndexedDB fue cancelada."));
-                entries.forEach(([key, value]) => store.put(value, key));
+                entries.forEach(([key, value]) => store.put(value, resolveUserStorageKey(key)));
             });
         }
 
@@ -298,6 +374,8 @@ const initialTrades = [];
         });
 
         document.addEventListener("DOMContentLoaded", async () => {
+            resetAppMemoryState();
+            await cleanupLegacyUnscopedStorage();
             await loadCustomPairs();
             await initDirectoryHandle();
             setupTradeTimeSessionListeners();
@@ -371,7 +449,7 @@ const initialTrades = [];
             return new Promise((resolve, reject) => {
                 const transaction = db.transaction("handles", "readwrite");
                 const store = transaction.objectStore("handles");
-                const request = store.put(handle, "backupDirectory");
+                const request = store.put(handle, resolveUserStorageKey("backupDirectory"));
                 request.onsuccess = () => resolve();
                 request.onerror = () => reject(request.error);
             });
@@ -381,7 +459,7 @@ const initialTrades = [];
             return new Promise((resolve, reject) => {
                 const transaction = db.transaction("handles", "readonly");
                 const store = transaction.objectStore("handles");
-                const request = store.get("backupDirectory");
+                const request = store.get(resolveUserStorageKey("backupDirectory"));
                 request.onsuccess = () => resolve(request.result || null);
                 request.onerror = () => reject(request.error);
             });
@@ -2842,7 +2920,7 @@ const initialTrades = [];
 
         function getBalanceCollapsedGroups() {
             try {
-                const raw = localStorage.getItem("journalBalanceCollapsedGroups");
+                const raw = localStorage.getItem(resolveUserStorageKey("journalBalanceCollapsedGroups"));
                 const parsed = raw ? JSON.parse(raw) : [];
                 return new Set(Array.isArray(parsed) ? parsed.map(String) : []);
             } catch (error) {
@@ -2852,7 +2930,7 @@ const initialTrades = [];
 
         function saveBalanceCollapsedGroups(collapsed) {
             try {
-                localStorage.setItem("journalBalanceCollapsedGroups", JSON.stringify(Array.from(collapsed)));
+                localStorage.setItem(resolveUserStorageKey("journalBalanceCollapsedGroups"), JSON.stringify(Array.from(collapsed)));
             } catch (error) {
                 // Preferencia de UI: si no se puede guardar, seguimos con el estado por defecto.
             }
@@ -7553,7 +7631,7 @@ function renderMonthlyPerformance() {
 
             const dontShowChk = document.getElementById('tourDontShowAgainCheck');
             if (dontShowChk) {
-                dontShowChk.checked = localStorage.getItem('journal_tour_never_show') === 'true';
+                dontShowChk.checked = localStorage.getItem(resolveUserStorageKey('journal_tour_never_show')) === 'true';
             }
             renderTourStep(0);
         }
@@ -7707,10 +7785,10 @@ function renderMonthlyPerformance() {
         function toggleTourDontShowAgain(isChecked) {
             try {
                 if (isChecked) {
-                    localStorage.setItem('journal_tour_completed', 'true');
-                    localStorage.setItem('journal_tour_never_show', 'true');
+                    localStorage.setItem(resolveUserStorageKey('journal_tour_completed'), 'true');
+                    localStorage.setItem(resolveUserStorageKey('journal_tour_never_show'), 'true');
                 } else {
-                    localStorage.removeItem('journal_tour_never_show');
+                    localStorage.removeItem(resolveUserStorageKey('journal_tour_never_show'));
                 }
             } catch (e) { }
         }
@@ -7718,9 +7796,9 @@ function renderMonthlyPerformance() {
         function toggleLifecycleDontShow(isChecked) {
             try {
                 if (isChecked) {
-                    localStorage.setItem('journal_lifecycle_never_show', 'true');
+                    localStorage.setItem(resolveUserStorageKey('journal_lifecycle_never_show'), 'true');
                 } else {
-                    localStorage.removeItem('journal_lifecycle_never_show');
+                    localStorage.removeItem(resolveUserStorageKey('journal_lifecycle_never_show'));
                 }
             } catch (e) { }
         }
@@ -7734,10 +7812,10 @@ function renderMonthlyPerformance() {
             }
 
             try {
-                localStorage.setItem('journal_tour_completed', 'true');
+                localStorage.setItem(resolveUserStorageKey('journal_tour_completed'), 'true');
                 const chk = document.getElementById('tourDontShowAgainCheck');
                 if ((chk && chk.checked) || isFromDismiss) {
-                    localStorage.setItem('journal_tour_never_show', 'true');
+                    localStorage.setItem(resolveUserStorageKey('journal_tour_never_show'), 'true');
                 }
             } catch (e) { }
 
@@ -7756,8 +7834,8 @@ function renderMonthlyPerformance() {
         function initTourAutoTrigger() {
             try {
                 if (typeof window !== 'undefined' && (window.__SMOKE_TEST__ || window.__smokeTestRunning)) return;
-                if (localStorage.getItem('journal_tour_never_show') === 'true') return;
-                const tourDone = localStorage.getItem('journal_tour_completed');
+                if (localStorage.getItem(resolveUserStorageKey('journal_tour_never_show')) === 'true') return;
+                const tourDone = localStorage.getItem(resolveUserStorageKey('journal_tour_completed'));
                 if (!tourDone) {
                     setTimeout(() => {
                         startAppTour();
@@ -7792,7 +7870,7 @@ function renderMonthlyPerformance() {
             modal.classList.remove('hidden');
             const chk = document.getElementById('lifecycleGuideDontShow');
             if (chk) {
-                chk.checked = localStorage.getItem('journal_lifecycle_never_show') === 'true';
+                chk.checked = localStorage.getItem(resolveUserStorageKey('journal_lifecycle_never_show')) === 'true';
             }
             setTradeLifecycleStep(initialStep);
         }

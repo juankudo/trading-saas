@@ -116,10 +116,10 @@ async function apiSignIn(email, password) {
  */
 async function apiSignOut() {
     const client = getSupabase();
-    if (client) {
+    if (client && client.auth && typeof client.auth.signOut === 'function') {
         try { await client.auth.signOut(); } catch (e) { }
     }
-    logout();
+    await logout(true);
 }
 
 /**
