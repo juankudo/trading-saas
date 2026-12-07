@@ -5,6 +5,60 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/
 
 ---
 
+## [v3.9.39] - 2026-12-07
+
+### 🔥 Extensión de Promociones Black Friday (-20% OFF) hasta las 00:00 CET
+- **Landings Públicas (`index.html`, `en.html`):**
+  - Extendida la constante `PROMO_END` de `2026-12-06T23:59:59+01:00` a `2026-12-07T23:59:59+01:00` (medianoche de España / 00:00 del 8 de diciembre).
+  - Actualizado el banner superior en fase activa con el aviso **"Extendido · Últimas horas"** / **"Extended · Last hours"**, el badge del Hero (**Solo Hoy hasta 00:00 CET**) y el texto de la sección de precios al **7 de Diciembre (23:59 CET)**.
+- **Checkout & Pagos (`js/payments.js`, `js/i18n.js`, `app.html`, `supabase/functions/_shared/pricing.ts`):**
+  - Extendida `PROMO_END_MS` a `2026-12-07T23:59:59+01:00` tanto en el cliente (`js/payments.js`) como en el catálogo compartido de Edge Functions (`pricing.ts`).
+  - Actualizado el banner promocional del modal de Checkout (`app.html` + `js/i18n.js` ES/EN) para indicar **"20% OFF extendido solo por hoy (hasta las 00:00 CET)"**.
+  - Actualizado el cache-busting de `js/payments.js` y `js/i18n.js` en `app.html` a `?v=3.9.39`.
+
+---
+
+## [v3.9.38] - 2026-12-07
+
+### 🎬 Nuevo Reel XL Mobile-First (`AsTradeRealityReel` — *"Te falta verte"*) & Pack SEO IG
+- **Optimización Mobile-First y Compatibilidad IG (`SubtitleOverlay.tsx`, `SceneReality*.tsx`):**
+  - Subtítulos ampliados de `38px` a `46px` y reposicionados a `top: 1215` para lectura cómoda en móviles pequeños y visibilidad total en **Reels 9:16** y **Feed/Grid 4:5**.
+  - Escenas XL de 2 columnas (`>= 23–38px` en tarjetas, `52px` en titulares) con `AnimatedTraderCharacter` en estados `"before"` (montaña rusa `+$320` / `-$340`) y `"after"` (sin señales, datos reales).
+- **Composición y Pipeline (`AsTradeRealityReel.tsx`, `Root.tsx`, `scripts/audio/generate_reality_reel_audio.py`, `scripts/render/capture_reality_reel_screenshots.py`):**
+  - Nuevo Short/Reel (`1080×1920`, `30 fps`, `36.05s`, sin Intro, `es-MX-JorgeNeural`) renderizado en Google Colab GPU T4 → `content/deliverables/videos/AsTrade_IG_RealityReel_1080x1920.mp4`.
+- **SEO & Copywriting IG (`content/deliverables/social/AsTrade_IG_RealityReel_SEO_Copy.md`):**
+  - Descripción optimizada para buscador de Instagram, textos de portada 4:5 y bloques de hashtags segmentados.
+
+---
+
+## [v3.9.37] - 2026-12-06
+
+### 🎬 Nuevo Reel 2.5D (`AsTradeBeforeAfterReel` — *"El de antes / después"*, sin Intro & Trader Animado)
+- **Personaje Trader Animado (`remotion/src/components/AnimatedTraderCharacter.tsx`):**
+  - Nuevo componente vectorial articulado en Remotion (`mode="before" | "after"`) con postura, cejas/ojos, expresión facial, manos activas sobre escritorio/mouse y reflejo de luz del monitor sobre lentes y auriculares (100% determinista y Zero-Blur).
+- **Composición Remotion (`remotion/src/compositions/AsTradeBeforeAfterReel.tsx`, `Root.tsx`):**
+  - Nuevo Short/Reel vertical 9:16 (`1080×1920`, `30 fps`, `36.05s`) sin Intro animada (`introFrames: 0`): `SceneBefore25D.tsx` → `SceneAfter25D.tsx` → `SceneBeforeAfterRealShowcase.tsx` (3 capturas `@2x` de `app.html`: Dashboard por sesión, Bitácora con errores/notas y Metas/Reglas de límite diario) → `OutroPainCompact.tsx`.
+- **Audio & Capturas (`scripts/audio/generate_before_after_reel_audio.py`, `scripts/render/capture_before_after_reel_screenshots.py`):**
+  - Narración `es-MX-JorgeNeural` en español neutro, BGM con *sidechain ducking* (`-15 LUFS`) y SFX.
+  - Capturas `@2x` con claves IndexedDB aisladas (`u:usr_astrade_pro:...`).
+  - Entregable generado en `content/deliverables/videos/AsTrade_IG_BeforeAfterReel_1080x1920.mp4`.
+
+---
+
+## [v3.9.36] - 2026-12-04
+
+### 🎬 Nuevo Reel 2.5D (`AsTradePainReel` — *"El del dolor"*, sin Intro) & Acondicionamiento Colab CLI
+- **Composición Remotion (`remotion/src/compositions/AsTradePainReel.tsx`, `Root.tsx`):**
+  - Nuevo Reel vertical 9:16 (`1080×1920`, `30 fps`, `42.05s`) que arranca **directamente en el frame `0` con el hook de dolor** (`introFrames: 0`, sin `IntroAnimada`), seguido de `ScenePainProblem25D.tsx` (`+$5` miedo vs `-$40` FOMO), `ScenePainDiagnosis25D.tsx` (`Mismo Horario` / `Por Venganza` / `Sin Plan` → `2 trades/día con plan`), `ScenePainRealShowcase.tsx` (3 capturas `@2x` de `app.html`: Bitácora, Calendario Diario y Dashboard con curva en U) y `OutroPainCompact.tsx` (`4.0s`, `Link en bio · astradehub.com`).
+- **Audio & Capturas (`scripts/audio/generate_pain_reel_audio.py`, `scripts/render/capture_pain_reel_screenshots.py`):**
+  - Narración `es-MX-JorgeNeural` en español neutro, BGM con *sidechain ducking* (`-15 LUFS`) y SFX.
+  - Capturas `@2x` compatibles con aislamiento `u:<user_id>:` (`v3.9.34+`).
+- **Infraestructura Google Colab CLI (`scripts/cloud/`):**
+  - Instalado `google-colab-cli` y actualizados los orquestadores `run_colab_render_*.py` para detectar `colab.exe` dinámicamente sin rutas fijas de usuario.
+  - Entregable generado en `content/deliverables/videos/AsTrade_IG_PainReel_1080x1920.mp4`.
+
+---
+
 ## [v3.9.35] - 2026-12-01
 
 ### 🏆 Backtesting Fondeo — Aislamiento Estricto entre Fases (Fase 1 / Fase 2 / Fondeada)
@@ -54,6 +108,51 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/
 - **Webhook Stripe (`supabase/functions/stripe-webhook/index.ts`):**
   - Implementada verificación nativa HMAC-SHA256 (`verifyStripeWebhookSignature`) usando solo `STRIPE_WEBHOOK_SECRET` (`whsec_...`), sin requerir `STRIPE_SECRET_KEY`.
   - Soporte completo para `checkout.session.completed` en modo `subscription` (1M) y `payment` (3M/6M/12M pago único), detectando el plan por `STRIPE_LINK_*` o `amount_total` y sumando días de trial restantes.
+
+---
+
+## [v3.9.34] - 2026-12-03
+
+### 🎬 Reel Promocional Narrado 2.5D "Preso de las Evaluaciones" (Remotion + Google Colab T4)
+- **Composición Continua en Remotion (`remotion/src/compositions/AsTradeStagnantReel.tsx`):**
+  - Integración fluida de `AsTradeIntro` (4s) + escena 2.5D del trader estancado (`SceneStagnantProblem25D.tsx`: bucle `+4.2% → Reset 0%` por reglas invisibles rotas de drawdown/consistencia) + radiografía y giro con `astradehub.com` (`SceneStagnantBreakthrough25D.tsx`: alertas en vivo y Backtesting Pro) + demostración real con capturas `@2x` pobladas y animadas (`SceneStagnantRealShowcase.tsx`: zoom suave + cursor animado sobre `#account-goal-panel`, `#fondeo-panel` Backtesting Pro y `#section-dashboard`) + `AsTradeOutro` (6s).
+- **Audio Narrado y Pronunciación Inglesa (`scripts/audio/generate_stagnant_reel_audio.py`):**
+  - Locución en español con Edge TTS (`es-MX-JorgeNeural`, `+6%`) y normalización fonética inglesa para `trader`, `trading`, `stop loss`, `break even`, `take profit`, `drawdown`, `backtesting` y `profit split`, mezclada con música BGM con *sidechain ducking* y SFX sincronizados.
+- **Kit Instagram & Pipeline Cloud Colab CLI (`content/deliverables/copies/stagnant_evals_reel_instagram_kit.md`, `scripts/cloud/`):**
+  - Guion completo, descripción lista para publicar y 3 bloques de hashtags segmentados.
+  - Pipeline 100% en la nube (`package_stagnant_reel_bundle.py`, `remote_runner_stagnant_reel.py`, `run_colab_render_stagnant_reel.py`) ejecutado sin carga de CPU/RAM local.
+- **Entregable Final (`content/deliverables/videos/AsTrade_IG_StagnantReel_1080x1920.mp4`):**
+  - Video vertical `1080×1920`, `30 fps`, `65.05s`, H.264 + AAC estéreo (`48 kHz`), junto con fotogramas de auditoría QA en `content/deliverables/videos/audit_frames_stagnant_reel/`.
+
+---
+
+## [v3.9.33] - 2026-12-02
+
+### 🎬 Reel Promocional Narrado 2.5D "Bitácora Pro Multiplataforma" (Remotion + Google Colab T4)
+- **Composición Continua en Remotion (`remotion/src/compositions/AsTradeJournalReel.tsx`):**
+  - Integración fluida de `AsTradeIntro` (4s) + escena 2.5D del problema (`SceneJournalProblem25D.tsx`: trader operando a ciegas con hojas de Excel, papel y OneNote y cuentas cayendo) + descubrimiento de fuga en Sesión de Londres y giro alcista (`SceneJournalDiscovery25D.tsx`) + demostración con 4 capturas reales `@2x` de `app.html` (`SceneJournalRealShowcase.tsx`: ingreso de entradas `#tradeModal`, métricas `#section-dashboard` en marco multiplataforma PC + móvil y agrupación/múltiples balances `#section-sessions`) + `AsTradeOutro` (6s).
+- **Audio Narrado y Pronunciación Inglesa (`scripts/audio/generate_journal_reel_audio.py`):**
+  - Locución en español con Edge TTS (`es-MX-JorgeNeural`, `+6%`) con fonética anglosajona calibrada para `trader`, `trading`, `stop loss`, `break even` y `take profit`, mezclada con música BGM con *sidechain ducking* y SFX sincronizados.
+- **Kit Instagram & Pipeline Cloud Colab CLI (`content/deliverables/copies/journal_reel_instagram_kit.md`, `scripts/cloud/`):**
+  - Guion completo, caption listo para Instagram Reels y 3 bloques de hashtags segmentados.
+  - Pipeline 100% en la nube (`package_journal_reel_bundle.py`, `remote_runner_journal_reel.py`, `run_colab_render_journal_reel.py`) ejecutado sin consumo de cómputo pesado local.
+- **Entregable Final (`content/deliverables/videos/AsTrade_IG_JournalReel_1080x1920.mp4`):**
+  - Video vertical `1080×1920`, `30 fps`, `65.05s`, H.264 + AAC estéreo (`48 kHz`), junto con fotogramas de auditoría QA en `content/deliverables/videos/audit_frames_journal_reel/`.
+
+---
+
+## [v3.9.32] - 2026-12-01
+
+### 🎬 Reel Promocional Narrado 2.5D "Calculadora Pro Multi-Cuenta" (Remotion + Google Colab T4)
+- **Composición Continua en Remotion (`remotion/src/compositions/AsTradeCalcReel.tsx`):**
+  - Integración fluida de `AsTradeIntro` (4s) + escena 2.5D del trader frente al PC (`SceneProblem25D.tsx`: cálculo manual lento en múltiples cuentas y pantalla en rojo por error en Stop Loss) + transición a setups de AsTrade (`SceneSolutionSetups25D.tsx`) + demostración con capturas `@2x` reales de `calculadora/` (`SceneRealAppShowcase.tsx`) + `AsTradeOutro` (6s).
+  - Subtítulos dinámicos sincronizados (`SubtitleOverlay.tsx`) y estándar **Zero-Blur** / **Marca Blanca**.
+- **Audio Narrado y Mezcla Profesional (`scripts/audio/generate_calc_reel_audio.py`):**
+  - Locución en español con Edge TTS (`es-MX-JorgeNeural`), música BGM con *sidechain ducking* y SFX sincronizados (teclado, alertas y transiciones).
+- **Pipeline 100% Cloud en Google Colab CLI (`scripts/cloud/`):**
+  - Añadidos `package_calc_reel_bundle.py`, `remote_runner_calc_reel.py` y `run_colab_render_calc_reel.py` para capturar pantallas, sintetizar audio, compilar TypeScript y renderizar el MP4 final en la nube sin carga de CPU/RAM local.
+- **Entregable Final (`content/deliverables/videos/AsTrade_IG_CalcReel_1080x1920.mp4`):**
+  - Video vertical `1080×1920`, `30 fps`, `55.96s`, H.264 + AAC estéreo (`48 kHz`), junto con fotogramas de auditoría QA en `content/deliverables/videos/audit_frames_calc_reel/`.
 
 ---
 

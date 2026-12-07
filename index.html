@@ -161,7 +161,7 @@
                 <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-950/70 border border-emerald-500/40 text-emerald-400 text-[11px] font-bold mb-2 shadow-inner">
                     <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
                     <i class="fa-solid fa-tag text-emerald-400 text-xs"></i>
-                    <span>Black Friday 2026 · 20% OFF de Lanzamiento en Todos los Planes</span>
+                    <span>Black Friday Extendido Solo Hoy (hasta 00:00 CET) · 20% OFF en Todos los Planes</span>
                 </div>
 
                 <!-- Headline -->
@@ -2605,7 +2605,7 @@
                 <span class="text-xs sm:text-sm font-black uppercase tracking-wider text-emerald-400 block mb-1">🔥 Ofertas de Lanzamiento · Black Friday</span>
                 <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mb-2">Precios Especiales de Lanzamiento (20% OFF)</h2>
                 <p class="text-gray-400 text-xs sm:text-sm max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed">
-                    Aprovecha el 20% de descuento por tiempo limitado hasta el 6 de Diciembre. En planes trimestral, semestral y anual congelas un descuento aún más jugoso. Todos incluyen 7 días de prueba gratis ($0 hoy).
+                    Aprovecha el 20% de descuento extendido por últimas horas hasta hoy 7 de Diciembre (23:59 CET). En planes trimestral, semestral y anual congelas un descuento aún más jugoso. Todos incluyen 7 días de prueba gratis ($0 hoy).
                 </p>
 
                 <!-- 4 Pricing Cards Row (Desktop: 4 cols, Tablet: 2 cols, Mobile: Stacked) -->
@@ -6426,8 +6426,8 @@
         function initBlackFridayCampaignCountdown() {
             // Fase 1: Inicio del Lanzamiento en Vivo (30 Noviembre 2026 a las 21:00 CET)
             const LAUNCH_START = new Date('2026-11-30T21:00:00+01:00').getTime();
-            // Fase 2: Cierre Oficial de Ofertas (06 Diciembre 2026 a las 23:59:59 CET)
-            const PROMO_END = new Date('2026-12-06T23:59:59+01:00').getTime();
+            // Fase 2: Cierre Oficial Extendido de Ofertas (07 Diciembre 2026 a las 23:59:59 CET)
+            const PROMO_END = new Date('2026-12-07T23:59:59+01:00').getTime();
 
             function updateCampaign() {
                 const now = Date.now();
@@ -6450,8 +6450,8 @@
                     }
                 } else if (now < PROMO_END) {
                     targetDate = PROMO_END;
-                    if (badge) badge.innerHTML = '<i class="fa-solid fa-fire text-[9px]"></i> Black Friday';
-                    if (label) label.innerHTML = '¡Oferta Especial de Lanzamiento: <strong>20% OFF</strong> en todos los planes!';
+                    if (badge) badge.innerHTML = '<i class="fa-solid fa-fire text-[9px]"></i> Extendido · Últimas horas';
+                    if (label) label.innerHTML = '¡Black Friday extendido hoy hasta las 00:00 CET! <strong>20% OFF</strong> en todos los planes:';
                     if (timerPrefix) timerPrefix.textContent = 'Termina en:';
                     if (link) {
                         link.innerHTML = 'Ver Ofertas &rarr;';

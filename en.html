@@ -161,7 +161,7 @@
                 <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-950/70 border border-emerald-500/40 text-emerald-400 text-[11px] font-bold mb-2 shadow-inner">
                     <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
                     <i class="fa-solid fa-tag text-emerald-400 text-xs"></i>
-                    <span>Black Friday 2026 · 20% OFF Launch Deals on All Plans</span>
+                    <span>Black Friday Extended Today Only (until 00:00 CET) · 20% OFF on All Plans</span>
                 </div>
 
                 <!-- Headline -->
@@ -2605,7 +2605,7 @@
                 <span class="text-xs sm:text-sm font-black uppercase tracking-wider text-emerald-400 block mb-1">🔥 Official Launch Offers · Black Friday</span>
                 <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mb-2">Special Launch Pricing (20% OFF)</h2>
                 <p class="text-gray-400 text-xs sm:text-sm max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed">
-                    Take advantage of our 20% launch discount until December 6. Multi-month plans lock in the biggest savings. All plans include a 7-day free trial ($0 today).
+                    Take advantage of our extended 20% launch discount until today, December 7 (23:59 CET). Multi-month plans lock in the biggest savings. All plans include a 7-day free trial ($0 today).
                 </p>
 
                 <!-- 4 Pricing Cards Row (Desktop: 4 cols, Tablet: 2 cols, Mobile: Stacked) -->
@@ -6426,8 +6426,8 @@
         function initBlackFridayCampaignCountdown() {
             // Phase 1: Live Launch Stream Start (Nov 30, 2026 at 21:00 CET)
             const LAUNCH_START = new Date('2026-11-30T21:00:00+01:00').getTime();
-            // Phase 2: Official Deal Closing (Dec 6, 2026 at 23:59:59 CET)
-            const PROMO_END = new Date('2026-12-06T23:59:59+01:00').getTime();
+            // Phase 2: Extended Official Deal Closing (Dec 7, 2026 at 23:59:59 CET)
+            const PROMO_END = new Date('2026-12-07T23:59:59+01:00').getTime();
 
             function updateCampaign() {
                 const now = Date.now();
@@ -6450,8 +6450,8 @@
                     }
                 } else if (now < PROMO_END) {
                     targetDate = PROMO_END;
-                    if (badge) badge.innerHTML = '<i class="fa-solid fa-fire text-[9px]"></i> Black Friday';
-                    if (label) label.innerHTML = 'Official Launch Deal: <strong>20% OFF</strong> on all plans!';
+                    if (badge) badge.innerHTML = '<i class="fa-solid fa-fire text-[9px]"></i> Extended · Last hours';
+                    if (label) label.innerHTML = 'Black Friday extended today until 00:00 CET! <strong>20% OFF</strong> on all plans:';
                     if (timerPrefix) timerPrefix.textContent = 'Ends in:';
                     if (link) {
                         link.innerHTML = 'View Deals &rarr;';

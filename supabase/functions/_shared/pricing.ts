@@ -9,7 +9,7 @@ export interface PlanDefinition {
   labelEn: string;
 }
 
-export const PROMO_END_MS = Date.parse("2026-12-06T23:59:59+01:00");
+export const PROMO_END_MS = Date.parse("2026-12-07T23:59:59+01:00");
 
 export const PLAN_CATALOG: Record<PlanInterval, PlanDefinition> = {
   month: {
