@@ -5,6 +5,7 @@ import {
   computeExtendedPeriodEndIso,
   isPlanInterval,
   PLAN_CATALOG,
+  resolvePlanIntervalFromAmountCents,
   type PlanInterval,
 } from "../_shared/pricing.ts";
 
@@ -81,12 +82,35 @@ function resolvePlanIntervalFromSession(session: Stripe.Checkout.Session): PlanI
   const metaInterval = session.metadata?.plan_interval;
   if (isPlanInterval(metaInterval)) return metaInterval;
 
-  if (session.mode === "subscription") return "month";
+  const subtotalCents = Number(session.amount_subtotal ?? 0);
+  const totalCents = Number(session.amount_total ?? 0);
+  const effectiveCents = subtotalCents > 0 ? subtotalCents : totalCents;
+  return resolvePlanIntervalFromAmountCents(effectiveCents);
+}
 
-  const amountCents = Number(session.amount_total ?? 0);
-  if (amountCents >= 18000) return "year";
-  if (amountCents >= 9500) return "semester";
-  if (amountCents >= 4500) return "quarter";
+function resolveInvoicePeriodRange(invoice: Stripe.Invoice): { maxEndUnix: number; durationDays: number } {
+  const lines = invoice.lines?.data ?? [];
+  let maxEnd = 0;
+  let maxDurationDays = 0;
+  for (const line of lines) {
+    const start = Number(line?.period?.start ?? 0);
+    const end = Number(line?.period?.end ?? 0);
+    if (Number.isFinite(end) && end > maxEnd) {
+      maxEnd = end;
+    }
+    if (Number.isFinite(start) && Number.isFinite(end) && end > start) {
+      const days = (end - start) / 86400;
+      if (days > maxDurationDays) maxDurationDays = days;
+    }
+  }
+  return { maxEndUnix: maxEnd, durationDays: maxDurationDays };
+}
+
+function resolvePlanIntervalFromDurationDays(days: number): PlanInterval | null {
+  if (!Number.isFinite(days) || days < 20) return null;
+  if (days >= 330) return "year";
+  if (days >= 150) return "semester";
+  if (days >= 75) return "quarter";
   return "month";
 }
 
@@ -223,44 +247,123 @@ Deno.serve(async (req: Request) => {
             ? invoice.subscription
             : invoice.subscription?.id ?? null;
 
+        amountUsd = invoice.amount_paid ? invoice.amount_paid / 100 : null;
+
         // Ignore the initial invoice already processed by checkout.session.completed
         if (!subId || invoice.billing_reason === "subscription_create") {
+          if (invoice.customer_email) {
+            const { data: profileMatch } = await supabaseAdmin
+              .from("profiles")
+              .select("id")
+              .eq("email", invoice.customer_email.toLowerCase())
+              .maybeSingle();
+            affectedUserId = profileMatch?.id ?? null;
+          }
           break;
         }
 
-        let periodEndUnix = invoice.lines?.data?.[0]?.period?.end ?? 0;
+        const customerId =
+          typeof invoice.customer === "string"
+            ? invoice.customer
+            : invoice.customer?.id ?? null;
+
+        let { data: existingSub } = await supabaseAdmin
+          .from("subscriptions")
+          .select("user_id, status, plan_interval, trial_ends_at, current_period_end")
+          .eq("stripe_subscription_id", subId)
+          .maybeSingle();
+
+        if (!existingSub && customerId) {
+          const { data: byCustomer } = await supabaseAdmin
+            .from("subscriptions")
+            .select("user_id, status, plan_interval, trial_ends_at, current_period_end")
+            .eq("stripe_customer_id", customerId)
+            .maybeSingle();
+          existingSub = byCustomer;
+        }
+
+        const { maxEndUnix, durationDays } = resolveInvoicePeriodRange(invoice);
+        let periodEndUnix = maxEndUnix;
         let cancelAtEnd = false;
         let metaUserId: string | null = null;
+        let subMetaInterval: unknown = null;
 
         if (stripe) {
           try {
             const sub = await stripe.subscriptions.retrieve(subId);
-            periodEndUnix = periodEndUnix || sub.current_period_end;
+            periodEndUnix = Math.max(periodEndUnix, Number(sub.current_period_end ?? 0));
             cancelAtEnd = Boolean(sub.cancel_at_period_end);
             metaUserId = sub.metadata?.user_id ?? null;
+            subMetaInterval = sub.metadata?.plan_interval ?? null;
           } catch (subErr) {
             console.warn("[stripe-webhook] Optional invoice sub retrieve skipped:", subErr);
           }
         }
 
-        const newEndIso = periodEndUnix
-          ? new Date(periodEndUnix * 1000).toISOString()
-          : new Date(Date.now() + 30 * 86_400_000).toISOString();
-        amountUsd = invoice.amount_paid ? invoice.amount_paid / 100 : null;
+        const subtotalCents = Number(invoice.subtotal ?? 0);
+        const paidCents = Number(invoice.amount_paid ?? 0);
+        const effectiveCents = subtotalCents > 0 ? subtotalCents : paidCents;
+        const amountDerivedInterval = resolvePlanIntervalFromAmountCents(effectiveCents);
+        const durationDerivedInterval = resolvePlanIntervalFromDurationDays(durationDays);
 
-        const { data: updatedRows } = await supabaseAdmin
-          .from("subscriptions")
-          .update({
-            status: "active",
-            plan_interval: "month",
-            current_period_end: newEndIso,
-            cancel_at_period_end: cancelAtEnd,
-            updated_at: new Date().toISOString(),
-          })
-          .eq("stripe_subscription_id", subId)
-          .select("user_id");
+        let resolvedInterval: PlanInterval;
+        if (isPlanInterval(subMetaInterval)) {
+          resolvedInterval = subMetaInterval;
+        } else if (durationDerivedInterval) {
+          resolvedInterval = durationDerivedInterval;
+        } else if (effectiveCents >= 4500) {
+          resolvedInterval = amountDerivedInterval;
+        } else if (isPlanInterval(existingSub?.plan_interval)) {
+          resolvedInterval = existingSub.plan_interval;
+        } else {
+          resolvedInterval = amountDerivedInterval;
+        }
 
-        affectedUserId = updatedRows?.[0]?.user_id ?? metaUserId ?? null;
+        const planDays = PLAN_CATALOG[resolvedInterval].days;
+        const existingEndMs = existingSub?.current_period_end
+          ? Date.parse(existingSub.current_period_end)
+          : NaN;
+
+        let newEndMs: number;
+        if (periodEndUnix > 0) {
+          const stripeEndMs = periodEndUnix * 1000;
+          newEndMs = Number.isFinite(existingEndMs)
+            ? Math.max(stripeEndMs, existingEndMs)
+            : stripeEndMs;
+        } else {
+          newEndMs = Date.parse(computeExtendedPeriodEndIso(existingSub ?? null, planDays));
+        }
+
+        const newEndIso = new Date(newEndMs).toISOString();
+        const targetUserId = existingSub?.user_id ?? metaUserId ?? null;
+
+        if (targetUserId) {
+          await supabaseAdmin
+            .from("subscriptions")
+            .update({
+              status: "active",
+              plan_interval: resolvedInterval,
+              stripe_subscription_id: subId,
+              current_period_end: newEndIso,
+              cancel_at_period_end: cancelAtEnd,
+              updated_at: new Date().toISOString(),
+            })
+            .eq("user_id", targetUserId);
+          affectedUserId = targetUserId;
+        } else {
+          const { data: updatedRows } = await supabaseAdmin
+            .from("subscriptions")
+            .update({
+              status: "active",
+              plan_interval: resolvedInterval,
+              current_period_end: newEndIso,
+              cancel_at_period_end: cancelAtEnd,
+              updated_at: new Date().toISOString(),
+            })
+            .eq("stripe_subscription_id", subId)
+            .select("user_id");
+          affectedUserId = updatedRows?.[0]?.user_id ?? null;
+        }
         break;
       }
 
@@ -289,6 +392,12 @@ Deno.serve(async (req: Request) => {
       case "customer.subscription.updated": {
         const sub = event.data.object as Stripe.Subscription;
 
+        const { data: existingSub } = await supabaseAdmin
+          .from("subscriptions")
+          .select("user_id, current_period_end")
+          .eq("stripe_subscription_id", sub.id)
+          .maybeSingle();
+
         let mappedStatus = "active";
         if (sub.status === "past_due" || sub.status === "unpaid") {
           mappedStatus = "past_due";
@@ -309,8 +418,18 @@ Deno.serve(async (req: Request) => {
           updated_at: new Date().toISOString(),
         };
 
+        if (isPlanInterval(sub.metadata?.plan_interval)) {
+          updatePayload.plan_interval = sub.metadata.plan_interval;
+        }
+
         if (endUnix) {
-          updatePayload.current_period_end = new Date(endUnix * 1000).toISOString();
+          const stripeEndMs = endUnix * 1000;
+          const existingEndMs = existingSub?.current_period_end
+            ? Date.parse(existingSub.current_period_end)
+            : NaN;
+          if (!Number.isFinite(existingEndMs) || stripeEndMs > existingEndMs) {
+            updatePayload.current_period_end = new Date(stripeEndMs).toISOString();
+          }
         }
 
         const { data: updatedRows } = await supabaseAdmin
@@ -319,7 +438,7 @@ Deno.serve(async (req: Request) => {
           .eq("stripe_subscription_id", sub.id)
           .select("user_id");
 
-        affectedUserId = updatedRows?.[0]?.user_id ?? sub.metadata?.user_id ?? null;
+        affectedUserId = updatedRows?.[0]?.user_id ?? existingSub?.user_id ?? sub.metadata?.user_id ?? null;
         break;
       }
 

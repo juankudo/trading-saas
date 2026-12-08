@@ -23,12 +23,12 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/styles.css?v=3.9.29">
     <script src="js/theme.js?v=3.9.29"></script>
-    <script src="js/i18n.js?v=3.9.39"></script>
-    <script src="js/auth.js?v=3.9.34"></script>
+    <script src="js/i18n.js?v=3.9.40"></script>
+    <script src="js/auth.js?v=3.9.40"></script>
     <!-- Supabase JS Client -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/supabase-client.js?v=3.9.34"></script>
-    <script src="js/payments.js?v=3.9.39"></script>
+    <script src="js/payments.js?v=3.9.40"></script>
     <script src="js/cloud-storage.js?v=3.9.34"></script>
     <script>
         (function() {
@@ -1359,6 +1359,16 @@
                     </div>
                 </div>
 
+                <!-- Resumen de Suscripción Actual (visible solo si el usuario tiene membresía activa) -->
+                <div id="checkout-current-plan-summary" class="hidden bg-emerald-950/35 border border-emerald-700/50 rounded-xl p-3 text-left space-y-1">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <span id="checkout-current-plan-title" class="text-xs font-extrabold text-white">Plan actual: Pro</span>
+                        <span id="checkout-current-plan-status" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Activo</span>
+                    </div>
+                    <div id="checkout-current-plan-expiry" class="text-[11px] font-semibold text-emerald-300">Vence el --/--/----</div>
+                    <div id="checkout-current-plan-note" class="text-[10px] text-gray-400 leading-snug">Si adquieres otro plan, el tiempo se acumulará desde tu vencimiento actual.</div>
+                </div>
+
                 <!-- Selector de Períodos -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-gray-900/90 border border-gray-800 p-1.5 rounded-xl text-center">
                     <button type="button" id="checkout-period-month" onclick="selectCheckoutPeriod('month')" class="px-2.5 py-2 text-xs font-extrabold rounded-lg bg-emerald-500 text-gray-950 shadow transition">
@@ -1751,7 +1761,7 @@
     </div>
 
 
-    <script src="js/app.js?v=3.9.35"></script>
+    <script src="js/app.js?v=3.9.40"></script>
     <script>
         document.addEventListener('DOMContentLoaded', async () => {
             const user = getCurrentUser();
@@ -1765,7 +1775,9 @@
             if (emailSpan) emailSpan.textContent = user.name || user.email;
             const userContainer = document.getElementById('app-user-menu-container');
             if (userContainer && user) userContainer.title = `Usuario: ${user.email || user.name || ''}`;
-            if (badgeSpan) {
+            if (typeof checkSubscriptionAccess === 'function') {
+                checkSubscriptionAccess();
+            } else if (badgeSpan) {
                 const info = getTrialInfo(user);
                 const isEn = (typeof window.i18n !== 'undefined' && window.i18n.getLanguage() === 'en') || (localStorage.getItem('astrade_lang') === 'en');
                 if (info.expired) {
@@ -1777,7 +1789,11 @@
                         ? "px-2 py-0.5 rounded font-bold bg-amber-950 text-amber-300 border border-amber-800"
                         : "px-2 py-0.5 rounded font-bold bg-emerald-950 text-emerald-400 border border-emerald-800";
                 } else if (info.isPaid) {
-                    badgeSpan.textContent = isEn ? "Pro Active" : "Pro Activo";
+                    const planMeta = info.planMeta || (typeof getSubscriptionPlanMeta === 'function' ? getSubscriptionPlanMeta(user.subscription) : null);
+                    const expStr = (info.expiresAt instanceof Date && Number.isFinite(info.expiresAt.getTime())) ? info.expiresAt.toLocaleDateString() : '';
+                    badgeSpan.textContent = (planMeta && planMeta.isLifetime)
+                        ? 'Pro Lifetime'
+                        : ((planMeta && planMeta.shortLabel && expStr) ? `Pro ${planMeta.shortLabel} · ${expStr}` : (isEn ? "Pro Active" : "Pro Activo"));
                     badgeSpan.className = "px-2 py-0.5 rounded font-bold bg-emerald-950 text-emerald-300 border border-emerald-600";
                 }
             }

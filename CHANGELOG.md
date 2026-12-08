@@ -5,6 +5,26 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/
 
 ---
 
+## [v3.9.40] - 2026-12-07
+
+### 🛡️ Corrección Fiel de Planes y Vencimientos en Webhooks, Supabase y Cuentas
+- **Webhook Stripe & Catálogo Compartido (`supabase/functions/stripe-webhook/index.ts`, `supabase/functions/_shared/pricing.ts`, `supabase/functions/nowpayments-webhook/index.ts`):**
+  - Eliminado el cortocircuito `if (session.mode === "subscription") return "month";` en `resolvePlanIntervalFromSession()` que forzaba a 1 mes (`30 días`) los pagos realizados mediante Payment Links de 3, 6 y 12 meses (`$56–$70`, `$108–$135`, `$200–$250`).
+  - Añadido `resolvePlanIntervalFromAmountCents()` en `_shared/pricing.ts` evaluando `amount_subtotal` (con fallback a `amount_total`) para no degradar el plan si se aplican cupones de descuento.
+  - Corregido `invoice.paid` para no sobrescribir `plan_interval` a `'month'` en renovaciones, inferir el ciclo desde duración de período (`resolvePlanIntervalFromDurationDays`) o monto, usar `PLAN_CATALOG[resolvedInterval].days` como fallback en lugar de `+30 días` fijos, y atribuir `user_id`/`amount_usd` en `payment_events` incluso en `subscription_create`.
+  - Protegido `customer.subscription.updated` para que nunca acorte un `current_period_end` mayor ya otorgado (preservando días bonus de prueba gratuita).
+  - Redesplegadas en Supabase las Edge Functions `stripe-webhook` (v6) y `nowpayments-webhook` (v5).
+- **Corrección Histórica en Supabase (`public.subscriptions`):**
+  - Actualizado `rociojeffers@gmail.com` (`$108 USD`) de `month` (`2027-01-09`) a `semester` (`2027-06-08 03:07:10.389+00`, 180 días + 7 días restantes de prueba).
+  - Actualizado `beto20asz@gmail.com` (`$200 USD`) de `month` (`2027-01-07`) a `year` (`2027-12-08 12:24:15.527+00`, 365 días + 1 día restante de prueba).
+- **Visualización de Plan/Vencimiento y Textos Comerciales (`js/auth.js`, `js/payments.js`, `js/app.js`, `js/i18n.js`, `app.html`, `index.html`, `en.html`):**
+  - Eliminada la sobrescritura de `#app-user-badge` en `js/app.js` al cambiar idioma (`languageChanged`) que borraba la fecha de vencimiento.
+  - Centralizado `getSubscriptionPlanMeta()` en `js/auth.js` para mostrar el plan real y vencimiento en el badge del header (`Pro 1M/3M/6M/12M · fecha` o `Pro Lifetime`) y añadido el resumen `#checkout-current-plan-summary` dentro del modal `#checkoutModal` en `app.html`.
+  - Alineados los textos de planes 3M/6M/12M en `index.html`, `en.html`, `js/payments.js` y `js/i18n.js` para reflejar renovación automática según el ciclo elegido en Stripe y pago único sin renovación en NOWPayments.
+  - Actualizado cache-busting de scripts modificados a `?v=3.9.40`.
+
+---
+
 ## [v3.9.39] - 2026-12-07
 
 ### 🔥 Extensión de Promociones Black Friday (-20% OFF) hasta las 00:00 CET

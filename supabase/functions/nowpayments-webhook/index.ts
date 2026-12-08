@@ -4,6 +4,7 @@ import {
   computeExtendedPeriodEndIso,
   isPlanInterval,
   PLAN_CATALOG,
+  resolvePlanIntervalFromAmountCents,
 } from "../_shared/pricing.ts";
 
 function sortObjectKeys(value: unknown): unknown {
@@ -87,7 +88,10 @@ Deno.serve(async (req: Request) => {
     }
 
     const [userId, rawInterval] = String(payload?.order_id ?? "").split(":");
-    const planInterval = isPlanInterval(rawInterval) ? rawInterval : "month";
+    const priceCents = Math.round(Number(payload?.price_amount ?? 0) * 100);
+    const planInterval = isPlanInterval(rawInterval)
+      ? rawInterval
+      : resolvePlanIntervalFromAmountCents(priceCents);
     const isFinalSuccess =
       paymentStatus === "finished" || paymentStatus === "confirmed";
 

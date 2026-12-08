@@ -58,8 +58,8 @@ const PAYMENTS_CONFIG = {
             periodText: 'por 3 Meses',
             descKey: 'checkout.quarter_desc',
             regularDescKey: 'checkout.quarter_regular_desc',
-            desc: 'Black Friday (-20%): $56 USD hoy ($18.67/mes). Pago único de 3 meses.',
-            regularDesc: 'Pack de 3 meses por $70 USD ($23.33/mes). Pago único sin renovación automática.'
+            desc: 'Black Friday (-20%): $56 USD hoy ($18.67/mes). Renueva cada 3 meses al precio regular.',
+            regularDesc: 'Suscripción trimestral de $70 USD cada 3 meses ($23.33/mes). Cancela cuando quieras.'
         },
         semester: {
             promoPrice: 108,
@@ -73,8 +73,8 @@ const PAYMENTS_CONFIG = {
             periodText: 'por 6 Meses',
             descKey: 'checkout.semester_desc',
             regularDescKey: 'checkout.semester_regular_desc',
-            desc: 'Black Friday (-20%): $108 USD hoy ($18.00/mes). Pago único de 6 meses.',
-            regularDesc: 'Pack de 6 meses por $135 USD ($22.50/mes). Pago único sin renovación automática.'
+            desc: 'Black Friday (-20%): $108 USD hoy ($18.00/mes). Renueva cada 6 meses al precio regular.',
+            regularDesc: 'Suscripción semestral de $135 USD cada 6 meses ($22.50/mes). Cancela cuando quieras.'
         },
         year: {
             promoPrice: 200,
@@ -88,8 +88,8 @@ const PAYMENTS_CONFIG = {
             periodText: 'por 12 Meses',
             descKey: 'checkout.year_desc',
             regularDescKey: 'checkout.year_regular_desc',
-            desc: 'Black Friday (-20%): $200 USD hoy ($16.67/mes). Pago único de 12 meses.',
-            regularDesc: 'Pack de 12 meses por $250 USD ($20.83/mes). Pago único sin renovación automática.'
+            desc: 'Black Friday (-20%): $200 USD hoy ($16.67/mes). Renueva cada 12 meses al precio regular.',
+            regularDesc: 'Suscripción anual de $250 USD cada 12 meses ($20.83/mes). Cancela cuando quieras.'
         }
     }
 };
@@ -222,13 +222,19 @@ function checkSubscriptionAccess() {
 
         if (isStillValid) {
             applyPaywallLockdown(false);
+            const planMeta = (typeof getSubscriptionPlanMeta === 'function')
+                ? getSubscriptionPlanMeta(sub)
+                : { shortLabel: '', labelEs: 'Membresía Pro', labelEn: 'Pro Membership', isLifetime: false };
             updateAppSubscriptionUI({
                 isPaid: true,
                 isTrial: false,
-                plan: sub.plan_name || 'Membresía Pro',
+                plan: sub.plan_name || planMeta.labelEs,
+                planMeta,
+                cancelAtPeriodEnd: Boolean(sub.cancel_at_period_end),
+                provider: sub.provider || 'stripe',
                 expiresAt: expDate
             });
-            return { canEdit: true, isReadOnly: false, isPaid: true, expiresAt: expDate };
+            return { canEdit: true, isReadOnly: false, isPaid: true, expiresAt: expDate, planMeta };
         } else {
             applyPaywallLockdown(true, { isProExpired: true, reason: 'subscription_expired', subStatus: 'expired' });
             updateAppSubscriptionUI({
@@ -305,13 +311,33 @@ function updateAppSubscriptionUI(subState) {
         let colorClasses = "bg-emerald-950/90 text-emerald-400 border-emerald-800";
 
         if (subState.isPaid) {
-            const expDateStr = subState.expiresAt instanceof Date
-                ? subState.expiresAt.toLocaleDateString()
-                : new Date(subState.expiresAt).toLocaleDateString();
+            const expDateObj = subState.expiresAt instanceof Date
+                ? subState.expiresAt
+                : new Date(subState.expiresAt);
+            const expDateStr = Number.isFinite(expDateObj.getTime()) ? expDateObj.toLocaleDateString() : '';
+            const planMeta = subState.planMeta || ((typeof getSubscriptionPlanMeta === 'function') ? getSubscriptionPlanMeta(user && user.subscription) : null);
+            const isEn = typeof window.i18n !== 'undefined' && window.i18n.getLanguage() === 'en';
+            const fullPlanLabel = planMeta ? (isEn ? planMeta.labelEn : planMeta.labelEs) : 'Pro';
             iconHtml = '<i class="fa-solid fa-crown text-amber-400 text-xs shrink-0"></i>';
-            badgeText = (typeof window.t === 'function')
-                ? window.t('nav.pro_active', 'Pro Activo ({0})').replace('{0}', expDateStr)
-                : `Pro Activo (${expDateStr})`;
+
+            if (planMeta && planMeta.isLifetime) {
+                badgeText = (typeof window.t === 'function')
+                    ? window.t('nav.pro_lifetime', 'Pro Lifetime')
+                    : 'Pro Lifetime';
+                userBadge.title = badgeText;
+            } else if (planMeta && planMeta.shortLabel) {
+                badgeText = (typeof window.t === 'function')
+                    ? window.t('nav.pro_plan_active', 'Pro {0} · {1}').replace('{0}', planMeta.shortLabel).replace('{1}', expDateStr)
+                    : `Pro ${planMeta.shortLabel} · ${expDateStr}`;
+                userBadge.title = isEn
+                    ? `Plan ${fullPlanLabel} · Expires: ${expDateStr}`
+                    : `Plan ${fullPlanLabel} · Vence: ${expDateStr}`;
+            } else {
+                badgeText = (typeof window.t === 'function')
+                    ? window.t('nav.pro_active', 'Pro Activo ({0})').replace('{0}', expDateStr)
+                    : `Pro Activo (${expDateStr})`;
+                userBadge.title = badgeText;
+            }
             colorClasses = "bg-emerald-950/90 text-emerald-300 border-emerald-700/80 shadow-sm";
         } else if (subState.expired) {
             iconHtml = '<i class="fa-solid fa-lock text-rose-400 text-xs shrink-0"></i>';
@@ -338,8 +364,83 @@ function updateAppSubscriptionUI(subState) {
             <span class="nav-pill-label text-xs font-bold whitespace-nowrap overflow-hidden">${badgeText}</span>
         `;
         userBadge.className = `nav-pill-expandable border shadow-sm cursor-default select-none ${colorClasses}`;
-        userBadge.title = badgeText;
+        if (!subState.isPaid) {
+            userBadge.title = badgeText;
+        }
     }
+}
+
+function updateCheckoutCurrentPlanSummary() {
+    const summaryEl = document.getElementById('checkout-current-plan-summary');
+    if (!summaryEl) return;
+
+    const user = (typeof getCurrentUser === 'function') ? getCurrentUser() : null;
+    const sub = user && user.subscription;
+    if (!sub || String(sub.status || '').toLowerCase() !== 'active') {
+        summaryEl.classList.add('hidden');
+        return;
+    }
+
+    const expDate = new Date(sub.current_period_end || 0);
+    if (!Number.isFinite(expDate.getTime()) || expDate.getTime() <= Date.now()) {
+        summaryEl.classList.add('hidden');
+        return;
+    }
+
+    const isEn = typeof window.i18n !== 'undefined' && window.i18n.getLanguage() === 'en';
+    const planMeta = (typeof getSubscriptionPlanMeta === 'function')
+        ? getSubscriptionPlanMeta(sub)
+        : { labelEs: 'Pro', labelEn: 'Pro', isLifetime: false };
+    const planLabel = isEn ? planMeta.labelEn : planMeta.labelEs;
+    const expStr = expDate.toLocaleDateString();
+
+    const titleEl = document.getElementById('checkout-current-plan-title');
+    const statusEl = document.getElementById('checkout-current-plan-status');
+    const expiryEl = document.getElementById('checkout-current-plan-expiry');
+    const noteEl = document.getElementById('checkout-current-plan-note');
+
+    if (titleEl) {
+        const prefix = (typeof window.t === 'function')
+            ? window.t('checkout.current_plan_label', 'Plan actual:')
+            : 'Plan actual:';
+        titleEl.textContent = `${prefix} Pro ${planLabel}`;
+    }
+
+    if (statusEl) {
+        const isCanceling = Boolean(sub.cancel_at_period_end);
+        statusEl.textContent = isCanceling
+            ? ((typeof window.t === 'function') ? window.t('checkout.status_canceling', 'Cancela al vencer') : 'Cancela al vencer')
+            : ((typeof window.t === 'function') ? window.t('checkout.status_active', 'Activo') : 'Activo');
+        statusEl.className = isCanceling
+            ? 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40'
+            : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+    }
+
+    if (expiryEl) {
+        if (planMeta.isLifetime) {
+            expiryEl.textContent = (typeof window.t === 'function')
+                ? window.t('checkout.no_expiration', 'Sin vencimiento')
+                : 'Sin vencimiento';
+        } else {
+            const tpl = (typeof window.t === 'function')
+                ? window.t('checkout.expires_on', 'Vence el {0}')
+                : 'Vence el {0}';
+            expiryEl.textContent = tpl.replace('{0}', expStr);
+        }
+    }
+
+    if (noteEl) {
+        if (planMeta.isLifetime) {
+            noteEl.classList.add('hidden');
+        } else {
+            noteEl.textContent = (typeof window.t === 'function')
+                ? window.t('checkout.extend_note', 'Si adquieres otro plan, el tiempo se acumulará desde tu vencimiento actual.')
+                : 'Si adquieres otro plan, el tiempo se acumulará desde tu vencimiento actual.';
+            noteEl.classList.remove('hidden');
+        }
+    }
+
+    summaryEl.classList.remove('hidden');
 }
 
 /**
@@ -393,7 +494,7 @@ function backToCheckoutPlans() {
 /**
  * Control del Modal de Checkout
  */
-function openCheckoutModal(defaultPeriod = 'month', isMandatory = false) {
+function openCheckoutModal(defaultPeriod = null, isMandatory = false) {
     if (isMandatory) {
         isMandatoryLockdown = true;
     }
@@ -403,13 +504,23 @@ function openCheckoutModal(defaultPeriod = 'month', isMandatory = false) {
             closeAppTour();
         }
     }
-    // Si viene un período explícito válido por parámetro, priorizarlo; si no, consultar localStorage
+    // Si viene un período explícito válido por parámetro, priorizarlo; si no, consultar localStorage o el plan activo
     if (defaultPeriod && PAYMENTS_CONFIG.pricing[defaultPeriod]) {
         selectedCheckoutPeriod = defaultPeriod;
         try { localStorage.setItem('preferred_billing_cycle', defaultPeriod); } catch(e) {}
     } else {
         const savedPeriod = localStorage.getItem('preferred_billing_cycle');
-        selectedCheckoutPeriod = (savedPeriod && PAYMENTS_CONFIG.pricing[savedPeriod]) ? savedPeriod : 'month';
+        const user = (typeof getCurrentUser === 'function') ? getCurrentUser() : null;
+        const activeInterval = user && user.subscription && user.subscription.status === 'active'
+            ? user.subscription.plan_interval
+            : null;
+        if (savedPeriod && PAYMENTS_CONFIG.pricing[savedPeriod]) {
+            selectedCheckoutPeriod = savedPeriod;
+        } else if (activeInterval && PAYMENTS_CONFIG.pricing[activeInterval]) {
+            selectedCheckoutPeriod = activeInterval;
+        } else {
+            selectedCheckoutPeriod = 'month';
+        }
     }
     const modal = document.getElementById('checkoutModal');
     if (!modal) return;
@@ -418,6 +529,7 @@ function openCheckoutModal(defaultPeriod = 'month', isMandatory = false) {
     showCheckoutStep('plans');
     updateCheckoutPricingDisplay();
     updateSandboxModeBanner();
+    updateCheckoutCurrentPlanSummary();
 
     modal.classList.remove('hidden');
     modal.classList.add('flex');
@@ -548,11 +660,13 @@ function updateCheckoutPricingDisplay() {
                     : 'Serás redirigido a Stripe seguro para activar tu suscripción mensual recurrente de $25 USD/mes.');
         } else {
             const baseText = (typeof window.t === 'function')
-                ? window.t('checkout.card_redirect_pack', 'Serás redirigido a Stripe seguro para abonar ${0} USD ({1}). Pago único sin renovación automática.')
-                : 'Serás redirigido a Stripe seguro para abonar ${0} USD ({1}). Pago único sin renovación automática.';
+                ? window.t('checkout.card_redirect_pack', 'Serás redirigido a Stripe seguro para abonar ${0} USD ({1}). Renovación automática por ciclo con cancelación en 1 clic.')
+                : 'Serás redirigido a Stripe seguro para abonar ${0} USD ({1}). Renovación automática por ciclo con cancelación en 1 clic.';
             recurringNoteEl.textContent = baseText.replace('{0}', effectivePrice).replace('{1}', periodText);
         }
     }
+
+    updateCheckoutCurrentPlanSummary();
 
     const cryptoAmt = document.getElementById('crypto-amount-display');
     if (cryptoAmt) cryptoAmt.textContent = `${effectivePrice}.00 USDT`;
@@ -713,7 +827,7 @@ async function startHostedCheckout({ endpoint, btnId, loadingKey, defaultLoading
 }
 
 /**
- * Procesa el pago con Tarjeta via Stripe Payment Links (1M recurrente / 3M-6M-12M pago único)
+ * Procesa el pago con Tarjeta via Stripe Payment Links (suscripción recurrente según el ciclo elegido)
  */
 async function handleStripeCheckout() {
     const errorBoxId = 'checkout-stripe-error';

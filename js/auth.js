@@ -86,6 +86,22 @@ function getScopedStorageKey(baseKey, explicitUserId = null) {
     return uid ? `u:${uid}:${keyStr}` : `anon:${keyStr}`;
 }
 
+const SUBSCRIPTION_PLAN_META = {
+    month: { interval: 'month', shortLabel: '1M', labelEs: '1 Mes', labelEn: '1 Month', isLifetime: false },
+    quarter: { interval: 'quarter', shortLabel: '3M', labelEs: '3 Meses', labelEn: '3 Months', isLifetime: false },
+    semester: { interval: 'semester', shortLabel: '6M', labelEs: '6 Meses', labelEn: '6 Months', isLifetime: false },
+    year: { interval: 'year', shortLabel: '12M', labelEs: '12 Meses', labelEn: '12 Months', isLifetime: false },
+    lifetime: { interval: 'lifetime', shortLabel: 'Lifetime', labelEs: 'Lifetime', labelEn: 'Lifetime', isLifetime: true }
+};
+
+function getSubscriptionPlanMeta(sub) {
+    const rawInterval = String((sub && (sub.plan_interval || sub.plan)) || '').toLowerCase().trim();
+    if (SUBSCRIPTION_PLAN_META[rawInterval]) {
+        return SUBSCRIPTION_PLAN_META[rawInterval];
+    }
+    return { interval: rawInterval || 'pro', shortLabel: '', labelEs: 'Pro', labelEn: 'Pro', isLifetime: false };
+}
+
 /**
  * Calcula los días restantes de la prueba gratuita
  */
@@ -94,8 +110,9 @@ function getTrialInfo(user) {
 
     const sub = user.subscription;
     const subStatus = sub && typeof sub.status === 'string' ? sub.status.toLowerCase() : null;
+    const planMeta = getSubscriptionPlanMeta(sub);
 
-    // 1. Suscripción activa de pago (Stripe / NOWPayments)
+    // 1. Suscripción activa de pago (Stripe / NOWPayments / Manual)
     if (sub && subStatus === 'active') {
         const expDate = new Date(sub.current_period_end || (Date.now() + 365 * 86400000));
         const msLeft = expDate.getTime() - Date.now();
@@ -105,6 +122,8 @@ function getTrialInfo(user) {
             isPaid: true,
             provider: sub.provider,
             plan: sub.plan_interval || sub.plan || 'Pro',
+            planMeta,
+            expiresAt: expDate,
             daysRemaining: Math.max(0, daysLeft),
             expired: msLeft <= 0
         };
@@ -499,7 +518,20 @@ function updateNavbarUserUI() {
                     ? "px-2.5 py-1 text-xs font-bold rounded bg-amber-950/80 text-amber-300 border border-amber-700/60"
                     : "px-2.5 py-1 text-xs font-bold rounded bg-emerald-950/80 text-emerald-400 border border-emerald-700/60";
             } else if (trial.isPaid) {
-                userTrialBadge.textContent = isEn ? "Pro Active" : "Pro Activo";
+                const planMeta = trial.planMeta || getSubscriptionPlanMeta(user.subscription);
+                if (planMeta.isLifetime) {
+                    userTrialBadge.textContent = 'Pro Lifetime';
+                } else if (planMeta.shortLabel) {
+                    userTrialBadge.textContent = isEn ? `Pro Active · ${planMeta.shortLabel}` : `Pro Activo · ${planMeta.shortLabel}`;
+                } else {
+                    userTrialBadge.textContent = isEn ? "Pro Active" : "Pro Activo";
+                }
+                if (trial.expiresAt instanceof Date && Number.isFinite(trial.expiresAt.getTime()) && !planMeta.isLifetime) {
+                    const label = isEn ? planMeta.labelEn : planMeta.labelEs;
+                    userTrialBadge.title = isEn
+                        ? `${label} Plan · Expires ${trial.expiresAt.toLocaleDateString()}`
+                        : `Plan ${label} · Vence ${trial.expiresAt.toLocaleDateString()}`;
+                }
                 userTrialBadge.className = "px-2.5 py-1 text-xs font-bold rounded bg-emerald-950 text-emerald-300 border border-emerald-600";
             }
         }

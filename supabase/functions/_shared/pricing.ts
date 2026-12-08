@@ -50,6 +50,14 @@ export function isPlanInterval(value: unknown): value is PlanInterval {
   return typeof value === "string" && value in PLAN_CATALOG;
 }
 
+export function resolvePlanIntervalFromAmountCents(amountCents: number): PlanInterval {
+  if (!Number.isFinite(amountCents) || amountCents <= 0) return "month";
+  if (amountCents >= 18000) return "year";
+  if (amountCents >= 9500) return "semester";
+  if (amountCents >= 4500) return "quarter";
+  return "month";
+}
+
 export function isLaunchPromoActive(nowMs = Date.now()): boolean {
   return nowMs <= PROMO_END_MS;
 }
