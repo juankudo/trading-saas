@@ -5,6 +5,39 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/
 
 ---
 
+## [v3.9.41] - 2026-12-08
+
+### 🎬 Nuevo Reel 2.5D de Año Nuevo (`AsTradeNewYearReel` — *"Rompe el ciclo este año"*) & Pack SEO IG
+- **Composición Remotion y Escenas 2.5D (`remotion/src/compositions/AsTradeNewYearReel.tsx`, `remotion/src/Root.tsx`):**
+  - Nuevo Reel vertical XL Mobile-First (`1080×1920`, `30 fps`, `54.48s`, `1634 frames`) con arranque directo en `frame 0` (`introFrames: 0`, sin `IntroAnimada`), Zero-Blur, marca blanca y CTA directo de marca a `astradehub.com` (sin promociones ni descuentos).
+  - Escenas de contraste emocional y demostración real: `SceneNewYearOldCycle25D.tsx` (año viejo indisciplinado y ciclo repetido sin registro) → `SceneNewYearDiscipline25D.tsx` (año nuevo con bitácora y disciplina diaria para cumplir metas) → `SceneNewYearShowcase.tsx` (3 capturas `@2x` de `app.html`: Dashboard de disciplina/curva, Bitácora Pro y Metas/Reglas con `objectFit: "contain"` sin recortes) → `OutroPainCompact.tsx`.
+  - Uso de `AnimatedTraderCharacter.tsx` (`mode="before"` / `"after"`), tarjetas XL de 2 columnas y `SubtitleOverlay.tsx` (`46px` en `top: 1215`, compatible con zonas seguras `9:16` y `4:5`).
+- **Audio, Capturas `@2x` y Render en Google Colab GPU T4 (`scripts/audio/generate_new_year_reel_audio.py`, `scripts/render/capture_new_year_reel_screenshots.py`, `scripts/cloud/*_new_year_reel.py`):**
+  - Narración en español neutro con `es-MX-JorgeNeural` (`+10%`), BGM con *sidechain ducking*, SFX sincronizados y normalización `loudnorm` (`-16.10 LUFS` medidos en `ebur128`, AAC estéreo `48 kHz`).
+  - Capturas `@2x` de `app.html` con aislamiento `IndexedDB` prefijado (`u:usr_astrade_pro:`), `astrade_legacy_unscoped_purged_v1` y `page.reload()` + auditoría dinámica del DOM.
+  - Renderizado completo en Google Colab (`Tesla T4`) y auditado visualmente frame a frame → `content/deliverables/videos/AsTrade_IG_NewYearReel_1080x1920.mp4` (`8.61 MB`, H.264 `yuv420p`, `54.485s` `ffprobe`) y stills QA en `content/deliverables/videos/audit_frames_new_year_reel/`.
+- **Pack SEO IG & Inventario (`content/deliverables/social/AsTrade_IG_NewYearReel_SEO_Copy.md`, `.agents/skills/astrade-reels-pipeline/SKILL.md`):**
+  - Portadas `4:5`, caption SEO de contraste Año Viejo vs. Año Nuevo con CTA directo a `astradehub.com`, bloque de 12 hashtags segmentados y checklist de publicación.
+  - Añadida entrada #9 en el inventario de `.agents/skills/astrade-reels-pipeline/SKILL.md`.
+
+---
+
+## [v3.9.41] - 2026-12-09
+
+### 💳 Nuevos Enlaces de Stripe Post-Black Friday y Tarifas Regulares Vigentes
+- **Stripe Payment Links (`js/payments.js`):**
+  - Actualizados los 4 enlaces LIVE de Stripe a las tarifas regulares vigentes (`month`: `$25/mes`, `quarter`: `3M → $25/mes`, `semester`: `6M → $25/mes`, `year`: `12M → $25/mes`).
+  - Confirmado que NOWPayments (`create-nowpayments-invoice` v6) ya genera facturas dinámicamente a precios regulares (`$25 / $70 / $135 / $250` USDT) tras el vencimiento de `PROMO_END_MS`.
+- **Blindaje del Webhook Stripe (`supabase/functions/stripe-webhook/index.ts`):**
+  - Protegido `customer.subscription.updated` para que nunca degrade de `'active'` a `'trialing'` una suscripción ya pagada o cuyo `trial_end` diferido supere los 14 días (esquema pack inicial 3M/6M/12M + suscripción mensual diferida a `$25/mes`).
+  - Redesplegada la Edge Function `stripe-webhook` (v7) en Supabase.
+- **Landings Públicas, Checkout y Traducciones (`index.html`, `en.html`, `js/auth.js`, `js/payments.js`, `js/i18n.js`, `app.html`, `calculadora/index.html`):**
+  - Actualizados Hero, pestañas, tarjetas de precios y `PRICING_PLANS_DATA` a tarifas regulares (`$25 / $70 / $135 / $250`) retirando badges y avisos expirados de Black Friday (`20% OFF`).
+  - Alineados los textos de planes 3M, 6M y 12M (ES/EN) para indicar que tras el pack inicial la membresía continúa automáticamente a `$25 USD/mes` (cancelable en cualquier momento).
+  - Actualizado el cache-busting de scripts modificados a `?v=3.9.41`.
+
+---
+
 ## [v3.9.40] - 2026-12-07
 
 ### 🛡️ Corrección Fiel de Planes y Vencimientos en Webhooks, Supabase y Cuentas

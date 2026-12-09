@@ -22,12 +22,12 @@ function getEdgeFunctionsBase() {
 const PAYMENTS_CONFIG = {
     mode: 'live',
 
-    // Enlaces de pago de Stripe (Payment Links) generados en modo LIVE
+    // Enlaces de pago de Stripe (Payment Links) generados en modo LIVE (tarifas regulares post-Black Friday)
     stripePaymentLinks: {
-        month: 'https://buy.stripe.com/6oUdRaeWW3Ope98dDw2VG00?prefilled_promo_code=PRIMERMES',
-        quarter: 'https://buy.stripe.com/00w28scOO2Kl5CCdDw2VG01',
-        semester: 'https://buy.stripe.com/8x2aEYg10et3ghg9ng2VG02',
-        year: 'https://buy.stripe.com/eVq7sM7uubgR3uu1UO2VG03'
+        month: 'https://buy.stripe.com/7sY5kEg10ckVghgdDw2VG04',
+        quarter: 'https://buy.stripe.com/6oUfZidSS3Op8OObvo2VG05',
+        semester: 'https://buy.stripe.com/eVq4gAcOO1Gh1mm42W2VG06',
+        year: 'https://buy.stripe.com/7sYfZi022gBb3uudDw2VG07'
     },
 
     pricing: {
@@ -58,8 +58,8 @@ const PAYMENTS_CONFIG = {
             periodText: 'por 3 Meses',
             descKey: 'checkout.quarter_desc',
             regularDescKey: 'checkout.quarter_regular_desc',
-            desc: 'Black Friday (-20%): $56 USD hoy ($18.67/mes). Renueva cada 3 meses al precio regular.',
-            regularDesc: 'Suscripción trimestral de $70 USD cada 3 meses ($23.33/mes). Cancela cuando quieras.'
+            desc: 'Black Friday (-20%): $56 USD hoy ($18.67/mes). Luego continúa a $25 USD/mes.',
+            regularDesc: 'Pack inicial de 3 meses por $70 USD ($23.33/mes). Luego continúa a $25 USD/mes.'
         },
         semester: {
             promoPrice: 108,
@@ -73,8 +73,8 @@ const PAYMENTS_CONFIG = {
             periodText: 'por 6 Meses',
             descKey: 'checkout.semester_desc',
             regularDescKey: 'checkout.semester_regular_desc',
-            desc: 'Black Friday (-20%): $108 USD hoy ($18.00/mes). Renueva cada 6 meses al precio regular.',
-            regularDesc: 'Suscripción semestral de $135 USD cada 6 meses ($22.50/mes). Cancela cuando quieras.'
+            desc: 'Black Friday (-20%): $108 USD hoy ($18.00/mes). Luego continúa a $25 USD/mes.',
+            regularDesc: 'Pack inicial de 6 meses por $135 USD ($22.50/mes). Luego continúa a $25 USD/mes.'
         },
         year: {
             promoPrice: 200,
@@ -88,8 +88,8 @@ const PAYMENTS_CONFIG = {
             periodText: 'por 12 Meses',
             descKey: 'checkout.year_desc',
             regularDescKey: 'checkout.year_regular_desc',
-            desc: 'Black Friday (-20%): $200 USD hoy ($16.67/mes). Renueva cada 12 meses al precio regular.',
-            regularDesc: 'Suscripción anual de $250 USD cada 12 meses ($20.83/mes). Cancela cuando quieras.'
+            desc: 'Black Friday (-20%): $200 USD hoy ($16.67/mes). Luego continúa a $25 USD/mes.',
+            regularDesc: 'Pack inicial de 12 meses por $250 USD ($20.83/mes). Luego continúa a $25 USD/mes.'
         }
     }
 };
@@ -660,8 +660,8 @@ function updateCheckoutPricingDisplay() {
                     : 'Serás redirigido a Stripe seguro para activar tu suscripción mensual recurrente de $25 USD/mes.');
         } else {
             const baseText = (typeof window.t === 'function')
-                ? window.t('checkout.card_redirect_pack', 'Serás redirigido a Stripe seguro para abonar ${0} USD ({1}). Renovación automática por ciclo con cancelación en 1 clic.')
-                : 'Serás redirigido a Stripe seguro para abonar ${0} USD ({1}). Renovación automática por ciclo con cancelación en 1 clic.';
+                ? window.t('checkout.card_redirect_pack', 'Serás redirigido a Stripe seguro para abonar ${0} USD ({1}). Al finalizar tu período inicial, tu membresía continúa automáticamente a $25 USD/mes (cancela cuando quieras).')
+                : 'Serás redirigido a Stripe seguro para abonar ${0} USD ({1}). Al finalizar tu período inicial, tu membresía continúa automáticamente a $25 USD/mes (cancela cuando quieras).';
             recurringNoteEl.textContent = baseText.replace('{0}', effectivePrice).replace('{1}', periodText);
         }
     }
@@ -827,7 +827,7 @@ async function startHostedCheckout({ endpoint, btnId, loadingKey, defaultLoading
 }
 
 /**
- * Procesa el pago con Tarjeta via Stripe Payment Links (suscripción recurrente según el ciclo elegido)
+ * Procesa el pago con Tarjeta via Stripe Payment Links (1M mensual / 3M-6M-12M pack inicial y luego $25/mes)
  */
 async function handleStripeCheckout() {
     const errorBoxId = 'checkout-stripe-error';

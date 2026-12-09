@@ -394,7 +394,7 @@ Deno.serve(async (req: Request) => {
 
         const { data: existingSub } = await supabaseAdmin
           .from("subscriptions")
-          .select("user_id, current_period_end")
+          .select("user_id, status, plan_interval, current_period_end")
           .eq("stripe_subscription_id", sub.id)
           .maybeSingle();
 
@@ -404,7 +404,10 @@ Deno.serve(async (req: Request) => {
         } else if (sub.status === "canceled" || sub.status === "incomplete_expired") {
           mappedStatus = "canceled";
         } else if (sub.status === "trialing") {
-          mappedStatus = "trialing";
+          const isDeferredPaidSub =
+            existingSub?.status === "active" ||
+            Boolean(sub.trial_end && sub.trial_end * 1000 - Date.now() > 14 * 86_400_000);
+          mappedStatus = isDeferredPaidSub ? "active" : "trialing";
         }
 
         const endUnix =

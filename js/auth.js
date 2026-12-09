@@ -331,10 +331,10 @@ async function loginUser(email, password) {
  * Catálogo y controladores de Intención de Compra Directa desde Tarjetas de Precios
  */
 const PRICING_PLANS_DATA = {
-    month: { nameEs: 'Plan Mensual', nameEn: 'Monthly Plan', price: '$20 USD', discount: '20% OFF' },
-    quarter: { nameEs: 'Plan Trimestral', nameEn: 'Quarterly Plan', price: '$56 USD', discount: '20% OFF' },
-    semester: { nameEs: 'Plan Semestral', nameEn: 'Semi-Annual Plan', price: '$108 USD', discount: '20% OFF' },
-    year: { nameEs: 'Plan Anual', nameEn: 'Annual Plan', price: '$200 USD', discount: '20% OFF' }
+    month: { nameEs: 'Plan Mensual', nameEn: 'Monthly Plan', price: '$25 USD', discount: '' },
+    quarter: { nameEs: 'Plan Trimestral', nameEn: 'Quarterly Plan', price: '$70 USD', discount: '-7%' },
+    semester: { nameEs: 'Plan Semestral', nameEn: 'Semi-Annual Plan', price: '$135 USD', discount: '-10%' },
+    year: { nameEs: 'Plan Anual', nameEn: 'Annual Plan', price: '$250 USD', discount: '-17%' }
 };
 
 function showAuthPlanBadge(periodKey) {
@@ -346,7 +346,7 @@ function showAuthPlanBadge(periodKey) {
     const plan = PRICING_PLANS_DATA[periodKey] || PRICING_PLANS_DATA.month;
     const isEn = (document.documentElement.lang === 'en');
     nameEl.textContent = isEn ? plan.nameEn : plan.nameEs;
-    priceEl.textContent = `${plan.price} (${plan.discount})`;
+    priceEl.textContent = plan.discount ? `${plan.price} (${plan.discount})` : plan.price;
     badge.classList.remove('hidden');
 }
 
