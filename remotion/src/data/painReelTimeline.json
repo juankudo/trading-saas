@@ -1,0 +1,28 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "introFrames": 0,
+  "outroFrames": 120,
+  "totalFrames": 1140,
+  "durationSeconds": 38.0,
+  "audioSrc": "audio/pain_master_mix.mp3",
+  "acts": {
+    "problem": {
+      "startFrame": 0,
+      "durationFrames": 420,
+      "errorLocalFrame": 273
+    },
+    "diagnosis": {
+      "startFrame": 420,
+      "durationFrames": 270,
+      "unlockLocalFrame": 167
+    },
+    "showcase": {
+      "startFrame": 690,
+      "durationFrames": 330
+    }
+  },
+  "sfxCues": [],
+  "subtitles": []
+}

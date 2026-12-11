@@ -1,0 +1,107 @@
+{
+  "id": "content_02_ratio",
+  "title": "La Mentira del Win Rate del 90% vs Rentabilidad Real 1:3",
+  "day": 3,
+  "pillar": "Métricas Analíticas & R:R",
+  "theme_id": "metrics_risk_reward",
+  "hook": "Un Win Rate del 80% te puede dejar en bancarrota. Aquí la prueba matemática.",
+  "body_acts": [
+    {
+      "act": 1,
+      "name": "Gancho y Agitación de Dolor",
+      "text": "Un Win Rate del 80% te puede dejar en bancarrota. Aquí la prueba matemática. Obsesionarse con una tasa alta de aciertos, arriesgando $100 para ganar $10 (ratio invertido), donde una sola pérdida borra las ganancias de diez operaciones.",
+      "visual_cue": "Pulse ring rojo sobre drawdown / gráfico con vela de reversión brusca"
+    },
+    {
+      "act": 2,
+      "name": "Anatomía de la Falla y Reglas",
+      "text": "Ganas 8 operaciones pequeñas con orgullo, pero una sola vela de retroceso sin Stop Loss borra toda tu cuenta. El ego no paga las cuentas. La mayoría de traders ignoran que sin un control milimétrico de las reglas, la probabilidad matemática juega en su contra.",
+      "visual_cue": "Zoom suave al cálculo de ratio y visualización de la curva de equidad"
+    },
+    {
+      "act": 3,
+      "name": "Solución AsTrade y Ventaja",
+      "text": "Aquí es donde entra la ventaja de AsTrade: Panel de métricas institucionales AsTrade: Profit Factor, Expectancy matemática, y desglose de Ratio Riesgo:Beneficio promedio real.. Compara tu Profit Factor y descubre tu verdadera ventaja estadística en el dashboard..",
+      "visual_cue": "Aparición limpia de la tarjeta de métricas con resplandor verde esmeralda institucional"
+    }
+  ],
+  "solution": "Panel de métricas institucionales AsTrade: Profit Factor, Expectancy matemática, y desglose de Ratio Riesgo:Beneficio promedio real.",
+  "cta": "Deja de jugar a la lotería y profesionaliza tus números en astradehub.com",
+  "narration_text": "Un Win Rate del 80% te puede dejar en bancarrota. Aquí la prueba matemática. Obsesionarse con una tasa alta de aciertos, arriesgando $100 para ganar $10 (ratio invertido), donde una sola pérdida borra las ganancias de diez operaciones. Ganas 8 operaciones pequeñas con orgullo, pero una sola vela de retroceso sin Stop Loss borra toda tu cuenta. El ego no paga las cuentas. Para solucionar esto, Panel de métricas institucionales AsTrade: Profit Factor, Expectancy matemática, y desglose de Ratio Riesgo:Beneficio promedio real.. Compara tu Profit Factor y descubre tu verdadera ventaja estadística en el dashboard.. Deja de jugar a la lotería y profesionaliza tus números en astradehub.com",
+  "phonetic_narration_text": "Un win reit del 80 por ciento te puede dejar en bancarrota. Aquí la prueba matemática. Obsesionarse con una tasa alta de aciertos, arriesgando $100 para ganar $10 (ratio invertido), donde una sola pérdida borra las ganancias de diez operaciones. Ganas 8 operaciones pequeñas con orgullo, pero una sola vela de retroceso sin stóp los borra toda tu cuenta. El ego no paga las cuentas. Para solucionar esto, Panel de métricas institucionales As-Treid: prófit fáktor, Expectancy matemática, y desglose de Ratio Riesgo:Beneficio promedio real.. Compara tu prófit fáktor y descubre tu verdadera ventaja estadística en el dashboard.. Deja de jugar a la lotería y profesionaliza tus números en as treid jab punto com",
+  "social_copy": {
+    "caption": "🚨 La Mentira del Win Rate del 90% vs Rentabilidad Real 1:3\n\nUn Win Rate del 80% te puede dejar en bancarrota. Aquí la prueba matemática.\n\nLa cruda realidad: Obsesionarse con una tasa alta de aciertos, arriesgando $100 para ganar $10 (ratio invertido), donde una sola pérdida borra las ganancias de diez operaciones.\n\n💡 La solución profesional:\nPanel de métricas institucionales AsTrade: Profit Factor, Expectancy matemática, y desglose de Ratio Riesgo:Beneficio promedio real.\n\n👇 Da el salto al trading institucional:\n🔗 Deja de jugar a la lotería y profesionaliza tus números en astradehub.com",
+    "hashtags": [
+      "#profitfactor",
+      "#ratiobeneficio",
+      "#metricasdetrading",
+      "#analisistecnico",
+      "#astrade",
+      "#tradingrentable",
+      "#smartmoney"
+    ]
+  },
+  "carousel_slides": [
+    {
+      "slide": 1,
+      "kicker": "ERROR CRÍTICO",
+      "title": "La Mentira del Win Rate del 90% vs Rentabilidad Real 1:3",
+      "body": "Un Win Rate del 80% te puede dejar en bancarrota. Aquí la prueba matemática.",
+      "highlight": "Desliza para ver la regla matemática 👉"
+    },
+    {
+      "slide": 2,
+      "kicker": "EL PROBLEMA",
+      "title": "¿Por qué la mayoría falla?",
+      "body": "Obsesionarse con una tasa alta de aciertos, arriesgando $100 para ganar $10 (ratio invertido), donde una sola pérdida borra las ganancias de diez operaciones.",
+      "highlight": "No es el análisis técnico, son las reglas de cuenta."
+    },
+    {
+      "slide": 3,
+      "kicker": "LA TRAMPA",
+      "title": "El Impacto Psicológico",
+      "body": "Ganas 8 operaciones pequeñas con orgullo, pero una sola vela de retroceso sin Stop Loss borra toda tu cuenta. El ego no paga las cuentas.",
+      "highlight": "El mercado penaliza la improvisación."
+    },
+    {
+      "slide": 4,
+      "kicker": "EL SISTEMA",
+      "title": "La Solución AsTrade",
+      "body": "Panel de métricas institucionales AsTrade: Profit Factor, Expectancy matemática, y desglose de Ratio Riesgo:Beneficio promedio real.",
+      "highlight": "Compara tu Profit Factor y descubre tu verdadera ventaja estadística en el dashboard."
+    },
+    {
+      "slide": 5,
+      "kicker": "CHECKLIST & CTA",
+      "title": "Eleva tu Operativa Hoy",
+      "body": "Audita cada trade con rigor institucional.\n\n🌐 astradehub.com",
+      "highlight": "Guarda este post y compártelo con tu comunidad."
+    }
+  ],
+  "deliverables": {
+    "video_path": "C:\\Users\\Juan\\Desktop\\trading-saas\\content\\deliverables\\videos\\AsTrade_Short_02_Ratio_1080p.mp4",
+    "copy_markdown": "C:\\Users\\Juan\\Desktop\\trading-saas\\content\\deliverables\\copies\\content_02_ratio_copy.md",
+    "metadata_json": "C:\\Users\\Juan\\Desktop\\trading-saas\\content\\deliverables\\copies\\content_02_ratio_metadata.json",
+    "carousels_4_5": [
+      "C:\\Users\\Juan\\Desktop\\trading-saas\\content\\deliverables\\carousels\\content_02_ratio\\slide_01_4_5.png",
+      "C:\\Users\\Juan\\Desktop\\trading-saas\\content\\deliverables\\carousels\\content_02_ratio\\slide_02_4_5.png",
+      "C:\\Users\\Juan\\Desktop\\trading-saas\\content\\deliverables\\carousels\\content_02_ratio\\slide_03_4_5.png",
+      "C:\\Users\\Juan\\Desktop\\trading-saas\\content\\deliverables\\carousels\\content_02_ratio\\slide_04_4_5.png",
+      "C:\\Users\\Juan\\Desktop\\trading-saas\\content\\deliverables\\carousels\\content_02_ratio\\slide_05_4_5.png"
+    ],
+    "carousels_1_1": [
+      "C:\\Users\\Juan\\Desktop\\trading-saas\\content\\deliverables\\carousels\\content_02_ratio\\slide_01_1_1.png",
+      "C:\\Users\\Juan\\Desktop\\trading-saas\\content\\deliverables\\carousels\\content_02_ratio\\slide_02_1_1.png",
+      "C:\\Users\\Juan\\Desktop\\trading-saas\\content\\deliverables\\carousels\\content_02_ratio\\slide_03_1_1.png",
+      "C:\\Users\\Juan\\Desktop\\trading-saas\\content\\deliverables\\carousels\\content_02_ratio\\slide_04_1_1.png",
+      "C:\\Users\\Juan\\Desktop\\trading-saas\\content\\deliverables\\carousels\\content_02_ratio\\slide_05_1_1.png"
+    ],
+    "audio": {
+      "audio_path": "C:\\Users\\Juan\\Desktop\\trading-saas\\content\\deliverables\\copies\\content_02_ratio_audio.mp3",
+      "srt_path": "C:\\Users\\Juan\\Desktop\\trading-saas\\content\\deliverables\\copies\\content_02_ratio_audio.srt",
+      "cues_path": "C:\\Users\\Juan\\Desktop\\trading-saas\\content\\deliverables\\copies\\content_02_ratio_audio.cues.json",
+      "duration_seconds": 48.987,
+      "voice": "es-MX-JorgeNeural"
+    }
+  }
+}

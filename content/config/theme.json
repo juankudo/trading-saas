@@ -1,0 +1,57 @@
+{
+  "name": "AsTrade Dark Glow Institutional Theme",
+  "version": "1.0.0",
+  "colors": {
+    "background_base": "#0b0f19",
+    "background_surface": "#161b22",
+    "background_surface_hover": "#1f242d",
+    "border_subtle": "#30363d",
+    "border_accent": "rgba(16, 185, 129, 0.3)",
+    "accent_emerald": "#10b981",
+    "accent_emerald_light": "#34d399",
+    "accent_cyan": "#06b6d4",
+    "accent_rose": "#f43f5e",
+    "accent_amber": "#f59e0b",
+    "accent_purple": "#a855f7",
+    "text_primary": "#ffffff",
+    "text_secondary": "#94a3b8",
+    "text_muted": "#64748b",
+    "profit_bg": "#11251c",
+    "loss_bg": "#291819",
+    "warning_bg": "#282313"
+  },
+  "typography": {
+    "ui_font": "Segoe UI, -apple-system, BlinkMacSystemFont, sans-serif",
+    "heading_font": "Montserrat, Segoe UI, sans-serif",
+    "numeric_font": "Consolas, 'Courier New', monospace",
+    "subtitle_font": "Montserrat, Arial Black, sans-serif",
+    "subtitle_stroke": "2px #000000",
+    "subtitle_shadow": "0 4px 12px rgba(0, 0, 0, 0.95)"
+  },
+  "zero_blur_standards": {
+    "enforce_zero_blur": true,
+    "prohibited_css": [
+      "backdrop-filter: blur",
+      "filter: blur"
+    ],
+    "approved_effects": [
+      "box-shadow: 0 0 30px rgba(16, 185, 129, 0.25)",
+      "border: 1px solid rgba(16, 185, 129, 0.35)",
+      "emerald-pulse-ring",
+      "high-contrast-badges"
+    ],
+    "sharpness_rationale": "High-DPI 1080p rendering requires pixel-sharp UI elements for maximum legibility and institutional credibility."
+  },
+  "branding": {
+    "name": "AsTrade",
+    "header_html": "As<span style=\"color:#34d399\">Trade</span>",
+    "badge_text": "PRO DASHBOARD",
+    "url": "astradehub.com",
+    "voice": {
+      "primary": "es-MX-JorgeNeural",
+      "fallback": "es-MX-DaliaNeural",
+      "rate": "+0%",
+      "pitch": "+0Hz"
+    }
+  }
+}

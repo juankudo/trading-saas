@@ -1,0 +1,28 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "introFrames": 120,
+  "outroFrames": 180,
+  "totalFrames": 2040,
+  "durationSeconds": 68.0,
+  "audioSrc": "audio/journal_master_mix.mp3",
+  "acts": {
+    "problem": {
+      "startFrame": 120,
+      "durationFrames": 570,
+      "errorLocalFrame": 360
+    },
+    "discovery": {
+      "startFrame": 690,
+      "durationFrames": 660,
+      "switchLocalFrame": 360
+    },
+    "showcase": {
+      "startFrame": 1350,
+      "durationFrames": 510
+    }
+  },
+  "sfxCues": [],
+  "subtitles": []
+}

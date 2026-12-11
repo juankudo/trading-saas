@@ -1,0 +1,30 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "introFrames": 0,
+  "outroFrames": 75,
+  "totalFrames": 660,
+  "durationSeconds": 22.0,
+  "audioSrc": "audio/january_wall_master_mix.mp3",
+  "beats": {
+    "hook": {
+      "startFrame": 0,
+      "durationFrames": 105
+    },
+    "break": {
+      "startFrame": 105,
+      "durationFrames": 210
+    },
+    "resolve": {
+      "startFrame": 315,
+      "durationFrames": 180
+    },
+    "cta": {
+      "startFrame": 495,
+      "durationFrames": 90
+    }
+  },
+  "sfxCues": [],
+  "subtitles": []
+}

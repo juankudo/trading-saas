@@ -1,0 +1,28 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "introFrames": 120,
+  "outroFrames": 180,
+  "totalFrames": 2040,
+  "durationSeconds": 68.0,
+  "audioSrc": "audio/stagnant_master_mix.mp3",
+  "acts": {
+    "problem": {
+      "startFrame": 120,
+      "durationFrames": 600,
+      "errorLocalFrame": 390
+    },
+    "breakthrough": {
+      "startFrame": 720,
+      "durationFrames": 600,
+      "unlockLocalFrame": 330
+    },
+    "showcase": {
+      "startFrame": 1320,
+      "durationFrames": 540
+    }
+  },
+  "sfxCues": [],
+  "subtitles": []
+}

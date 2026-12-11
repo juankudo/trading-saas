@@ -40,3 +40,11 @@ media/youtube_tutorials/*.mp4
 !media/youtube_tutorials/packages/
 __pycache__/
 *.pyc
+dist/open_higgsfield/
+.open-higgsfield-tmp/
+*.lnk
+supabase/.temp/
+content/deliverables/videos/
+content/audit_frames/
+content/productions/*/generated/
+content/productions/*/astrade-memory-vs-data-3d/

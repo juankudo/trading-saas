@@ -27,22 +27,28 @@ Las siglas deben pronunciarse **siempre en español**:
 - `SL` ➔ **"Ese Ele"**
 - `R:R` ➔ **"Erre Erre"** (o *"Ratio riesgo beneficio"*)
 
-### B. Términos Técnicos Completos (En Inglés Técnico)
-Cuando se menciona el concepto completo o la orden técnica, se pronuncia en **inglés técnico con adaptación fonética**:
+### B. Términos Técnicos Completos y Marca (En Inglés Técnico)
+Cuando se menciona la marca o un concepto técnico en inglés, se envía al TTS con adaptación fonética para pronunciación inglesa natural (ver norma completa en [astrade-audio-phonetics](../../astrade-audio-phonetics/SKILL.md) y [astrade_phonetics.py](../../../../scripts/audio/astrade_phonetics.py)):
+- `AsTrade` ➔ **"As Tréid"** (nunca *"AsTrade"* ni *"As Trade"* sin diptongo)
+- `astradehub.com` ➔ **"As Tréid jób punto com"**
+- `Trading` / `Overtrading` ➔ **"tréiding"** / **"óver tréiding"**
+- `Trade` / `Trades` ➔ **"tréid"** / **"tréids"**
+- `Trader` / `Traders` ➔ **"tréider"** / **"tréiders"**
 - `Take Profit` ➔ **"téik prófit"**
 - `Break Even` ➔ **"bréik íven"**
-- `Stop Loss` ➔ **"stóp los"**
+- `Stop Loss` ➔ **"stóp lós"**
 - `Market Buy` ➔ **"Márket Bai"**
 - `Market Sell` ➔ **"Márket Sel"**
 - `Buy Limit` ➔ **"Bai Límit"**
 - `Sell Limit` ➔ **"Sel Límit"**
 - `Drawdown` ➔ **"dróudaun"**
-- `Trading` ➔ **"tréiding"**
-- `Journal` ➔ **"yérnal"**
-- `Challenge` ➔ **"chálensh"**
+- `Backtesting` ➔ **"bák tésting"**
+- `Win Rate` ➔ **"uín reit"**
+- `Profit Factor` / `Profit Split` ➔ **"prófit fáktor"** / **"prófit split"**
+- `Journal` / `Challenge` ➔ **"yérnal"** / **"chálensh"**
 
 ### C. Términos Naturales en Español
-- *"Entradas"*, *"Nueva Entrada"*, *"Registro de Trades"*, *"Fase de prueba"*, *"Métricas"* se mantienen en pronunciación española estándar.
+- *"Entradas"*, *"Nueva Entrada"*, *"Registro de operaciones"*, *"Fase de prueba"*, *"Métricas"* se mantienen en pronunciación española estándar (si el texto dice *"trades"*, el TTS lo recibe siempre como **`tréids`**).
 
 ---
 
@@ -60,14 +66,30 @@ def to_phonetic_spanish(text: str) -> str:
     - Términos completos en inglés (Take Profit, Stop Loss, Break Even, Drawdown).
     - Expresiones numéricas y monetarias naturales.
     """
-    # 1. Términos técnicos compuestos en inglés
-    text = re.sub(r'\bTake Profit\b', 'téik prófit', text, flags=re.I)
-    text = re.sub(r'\bStop Loss\b', 'stóp los', text, flags=re.I)
-    text = re.sub(r'\bBreak Even\b', 'bréik íven', text, flags=re.I)
-    text = re.sub(r'\bMarket Buy\b', 'Márket Bai', text, flags=re.I)
-    text = re.sub(r'\bMarket Sell\b', 'Márket Sel', text, flags=re.I)
+    # 1. Marca y URL (antes de reglas de trade para evitar doble reemplazo)
+    text = re.sub(r'(?:https?://)?astradehub\.com\b', 'As Tréid jób punto com', text, flags=re.I)
+    text = re.sub(r'\bAs[\s-]*Trade\b', 'As Tréid', text, flags=re.I)
+
+    # 2. Términos técnicos compuestos en inglés
+    text = re.sub(r'\bTake[\s-]+Profit\b', 'téik prófit', text, flags=re.I)
+    text = re.sub(r'\bStop[\s-]+Loss\b', 'stóp lós', text, flags=re.I)
+    text = re.sub(r'\bBreak[\s-]+Even\b', 'bréik íven', text, flags=re.I)
+    text = re.sub(r'\bMarket[\s-]+Buy\b', 'Márket Bai', text, flags=re.I)
+    text = re.sub(r'\bMarket[\s-]+Sell\b', 'Márket Sel', text, flags=re.I)
     text = re.sub(r'\bDrawdown\b', 'dróudaun', text, flags=re.I)
-    text = re.sub(r'\bProp Firms?\b', 'prop férms', text, flags=re.I)
+    text = re.sub(r'\bBack[\s-]*testing\b', 'bák tésting', text, flags=re.I)
+    text = re.sub(r'\bWin[\s-]+Rate\b', 'uín reit', text, flags=re.I)
+    text = re.sub(r'\bProfit[\s-]+Factor\b', 'prófit fáktor', text, flags=re.I)
+    text = re.sub(r'\bProfit[\s-]+Split\b', 'prófit split', text, flags=re.I)
+    text = re.sub(r'\bProp[\s-]+Firms?\b', 'próp firms', text, flags=re.I)
+
+    # 3. Términos sueltos (plurales antes que singulares)
+    text = re.sub(r'\bOvertrading\b', 'óver tréiding', text, flags=re.I)
+    text = re.sub(r'\bTrading\b', 'tréiding', text, flags=re.I)
+    text = re.sub(r'\bTraders\b', 'tréiders', text, flags=re.I)
+    text = re.sub(r'\bTrader\b', 'tréider', text, flags=re.I)
+    text = re.sub(r'\bTrades\b', 'tréids', text, flags=re.I)
+    text = re.sub(r'\bTrade\b', 'tréid', text, flags=re.I)
     
     # 2. Siglas técnicas habladas en español
     text = re.sub(r'\bFull TP\b', 'Full Té Pé', text, flags=re.I)

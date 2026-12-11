@@ -5,6 +5,86 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/
 
 ---
 
+## [v3.9.47] - 2026-12-11
+
+### Added
+- **Instalación idempotente de `Jakeschincariol/instagram-agent-skill` (`13` Agent Skills MIT para Instagram):**
+  - Nuevo instalador stdlib-only [install_instagram_skills.py](file:///e:/Users/Juan/Desktop/trading-saas/scripts/setup/install_instagram_skills.py) (con soporte `--dry-run`, `--global`, `--target` y detección estricta de colisiones antes de copiar).
+  - Instaladas las `13` skills modulares en [.agents/skills/](file:///e:/Users/Juan/Desktop/trading-saas/.agents/skills) (`commit d03c56bb598be770c60b201f94237e5d1a4268a6`): `ig-audit`, `ig-caption`, `ig-carousel`, `ig-comment`, `ig-dm`, `ig-human`, `ig-plan`, `ig-profile`, `ig-reel`, `ig-reply`, `ig-repurpose`, `ig-story` e `ig-viral`, incluyendo sus `6` scripts CLI Python stdlib (`hookscore.py`, `beats.py`, `caption.py`, `detect.py`, `humanize.py`, `swipe.py`), plantillas JSON (`hooks.json`, `slop.json`, `rubric.json`) y la referencia [voice.template.md](file:///e:/Users/Juan/Desktop/trading-saas/.agents/skills/ig-reel/references/voice.template.md).
+  - Inventario upstream registrado en [.instagram-skills-upstream.json](file:///e:/Users/Juan/Desktop/trading-saas/.agents/skills/.instagram-skills-upstream.json) con `0` colisiones respecto a las `50` skills previas del workspace.
+
+---
+
+## [v3.9.46] - 2026-12-11
+
+### Added
+- **Skill Transversal Obligatoria de Pronunciación Inglesa y Validador Pre-TTS (`astrade-audio-phonetics`):**
+  - Nueva skill [astrade-audio-phonetics/SKILL.md](file:///e:/Users/Juan/Desktop/trading-saas/.agents/skills/astrade-audio-phonetics/SKILL.md) fijando la pronunciación inglesa en locuciones TTS en español (Edge TTS y Chatterbox Multilingual / Open-Higgsfield): `trading` (`tréiding`), `trade`/`trades` (`tréid`/`tréids`), `trader`/`traders` (`tréider`/`tréiders`), `AsTrade` (`As Tréid`), `astradehub.com` (`As Tréid jób punto com`), `Break Even` (`bréik íven`), `Stop Loss` (`stóp lós`), `Take Profit` (`téik prófit`), `Drawdown`, `Backtesting`, `Win Rate`, `Profit Factor`, `Profit Split` y siglas en español, separando estrictamente audio fonético vs. subtítulos/UI ortográficos.
+  - Nuevo módulo compartido stdlib-only con pruebas unitarias [astrade_phonetics.py](file:///e:/Users/Juan/Desktop/trading-saas/scripts/audio/astrade_phonetics.py) (`to_phonetic_spanish_tts()`, `assert_no_unadapted_english_tts()`, `assert_no_phonetic_leak_display()`).
+
+### Changed
+- **Persistencia en Skills y Compuertas Pre-GPU:**
+  - Actualizada Sección 3 de [astrade-reels-pipeline/SKILL.md](file:///e:/Users/Juan/Desktop/trading-saas/.agents/skills/astrade-reels-pipeline/SKILL.md) (`trade`/`trades`, `As Tréid`, alcance Chatterbox), [open-higgsfield-colab/SKILL.md](file:///e:/Users/Juan/Desktop/trading-saas/.agents/skills/open-higgsfield-colab/SKILL.md) (regla ES+EN pre-Chatterbox y `--only-jobs`) y [audio_phonetics_guide.md](file:///e:/Users/Juan/Desktop/trading-saas/.agents/skills/astrade-tutorial-video/references/audio_phonetics_guide.md) (corrección de `trades`, `AsTrade`, `trading`, `trader`).
+  - Integrada compuerta automática `validate_manifest_phonetics_es` y selector `--only-jobs` en [run_colab_open_higgsfield.py](file:///e:/Users/Juan/Desktop/trading-saas/scripts/cloud/open_higgsfield/run_colab_open_higgsfield.py) y [remote_runner_open_higgsfield.py](file:///e:/Users/Juan/Desktop/trading-saas/scripts/cloud/open_higgsfield/remote_runner_open_higgsfield.py).
+- **Audio y Re-render de `AsTradeMemoryVsDataReel`:**
+  - Actualizado [memory_vs_data.manifest.json](file:///e:/Users/Juan/Desktop/trading-saas/content/productions/memory_vs_data_3d/memory_vs_data.manifest.json) (`los tréids ganadores`, `en As Tréid`, videos `done`), integrado `astrade_phonetics.py` en [build_memory_vs_data_timeline.py](file:///e:/Users/Juan/Desktop/trading-saas/scripts/audio/build_memory_vs_data_timeline.py) (con alias Whisper) y [package_memory_vs_data_reel_bundle.py](file:///e:/Users/Juan/Desktop/trading-saas/scripts/cloud/package_memory_vs_data_reel_bundle.py).
+  - Regenerada exclusivamente la locución `voiceover` con **Chatterbox Multilingual** en Colab T4 (`--only-jobs voiceover`) y re-renderizado [AsTrade_IG_MemoryVsData_3D_1080x1920.mp4](file:///e:/Users/Juan/Desktop/trading-saas/content/deliverables/videos/AsTrade_IG_MemoryVsData_3D_1080x1920.mp4) (`19.14s`, `8.2 MB`, `573 frames`).
+
+---
+
+## [v3.9.45] - 2026-12-11
+
+### Added
+- **Nuevo Reel Vertical 3D Híbrido `AsTradeMemoryVsDataReel` (*"2. La Ilusión de la Memoria vs. Los Datos"* — Open-Higgsfield + Remotion):**
+  - Nueva composición registrada en [Root.tsx](file:///e:/Users/Juan/Desktop/trading-saas/remotion/src/Root.tsx) (`1080×1920`, `30 fps`, `573 frames` / `19.14s`, **sin Intro**, Zero-Blur, White-Label, CTA directo a `astradehub.com` sin descuentos).
+  - **Fase 1 & 2A en Google Colab (`mojomast/open-higgsfield-skills` · Stack Apache-2.0/MIT sin `HF_TOKEN`):**
+    - `5` *keyframes* verticales `9:16` estilo 3D Pixar (`752×1328`) en GPU `L4` con `Qwen-Image-Edit 2509` ([memory_vs_data.manifest.json](file:///e:/Users/Juan/Desktop/trading-saas/content/productions/memory_vs_data_3d/memory_vs_data.manifest.json), [bible.md](file:///e:/Users/Juan/Desktop/trading-saas/content/productions/memory_vs_data_3d/bible.md)).
+    - `5` clips 3D animados (`vd_cam_00001..00005.mp4`, `Wan 2.1 Fun Camera 1.3B`), música electrónica (`ACE-Step 1.5`) y locución en español (`Chatterbox Multilingual`) renderizados en Google Colab `T4 --high-mem`.
+  - **Fase 2B Híbrida Remotion + FFmpeg ([build_memory_vs_data_timeline.py](file:///e:/Users/Juan/Desktop/trading-saas/scripts/audio/build_memory_vs_data_timeline.py) + [SceneMemoryVsDataCinematic.tsx](file:///e:/Users/Juan/Desktop/trading-saas/remotion/src/components/SceneMemoryVsDataCinematic.tsx)):**
+    - Recorte automático de locución mediante `faster-whisper` (`small`, decodificación PCM `16 kHz` vía FFmpeg con corte limpio a `17.94s`, `67` palabras), *sidechain ducking* (`asplit=2[vo_sc][vo_mix]`), `4` SFX sintetizados y normalización `-15 LUFS`.
+    - Tarjetas UI de alto contraste (`¿TU MEMORIA... O LOS DATOS?`, `Auditoría de Fin de Año`, `Sobreoperar`, `FOMO`, `AsTrade · Diagnóstico`, `Plan de Consistencia 2027`), subtítulos móviles 1-línea `54px` (`SubtitlePillOverlay`), beats contiguos y ajuste dinámico de `playbackRate` (`0.48–0.76`) para cero fotogramas negros.
+  - **Entregables finales:** [AsTrade_IG_MemoryVsData_3D_1080x1920.mp4](file:///e:/Users/Juan/Desktop/trading-saas/content/deliverables/videos/AsTrade_IG_MemoryVsData_3D_1080x1920.mp4) (`8.2 MB`), fotogramas QA en [audit_frames_memory_vs_data_reel](file:///e:/Users/Juan/Desktop/trading-saas/content/deliverables/videos/audit_frames_memory_vs_data_reel) y pack SEO en [AsTrade_IG_MemoryVsData_SEO_Copy.md](file:///e:/Users/Juan/Desktop/trading-saas/content/deliverables/social/AsTrade_IG_MemoryVsData_SEO_Copy.md).
+
+---
+
+## [v3.9.44] - 2026-12-11
+
+### Added
+- **Ecosistema `mojomast/open-higgsfield-skills` + Skill puente `open-higgsfield-colab`:**
+  - Instalador idempotente [install_open_higgsfield_skills.py](file:///e:/Users/Juan/Desktop/trading-saas/scripts/setup/install_open_higgsfield_skills.py) que despliega las `37` *Agent Skills* oficiales en [.agents/skills/](file:///e:/Users/Juan/Desktop/trading-saas/.agents/skills) (commit `5a1a2d4925`) sin colisiones con las `11` skills personalizadas previas, registrando inventario en [.open-higgsfield-upstream.json](file:///e:/Users/Juan/Desktop/trading-saas/.agents/skills/.open-higgsfield-upstream.json).
+  - Nueva skill personalizada [open-higgsfield-colab/SKILL.md](file:///e:/Users/Juan/Desktop/trading-saas/.agents/skills/open-higgsfield-colab/SKILL.md) y guía [colab-troubleshooting.md](file:///e:/Users/Juan/Desktop/trading-saas/.agents/skills/open-higgsfield-colab/references/colab-troubleshooting.md): configuración por defecto en GPU `L4` (`24 GB`, tier `standard`) con soporte para `T4`/`A100`/`H100`, caché persistente en Google Drive, compuerta obligatoria de compute units (`--yes`), protección de `HF_TOKEN` en runtime y advertencias de licencias comerciales (`FLUX.2 Klein 4B` Apache-2.0 vs. `FLUX.2 Klein 9B` restringido local y `LTX-2` Lightricks Community License no OSI).
+  - Scripts puente para `google-colab-cli`: [run_colab_open_higgsfield.py](file:///e:/Users/Juan/Desktop/trading-saas/scripts/cloud/open_higgsfield/run_colab_open_higgsfield.py) (`check`, `estimate`, `run`, `tunnel`) y [remote_runner_open_higgsfield.py](file:///e:/Users/Juan/Desktop/trading-saas/scripts/cloud/open_higgsfield/remote_runner_open_higgsfield.py) (instalación de ComfyUI al commit fijado en `nodes.lock.json` filtrando paquetes `torch*`, descarga por tier, enlace con Drive y empaquetado de `outputs`).
+  - Exclusión de artefactos temporales en [.gitignore](file:///e:/Users/Juan/Desktop/trading-saas/.gitignore) (`dist/open_higgsfield/`, `.open-higgsfield-tmp/`).
+
+---
+
+## [v3.9.43] - 2026-12-10
+
+### Added
+- **Nuevo Reel Vertical `AsTradeLabyrinthReel` (*"1. El Laberinto del 'Este año sí'"* — Estilo Ultra-Legible `DgmtAIBNBq7` + 2.5D):**
+  - Nueva composición registrada en [Root.tsx](file:///e:/Users/Juan/Desktop/trading-saas/remotion/src/Root.tsx) (`1080x1920`, `30 fps`, duración `37.99s`, **sin Intro**, Zero-Blur, White-Label).
+  - [SceneLabyrinthCinematic.tsx](file:///e:/Users/Juan/Desktop/trading-saas/remotion/src/components/SceneLabyrinthCinematic.tsx): layout de 2 zonas de altísimo contraste móvil con tarjeta AsTrade gigante superior (*live typewriter* + íconos SVG sin *tofu boxes*) y laberinto cenital isométrico 2.5D inferior (`5` corredores con antorchas que se apagan en bucle carmesí con badges `[ ? ]`, registro progresivo de `3` muros en AsTrade con marcadores `[ × ]`, iluminación en `3` oleadas hacia `SALIDA →` y cierre CTA directo a `astradehub.com` sin descuentos).
+  - [SubtitlePillOverlay.tsx](file:///e:/Users/Juan/Desktop/trading-saas/remotion/src/components/SubtitlePillOverlay.tsx): subtítulos móviles de `54px` en 1 sola línea (`2–4` palabras por bloque) con píldora sólida esmeralda `#10b981` en la palabra activa.
+  - Pipeline de voz y render en la nube: [generate_labyrinth_reel_audio.py](file:///e:/Users/Juan/Desktop/trading-saas/scripts/audio/generate_labyrinth_reel_audio.py) (`es-MX-JorgeNeural`), [package_labyrinth_reel_bundle.py](file:///e:/Users/Juan/Desktop/trading-saas/scripts/cloud/package_labyrinth_reel_bundle.py), [remote_runner_labyrinth_reel.py](file:///e:/Users/Juan/Desktop/trading-saas/scripts/cloud/remote_runner_labyrinth_reel.py) y [run_colab_render_labyrinth_reel.py](file:///e:/Users/Juan/Desktop/trading-saas/scripts/cloud/run_colab_render_labyrinth_reel.py).
+  - Video final `AsTrade_IG_Labyrinth_1080x1920.mp4` renderizado en Google Colab GPU T4 (`522.2s`), auditado frame por frame y acompañado del pack SEO/hashtags en [AsTrade_IG_Labyrinth_SEO_Copy.md](file:///e:/Users/Juan/Desktop/trading-saas/content/deliverables/social/AsTrade_IG_Labyrinth_SEO_Copy.md).
+
+---
+
+## [v3.9.42] - 2026-12-09
+
+### 🧱 Nuevo Short Cinematográfico 2.5D (`AsTradeJanuaryWallReel` — *"El Muro de Enero"*) & Pack SEO IG
+- **Plano-Secuencia Cinematográfico 2.5D (`remotion/src/components/SceneJanuaryWallCinematic.tsx`, `remotion/src/compositions/AsTradeJanuaryWallReel.tsx`, `Root.tsx`):**
+  - Nuevo Short vertical de `25.05s` (`1080×1920`, `30 fps`, `introFrames: 0`, Zero-Blur, marca blanca) con rig de cámara continua (`cameraX`, `cameraY`, `cameraZoom`, parallax atmosférico, rayos volumétricos SVG *god-rays* y sacudida amortiguada en impactos).
+  - **Arco visual continuo:** Multitud de `14` figuras grises articuladas saltando y chocando contra el monolito `METAS 2027` (`"El 90% va a repetir el mismo año otra vez."`) → *push-in* hacia el personaje héroe que abre su bitácora holográfica real `@2x` de `app.html` (`january_wall_journal.png`) materializando `8` escalones isométricos luminosos (`NY`, `RR`, `SL`, `PLAN`, `DATA`, `LOG`, `EDGE`, `2027`) → caminata articulada paso a paso subiendo la escalera y cruzando la cornisa de `METAS 2027` → elevación hacia el horizonte esmeralda con cierre CTA directo (`AsTradeLogoMark` + `LINK EN BIO · astradehub.com`, sin descuentos).
+- **Audio Cinematográfico, Capturas `@2x` y Render en Google Colab GPU T4 (`scripts/audio/generate_january_wall_audio.py`, `scripts/render/capture_january_wall_screenshot.py`, `scripts/cloud/*_january_wall.py`):**
+  - Narración continua desde `0:00` con `es-MX-JorgeNeural` (`+6%`), BGM con *sidechain ducking* (`-15 LUFS`) y `11` cues SFX sincronizados (golpes contra el muro, campana de enfoque, materialización rítmica de escalones y cruce de cima).
+  - Captura `@2x` de `app.html` con claves IndexedDB `u:usr_astrade_pro:` (`v3.9.34+`) y validación DOM no vacía (`PF != "—"`).
+  - Renderizado completo en Google Colab GPU T4 (`535.2s`) y auditado visualmente en `11` frames PNG QA → `content/deliverables/videos/AsTrade_IG_JanuaryWall_1080x1920.mp4`.
+- **Pack SEO IG & Inventario (`content/deliverables/social/AsTrade_IG_JanuaryWall_SEO_Copy.md`, `.agents/skills/astrade-reels-pipeline/SKILL.md`):**
+  - Portada `4:5`, caption SEO y bloque de `12` hashtags; añadida entrada `#10` en `.agents/skills/astrade-reels-pipeline/SKILL.md`.
+
+---
+
 ## [v3.9.41] - 2026-12-08
 
 ### 🎬 Nuevo Reel 2.5D de Año Nuevo (`AsTradeNewYearReel` — *"Rompe el ciclo este año"*) & Pack SEO IG

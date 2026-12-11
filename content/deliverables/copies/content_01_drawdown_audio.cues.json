@@ -1,0 +1,740 @@
+[
+  {
+    "word": "La",
+    "start_ms": 100,
+    "end_ms": 287,
+    "duration_ms": 187
+  },
+  {
+    "word": "regla",
+    "start_ms": 300,
+    "end_ms": 587,
+    "duration_ms": 287
+  },
+  {
+    "word": "invisible",
+    "start_ms": 600,
+    "end_ms": 1150,
+    "duration_ms": 550
+  },
+  {
+    "word": "que",
+    "start_ms": 1162,
+    "end_ms": 1299,
+    "duration_ms": 137
+  },
+  {
+    "word": "elimina",
+    "start_ms": 1312,
+    "end_ms": 1762,
+    "duration_ms": 450
+  },
+  {
+    "word": "al",
+    "start_ms": 1775,
+    "end_ms": 1862,
+    "duration_ms": 87
+  },
+  {
+    "word": "90",
+    "start_ms": 1875,
+    "end_ms": 2275,
+    "duration_ms": 400
+  },
+  {
+    "word": "por",
+    "start_ms": 2287,
+    "end_ms": 2462,
+    "duration_ms": 175
+  },
+  {
+    "word": "ciento",
+    "start_ms": 2475,
+    "end_ms": 2812,
+    "duration_ms": 337
+  },
+  {
+    "word": "de",
+    "start_ms": 2825,
+    "end_ms": 2925,
+    "duration_ms": 100
+  },
+  {
+    "word": "los",
+    "start_ms": 2937,
+    "end_ms": 3112,
+    "duration_ms": 175
+  },
+  {
+    "word": "tréiders",
+    "start_ms": 3125,
+    "end_ms": 3637,
+    "duration_ms": 512
+  },
+  {
+    "word": "en",
+    "start_ms": 3650,
+    "end_ms": 3787,
+    "duration_ms": 137
+  },
+  {
+    "word": "sus",
+    "start_ms": 3800,
+    "end_ms": 3987,
+    "duration_ms": 187
+  },
+  {
+    "word": "evaluaciones",
+    "start_ms": 4000,
+    "end_ms": 4837,
+    "duration_ms": 837
+  },
+  {
+    "word": "Desconocer",
+    "start_ms": 5700,
+    "end_ms": 6387,
+    "duration_ms": 687
+  },
+  {
+    "word": "cómo",
+    "start_ms": 6400,
+    "end_ms": 6625,
+    "duration_ms": 225
+  },
+  {
+    "word": "se",
+    "start_ms": 6637,
+    "end_ms": 6762,
+    "duration_ms": 125
+  },
+  {
+    "word": "calcula",
+    "start_ms": 6775,
+    "end_ms": 7200,
+    "duration_ms": 425
+  },
+  {
+    "word": "el",
+    "start_ms": 7212,
+    "end_ms": 7299,
+    "duration_ms": 87
+  },
+  {
+    "word": "dróudaun",
+    "start_ms": 7312,
+    "end_ms": 7812,
+    "duration_ms": 500
+  },
+  {
+    "word": "Máximo",
+    "start_ms": 7825,
+    "end_ms": 8262,
+    "duration_ms": 437
+  },
+  {
+    "word": "Diario",
+    "start_ms": 8275,
+    "end_ms": 8700,
+    "duration_ms": 425
+  },
+  {
+    "word": "a",
+    "start_ms": 8975,
+    "end_ms": 9075,
+    "duration_ms": 100
+  },
+  {
+    "word": "menudo",
+    "start_ms": 9087,
+    "end_ms": 9474,
+    "duration_ms": 387
+  },
+  {
+    "word": "sobre",
+    "start_ms": 9487,
+    "end_ms": 9774,
+    "duration_ms": 287
+  },
+  {
+    "word": "el",
+    "start_ms": 9787,
+    "end_ms": 9874,
+    "duration_ms": 87
+  },
+  {
+    "word": "balance",
+    "start_ms": 9887,
+    "end_ms": 10337,
+    "duration_ms": 450
+  },
+  {
+    "word": "pico",
+    "start_ms": 10350,
+    "end_ms": 10675,
+    "duration_ms": 325
+  },
+  {
+    "word": "flotante",
+    "start_ms": 10687,
+    "end_ms": 11237,
+    "duration_ms": 550
+  },
+  {
+    "word": "y",
+    "start_ms": 11250,
+    "end_ms": 11350,
+    "duration_ms": 100
+  },
+  {
+    "word": "no",
+    "start_ms": 11362,
+    "end_ms": 11537,
+    "duration_ms": 175
+  },
+  {
+    "word": "sobre",
+    "start_ms": 11550,
+    "end_ms": 11837,
+    "duration_ms": 287
+  },
+  {
+    "word": "el",
+    "start_ms": 11850,
+    "end_ms": 11937,
+    "duration_ms": 87
+  },
+  {
+    "word": "balance",
+    "start_ms": 11950,
+    "end_ms": 12362,
+    "duration_ms": 412
+  },
+  {
+    "word": "inicial",
+    "start_ms": 12375,
+    "end_ms": 12850,
+    "duration_ms": 475
+  },
+  {
+    "word": "resultando",
+    "start_ms": 13125,
+    "end_ms": 13737,
+    "duration_ms": 612
+  },
+  {
+    "word": "en",
+    "start_ms": 13750,
+    "end_ms": 13812,
+    "duration_ms": 62
+  },
+  {
+    "word": "violaciones",
+    "start_ms": 13825,
+    "end_ms": 14425,
+    "duration_ms": 600
+  },
+  {
+    "word": "de",
+    "start_ms": 14437,
+    "end_ms": 14524,
+    "duration_ms": 87
+  },
+  {
+    "word": "reglas",
+    "start_ms": 14537,
+    "end_ms": 14949,
+    "duration_ms": 412
+  },
+  {
+    "word": "inadvertidas",
+    "start_ms": 14962,
+    "end_ms": 15862,
+    "duration_ms": 900
+  },
+  {
+    "word": "Calculas",
+    "start_ms": 16725,
+    "end_ms": 17250,
+    "duration_ms": 525
+  },
+  {
+    "word": "tu",
+    "start_ms": 17262,
+    "end_ms": 17374,
+    "duration_ms": 112
+  },
+  {
+    "word": "riesgo",
+    "start_ms": 17387,
+    "end_ms": 17799,
+    "duration_ms": 412
+  },
+  {
+    "word": "pensando",
+    "start_ms": 17812,
+    "end_ms": 18312,
+    "duration_ms": 500
+  },
+  {
+    "word": "que",
+    "start_ms": 18325,
+    "end_ms": 18462,
+    "duration_ms": 137
+  },
+  {
+    "word": "tienes",
+    "start_ms": 18475,
+    "end_ms": 18825,
+    "duration_ms": 350
+  },
+  {
+    "word": "un",
+    "start_ms": 18837,
+    "end_ms": 18974,
+    "duration_ms": 137
+  },
+  {
+    "word": "cinco",
+    "start_ms": 18987,
+    "end_ms": 19337,
+    "duration_ms": 350
+  },
+  {
+    "word": "por",
+    "start_ms": 19350,
+    "end_ms": 19525,
+    "duration_ms": 175
+  },
+  {
+    "word": "ciento",
+    "start_ms": 19537,
+    "end_ms": 19874,
+    "duration_ms": 337
+  },
+  {
+    "word": "de",
+    "start_ms": 19887,
+    "end_ms": 19974,
+    "duration_ms": 87
+  },
+  {
+    "word": "margen",
+    "start_ms": 19987,
+    "end_ms": 20412,
+    "duration_ms": 425
+  },
+  {
+    "word": "pero",
+    "start_ms": 20700,
+    "end_ms": 20887,
+    "duration_ms": 187
+  },
+  {
+    "word": "al",
+    "start_ms": 20900,
+    "end_ms": 20987,
+    "duration_ms": 87
+  },
+  {
+    "word": "cerrar",
+    "start_ms": 21000,
+    "end_ms": 21362,
+    "duration_ms": 362
+  },
+  {
+    "word": "en",
+    "start_ms": 21375,
+    "end_ms": 21450,
+    "duration_ms": 75
+  },
+  {
+    "word": "balance",
+    "start_ms": 21462,
+    "end_ms": 21937,
+    "duration_ms": 475
+  },
+  {
+    "word": "alto",
+    "start_ms": 21950,
+    "end_ms": 22212,
+    "duration_ms": 262
+  },
+  {
+    "word": "tu",
+    "start_ms": 22225,
+    "end_ms": 22350,
+    "duration_ms": 125
+  },
+  {
+    "word": "límite",
+    "start_ms": 22362,
+    "end_ms": 22762,
+    "duration_ms": 400
+  },
+  {
+    "word": "diario",
+    "start_ms": 22775,
+    "end_ms": 23150,
+    "duration_ms": 375
+  },
+  {
+    "word": "subió",
+    "start_ms": 23162,
+    "end_ms": 23599,
+    "duration_ms": 437
+  },
+  {
+    "word": "Una",
+    "start_ms": 24462,
+    "end_ms": 24687,
+    "duration_ms": 225
+  },
+  {
+    "word": "sola",
+    "start_ms": 24700,
+    "end_ms": 24975,
+    "duration_ms": 275
+  },
+  {
+    "word": "vela",
+    "start_ms": 24987,
+    "end_ms": 25224,
+    "duration_ms": 237
+  },
+  {
+    "word": "en",
+    "start_ms": 25237,
+    "end_ms": 25337,
+    "duration_ms": 100
+  },
+  {
+    "word": "contra",
+    "start_ms": 25350,
+    "end_ms": 25737,
+    "duration_ms": 387
+  },
+  {
+    "word": "y",
+    "start_ms": 25750,
+    "end_ms": 25862,
+    "duration_ms": 112
+  },
+  {
+    "word": "estás",
+    "start_ms": 25875,
+    "end_ms": 26175,
+    "duration_ms": 300
+  },
+  {
+    "word": "fuera",
+    "start_ms": 26187,
+    "end_ms": 26587,
+    "duration_ms": 400
+  },
+  {
+    "word": "Para",
+    "start_ms": 27450,
+    "end_ms": 27662,
+    "duration_ms": 212
+  },
+  {
+    "word": "solucionar",
+    "start_ms": 27675,
+    "end_ms": 28287,
+    "duration_ms": 612
+  },
+  {
+    "word": "esto",
+    "start_ms": 28300,
+    "end_ms": 28612,
+    "duration_ms": 312
+  },
+  {
+    "word": "Monitor",
+    "start_ms": 28962,
+    "end_ms": 29387,
+    "duration_ms": 425
+  },
+  {
+    "word": "de",
+    "start_ms": 29400,
+    "end_ms": 29500,
+    "duration_ms": 100
+  },
+  {
+    "word": "dróudaun",
+    "start_ms": 29512,
+    "end_ms": 29999,
+    "duration_ms": 487
+  },
+  {
+    "word": "Diario",
+    "start_ms": 30012,
+    "end_ms": 30337,
+    "duration_ms": 325
+  },
+  {
+    "word": "en",
+    "start_ms": 30350,
+    "end_ms": 30462,
+    "duration_ms": 112
+  },
+  {
+    "word": "tiempo",
+    "start_ms": 30475,
+    "end_ms": 30837,
+    "duration_ms": 362
+  },
+  {
+    "word": "real",
+    "start_ms": 30850,
+    "end_ms": 31162,
+    "duration_ms": 312
+  },
+  {
+    "word": "y",
+    "start_ms": 31175,
+    "end_ms": 31225,
+    "duration_ms": 50
+  },
+  {
+    "word": "calculadora",
+    "start_ms": 31237,
+    "end_ms": 31862,
+    "duration_ms": 625
+  },
+  {
+    "word": "integrada",
+    "start_ms": 31875,
+    "end_ms": 32375,
+    "duration_ms": 500
+  },
+  {
+    "word": "de",
+    "start_ms": 32387,
+    "end_ms": 32499,
+    "duration_ms": 112
+  },
+  {
+    "word": "lotaje",
+    "start_ms": 32512,
+    "end_ms": 32937,
+    "duration_ms": 425
+  },
+  {
+    "word": "según",
+    "start_ms": 32950,
+    "end_ms": 33312,
+    "duration_ms": 362
+  },
+  {
+    "word": "pips",
+    "start_ms": 33325,
+    "end_ms": 33600,
+    "duration_ms": 275
+  },
+  {
+    "word": "exactos",
+    "start_ms": 33612,
+    "end_ms": 34137,
+    "duration_ms": 525
+  },
+  {
+    "word": "de",
+    "start_ms": 34150,
+    "end_ms": 34237,
+    "duration_ms": 87
+  },
+  {
+    "word": "stóp",
+    "start_ms": 34250,
+    "end_ms": 34700,
+    "duration_ms": 450
+  },
+  {
+    "word": "los",
+    "start_ms": 34712,
+    "end_ms": 35074,
+    "duration_ms": 362
+  },
+  {
+    "word": "Visualiza",
+    "start_ms": 35937,
+    "end_ms": 36512,
+    "duration_ms": 575
+  },
+  {
+    "word": "el",
+    "start_ms": 36525,
+    "end_ms": 36587,
+    "duration_ms": 62
+  },
+  {
+    "word": "semáforo",
+    "start_ms": 36600,
+    "end_ms": 37087,
+    "duration_ms": 487
+  },
+  {
+    "word": "de",
+    "start_ms": 37100,
+    "end_ms": 37187,
+    "duration_ms": 87
+  },
+  {
+    "word": "margen",
+    "start_ms": 37200,
+    "end_ms": 37600,
+    "duration_ms": 400
+  },
+  {
+    "word": "diario",
+    "start_ms": 37612,
+    "end_ms": 37949,
+    "duration_ms": 337
+  },
+  {
+    "word": "en",
+    "start_ms": 37962,
+    "end_ms": 38049,
+    "duration_ms": 87
+  },
+  {
+    "word": "As-Treid",
+    "start_ms": 38062,
+    "end_ms": 38487,
+    "duration_ms": 425
+  },
+  {
+    "word": "antes",
+    "start_ms": 38500,
+    "end_ms": 38825,
+    "duration_ms": 325
+  },
+  {
+    "word": "de",
+    "start_ms": 38837,
+    "end_ms": 38924,
+    "duration_ms": 87
+  },
+  {
+    "word": "presionar",
+    "start_ms": 38937,
+    "end_ms": 39399,
+    "duration_ms": 462
+  },
+  {
+    "word": "comprar",
+    "start_ms": 39412,
+    "end_ms": 39837,
+    "duration_ms": 425
+  },
+  {
+    "word": "o",
+    "start_ms": 39850,
+    "end_ms": 39900,
+    "duration_ms": 50
+  },
+  {
+    "word": "vender",
+    "start_ms": 39912,
+    "end_ms": 40374,
+    "duration_ms": 462
+  },
+  {
+    "word": "Controla",
+    "start_ms": 41237,
+    "end_ms": 41749,
+    "duration_ms": 512
+  },
+  {
+    "word": "tu",
+    "start_ms": 41762,
+    "end_ms": 41899,
+    "duration_ms": 137
+  },
+  {
+    "word": "dróudaun",
+    "start_ms": 41912,
+    "end_ms": 42399,
+    "duration_ms": 487
+  },
+  {
+    "word": "al",
+    "start_ms": 42412,
+    "end_ms": 42524,
+    "duration_ms": 112
+  },
+  {
+    "word": "milímetro",
+    "start_ms": 42537,
+    "end_ms": 43099,
+    "duration_ms": 562
+  },
+  {
+    "word": "antes",
+    "start_ms": 43112,
+    "end_ms": 43424,
+    "duration_ms": 312
+  },
+  {
+    "word": "de",
+    "start_ms": 43437,
+    "end_ms": 43524,
+    "duration_ms": 87
+  },
+  {
+    "word": "perder",
+    "start_ms": 43537,
+    "end_ms": 43912,
+    "duration_ms": 375
+  },
+  {
+    "word": "tu",
+    "start_ms": 43925,
+    "end_ms": 44050,
+    "duration_ms": 125
+  },
+  {
+    "word": "cuenta",
+    "start_ms": 44062,
+    "end_ms": 44399,
+    "duration_ms": 337
+  },
+  {
+    "word": "en",
+    "start_ms": 44412,
+    "end_ms": 44499,
+    "duration_ms": 87
+  },
+  {
+    "word": "as",
+    "start_ms": 44512,
+    "end_ms": 44637,
+    "duration_ms": 125
+  },
+  {
+    "word": "treid",
+    "start_ms": 44650,
+    "end_ms": 44912,
+    "duration_ms": 262
+  },
+  {
+    "word": "jab",
+    "start_ms": 44925,
+    "end_ms": 45187,
+    "duration_ms": 262
+  },
+  {
+    "word": "punto",
+    "start_ms": 45200,
+    "end_ms": 45537,
+    "duration_ms": 337
+  },
+  {
+    "word": "com",
+    "start_ms": 45550,
+    "end_ms": 45825,
+    "duration_ms": 275
+  }
+]

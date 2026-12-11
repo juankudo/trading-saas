@@ -1,0 +1,24 @@
+{
+  "repo": "https://github.com/Jakeschincariol/instagram-agent-skill.git",
+  "license": "MIT",
+  "ref": "default",
+  "commit": "d03c56bb598be770c60b201f94237e5d1a4268a6",
+  "installed_at": "2026-12-11T21:29:50.095109+00:00",
+  "skill_count": 13,
+  "skills": [
+    "ig-audit",
+    "ig-caption",
+    "ig-carousel",
+    "ig-comment",
+    "ig-dm",
+    "ig-human",
+    "ig-plan",
+    "ig-profile",
+    "ig-reel",
+    "ig-reply",
+    "ig-repurpose",
+    "ig-story",
+    "ig-viral"
+  ],
+  "voice_template": "ig-reel/references/voice.template.md"
+}

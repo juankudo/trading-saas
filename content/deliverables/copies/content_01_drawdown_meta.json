@@ -1,0 +1,107 @@
+{
+  "id": "content_01_drawdown",
+  "title": "El Asesino Silencioso de Cuentas: El Drawdown Diario",
+  "day": 2,
+  "pillar": "Gestión de Riesgo & Drawdown",
+  "theme_id": "risk_management_drawdown",
+  "hook": "La regla invisible que elimina al 90% de los traders en sus evaluaciones.",
+  "body_acts": [
+    {
+      "act": 1,
+      "name": "Gancho y Agitación de Dolor",
+      "text": "La regla invisible que elimina al 90% de los traders en sus evaluaciones. Desconocer cómo se calcula el Drawdown Máximo Diario (a menudo sobre el balance pico flotante y no sobre el balance inicial), resultando en violaciones de reglas inadvertidas.",
+      "visual_cue": "Pulse ring rojo sobre drawdown / gráfico con vela de reversión brusca"
+    },
+    {
+      "act": 2,
+      "name": "Anatomía de la Falla y Reglas",
+      "text": "Calculas tu riesgo pensando que tienes un 5% de margen, pero al cerrar en balance alto tu límite diario subió. Una sola vela en contra y estás fuera. La mayoría de traders ignoran que sin un control milimétrico de las reglas, la probabilidad matemática juega en su contra.",
+      "visual_cue": "Zoom suave al cálculo de ratio y visualización de la curva de equidad"
+    },
+    {
+      "act": 3,
+      "name": "Solución AsTrade y Ventaja",
+      "text": "Aquí es donde entra la ventaja de AsTrade: Monitor de Drawdown Diario en tiempo real y calculadora integrada de lotaje según pips exactos de Stop Loss.. Visualiza el semáforo de margen diario en AsTrade antes de presionar comprar o vender..",
+      "visual_cue": "Aparición limpia de la tarjeta de métricas con resplandor verde esmeralda institucional"
+    }
+  ],
+  "solution": "Monitor de Drawdown Diario en tiempo real y calculadora integrada de lotaje según pips exactos de Stop Loss.",
+  "cta": "Controla tu drawdown al milímetro antes de perder tu cuenta en astradehub.com",
+  "narration_text": "La regla invisible que elimina al 90% de los traders en sus evaluaciones. Desconocer cómo se calcula el Drawdown Máximo Diario (a menudo sobre el balance pico flotante y no sobre el balance inicial), resultando en violaciones de reglas inadvertidas. Calculas tu riesgo pensando que tienes un 5% de margen, pero al cerrar en balance alto tu límite diario subió. Una sola vela en contra y estás fuera. Para solucionar esto, Monitor de Drawdown Diario en tiempo real y calculadora integrada de lotaje según pips exactos de Stop Loss.. Visualiza el semáforo de margen diario en AsTrade antes de presionar comprar o vender.. Controla tu drawdown al milímetro antes de perder tu cuenta en astradehub.com",
+  "phonetic_narration_text": "La regla invisible que elimina al 90 por ciento de los tréiders en sus evaluaciones. Desconocer cómo se calcula el dróudaun Máximo Diario (a menudo sobre el balance pico flotante y no sobre el balance inicial), resultando en violaciones de reglas inadvertidas. Calculas tu riesgo pensando que tienes un cinco por ciento de margen, pero al cerrar en balance alto tu límite diario subió. Una sola vela en contra y estás fuera. Para solucionar esto, Monitor de dróudaun Diario en tiempo real y calculadora integrada de lotaje según pips exactos de stóp los.. Visualiza el semáforo de margen diario en As-Treid antes de presionar comprar o vender.. Controla tu dróudaun al milímetro antes de perder tu cuenta en as treid jab punto com",
+  "social_copy": {
+    "caption": "🚨 El Asesino Silencioso de Cuentas: El Drawdown Diario\n\nLa regla invisible que elimina al 90% de los traders en sus evaluaciones.\n\nLa cruda realidad: Desconocer cómo se calcula el Drawdown Máximo Diario (a menudo sobre el balance pico flotante y no sobre el balance inicial), resultando en violaciones de reglas inadvertidas.\n\n💡 La solución profesional:\nMonitor de Drawdown Diario en tiempo real y calculadora integrada de lotaje según pips exactos de Stop Loss.\n\n👇 Da el salto al trading institucional:\n🔗 Controla tu drawdown al milímetro antes de perder tu cuenta en astradehub.com",
+    "hashtags": [
+      "#drawdown",
+      "#gestionderiesgo",
+      "#tradingtips",
+      "#pruebasdefondeo",
+      "#astrade",
+      "#cuentasfondeadas",
+      "#forextrader"
+    ]
+  },
+  "carousel_slides": [
+    {
+      "slide": 1,
+      "kicker": "ERROR CRÍTICO",
+      "title": "El Asesino Silencioso de Cuentas: El Drawdown Diario",
+      "body": "La regla invisible que elimina al 90% de los traders en sus evaluaciones.",
+      "highlight": "Desliza para ver la regla matemática 👉"
+    },
+    {
+      "slide": 2,
+      "kicker": "EL PROBLEMA",
+      "title": "¿Por qué la mayoría falla?",
+      "body": "Desconocer cómo se calcula el Drawdown Máximo Diario (a menudo sobre el balance pico flotante y no sobre el balance inicial), resultando en violaciones de reglas inadvertidas.",
+      "highlight": "No es el análisis técnico, son las reglas de cuenta."
+    },
+    {
+      "slide": 3,
+      "kicker": "LA TRAMPA",
+      "title": "El Impacto Psicológico",
+      "body": "Calculas tu riesgo pensando que tienes un 5% de margen, pero al cerrar en balance alto tu límite diario subió. Una sola vela en contra y estás fuera.",
+      "highlight": "El mercado penaliza la improvisación."
+    },
+    {
+      "slide": 4,
+      "kicker": "EL SISTEMA",
+      "title": "La Solución AsTrade",
+      "body": "Monitor de Drawdown Diario en tiempo real y calculadora integrada de lotaje según pips exactos de Stop Loss.",
+      "highlight": "Visualiza el semáforo de margen diario en AsTrade antes de presionar comprar o vender."
+    },
+    {
+      "slide": 5,
+      "kicker": "CHECKLIST & CTA",
+      "title": "Eleva tu Operativa Hoy",
+      "body": "Audita cada trade con rigor institucional.\n\n🌐 astradehub.com",
+      "highlight": "Guarda este post y compártelo con tu comunidad."
+    }
+  ],
+  "deliverables": {
+    "video_path": "C:\\Users\\Juan\\Desktop\\trading-saas\\content\\deliverables\\videos\\AsTrade_Short_01_Drawdown_1080p.mp4",
+    "copy_markdown": "C:\\Users\\Juan\\Desktop\\trading-saas\\content\\deliverables\\copies\\content_01_drawdown_copy.md",
+    "metadata_json": "C:\\Users\\Juan\\Desktop\\trading-saas\\content\\deliverables\\copies\\content_01_drawdown_metadata.json",
+    "carousels_4_5": [
+      "C:\\Users\\Juan\\Desktop\\trading-saas\\content\\deliverables\\carousels\\content_01_drawdown\\slide_01_4_5.png",
+      "C:\\Users\\Juan\\Desktop\\trading-saas\\content\\deliverables\\carousels\\content_01_drawdown\\slide_02_4_5.png",
+      "C:\\Users\\Juan\\Desktop\\trading-saas\\content\\deliverables\\carousels\\content_01_drawdown\\slide_03_4_5.png",
+      "C:\\Users\\Juan\\Desktop\\trading-saas\\content\\deliverables\\carousels\\content_01_drawdown\\slide_04_4_5.png",
+      "C:\\Users\\Juan\\Desktop\\trading-saas\\content\\deliverables\\carousels\\content_01_drawdown\\slide_05_4_5.png"
+    ],
+    "carousels_1_1": [
+      "C:\\Users\\Juan\\Desktop\\trading-saas\\content\\deliverables\\carousels\\content_01_drawdown\\slide_01_1_1.png",
+      "C:\\Users\\Juan\\Desktop\\trading-saas\\content\\deliverables\\carousels\\content_01_drawdown\\slide_02_1_1.png",
+      "C:\\Users\\Juan\\Desktop\\trading-saas\\content\\deliverables\\carousels\\content_01_drawdown\\slide_03_1_1.png",
+      "C:\\Users\\Juan\\Desktop\\trading-saas\\content\\deliverables\\carousels\\content_01_drawdown\\slide_04_1_1.png",
+      "C:\\Users\\Juan\\Desktop\\trading-saas\\content\\deliverables\\carousels\\content_01_drawdown\\slide_05_1_1.png"
+    ],
+    "audio": {
+      "audio_path": "C:\\Users\\Juan\\Desktop\\trading-saas\\content\\deliverables\\copies\\content_01_drawdown_audio.mp3",
+      "srt_path": "C:\\Users\\Juan\\Desktop\\trading-saas\\content\\deliverables\\copies\\content_01_drawdown_audio.srt",
+      "cues_path": "C:\\Users\\Juan\\Desktop\\trading-saas\\content\\deliverables\\copies\\content_01_drawdown_audio.cues.json",
+      "duration_seconds": 45.825,
+      "voice": "es-MX-JorgeNeural"
+    }
+  }
+}

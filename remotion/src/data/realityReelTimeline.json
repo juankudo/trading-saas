@@ -1,0 +1,28 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "introFrames": 0,
+  "outroFrames": 120,
+  "totalFrames": 1140,
+  "durationSeconds": 38.0,
+  "audioSrc": "audio/reality_master_mix.mp3",
+  "acts": {
+    "problem": {
+      "startFrame": 0,
+      "durationFrames": 360,
+      "errorLocalFrame": 200
+    },
+    "reality": {
+      "startFrame": 360,
+      "durationFrames": 270,
+      "unlockLocalFrame": 156
+    },
+    "showcase": {
+      "startFrame": 630,
+      "durationFrames": 390
+    }
+  },
+  "sfxCues": [],
+  "subtitles": []
+}

@@ -1,0 +1,213 @@
+{
+  "version": "1.0.0",
+  "project": "AsTrade Daily Content Pipeline",
+  "white_label_policy": {
+    "strict_enforcement": true,
+    "prohibited_brands": [
+      "The Funded Trader",
+      "TheFundedTrader",
+      "Funded Next",
+      "FundedNext",
+      "My Forex Funds",
+      "MyForexFunds",
+      "Top Step",
+      "Topstep",
+      "FTMO",
+      "Apex",
+      "Funding Pips",
+      "E8 Funding"
+    ],
+    "allowed_generic_terms": [
+      "cuentas de evaluación",
+      "pruebas de fondeo",
+      "firmas de fondeo",
+      "cuentas fondeadas",
+      "tu cuenta de trading",
+      "fase de challenge"
+    ]
+  },
+  "pillars": [
+    {
+      "day": 1,
+      "day_name": "Lunes",
+      "pillar": "Psicología & Disciplina",
+      "theme_id": "psychology_discipline",
+      "title": "Superar el FOMO y la Venganza tras una Racha Negativa",
+      "hooks": [
+        "¿Por qué quemas tu cuenta en 15 minutos después de perder un solo trade?",
+        "El 95% de los traders no pierden por análisis técnico, pierden por revancha.",
+        "Si haces esto después de un Stop Loss, estás destinado a perder tu cuenta."
+      ],
+      "pain_point": "Operar por revancha tras una pérdida, aumentando el lotaje para recuperar lo perdido rápidamente, lo que culmina en la quiebra de la cuenta.",
+      "agitation": "El mercado no te debe nada. Entrar sin confluencias solo porque te duele perder es la forma más rápida de destruir semanas de disciplina.",
+      "solution_feature": "Regla de límite de trades diarios y semáforo de riesgo AsTrade que bloquea visualmente tu operativa cuando detecta sobreoperación.",
+      "astrade_action": "Registra el estado emocional antes de operar y deja que el sistema audite tu disciplina.",
+      "cta": "Protege tu psicología y tu capital con la bitácora institucional en astradehub.com",
+      "hashtags": [
+        "#trading",
+        "#psicologiadeltrading",
+        "#tradinglatam",
+        "#disciplina",
+        "#astrade",
+        "#forex",
+        "#cuentasdefondeo"
+      ]
+    },
+    {
+      "day": 2,
+      "day_name": "Martes",
+      "pillar": "Gestión de Riesgo & Drawdown",
+      "theme_id": "risk_management_drawdown",
+      "title": "El Asesino Silencioso de Cuentas: El Drawdown Diario",
+      "hooks": [
+        "La regla invisible que elimina al 90% de los traders en sus evaluaciones.",
+        "¿Sabías que un trailing drawdown puede sacarte aunque tengas operaciones ganadoras?",
+        "Perdiste tu cuenta fondeada y ni siquiera sabes qué regla rompiste. Mira esto."
+      ],
+      "pain_point": "Desconocer cómo se calcula el Drawdown Máximo Diario (a menudo sobre el balance pico flotante y no sobre el balance inicial), resultando en violaciones de reglas inadvertidas.",
+      "agitation": "Calculas tu riesgo pensando que tienes un 5% de margen, pero al cerrar en balance alto tu límite diario subió. Una sola vela en contra y estás fuera.",
+      "solution_feature": "Monitor de Drawdown Diario en tiempo real y calculadora integrada de lotaje según pips exactos de Stop Loss.",
+      "astrade_action": "Visualiza el semáforo de margen diario en AsTrade antes de presionar comprar o vender.",
+      "cta": "Controla tu drawdown al milímetro antes de perder tu cuenta en astradehub.com",
+      "hashtags": [
+        "#drawdown",
+        "#gestionderiesgo",
+        "#tradingtips",
+        "#pruebasdefondeo",
+        "#astrade",
+        "#cuentasfondeadas",
+        "#forextrader"
+      ]
+    },
+    {
+      "day": 3,
+      "day_name": "Miércoles",
+      "pillar": "Métricas Analíticas & R:R",
+      "theme_id": "metrics_risk_reward",
+      "title": "La Mentira del Win Rate del 90% vs Rentabilidad Real 1:3",
+      "hooks": [
+        "Un Win Rate del 80% te puede dejar en bancarrota. Aquí la prueba matemática.",
+        "Puedes ganar solo el 40% de tus operaciones y ser altamente rentable. Te explico cómo.",
+        "Deja de buscar estrategias con 90% de acierto. Lo que necesitas es ratio asimétrico."
+      ],
+      "pain_point": "Obsesionarse con una tasa alta de aciertos, arriesgando $100 para ganar $10 (ratio invertido), donde una sola pérdida borra las ganancias de diez operaciones.",
+      "agitation": "Ganas 8 operaciones pequeñas con orgullo, pero una sola vela de retroceso sin Stop Loss borra toda tu cuenta. El ego no paga las cuentas.",
+      "solution_feature": "Panel de métricas institucionales AsTrade: Profit Factor, Expectancy matemática, y desglose de Ratio Riesgo:Beneficio promedio real.",
+      "astrade_action": "Compara tu Profit Factor y descubre tu verdadera ventaja estadística en el dashboard.",
+      "cta": "Deja de jugar a la lotería y profesionaliza tus números en astradehub.com",
+      "hashtags": [
+        "#profitfactor",
+        "#ratiobeneficio",
+        "#metricasdetrading",
+        "#analisistecnico",
+        "#astrade",
+        "#tradingrentable",
+        "#smartmoney"
+      ]
+    },
+    {
+      "day": 4,
+      "day_name": "Jueves",
+      "pillar": "Sesiones & Filtro de Overtrading",
+      "theme_id": "sessions_overtrading",
+      "title": "Filtra tu Sesión Ganadora y Deja de Regalar Comisiones",
+      "hooks": [
+        "¿Estás operando Londres, Nueva York y Asia? Por eso tu cuenta no crece.",
+        "El 70% de tus pérdidas ocurren en una sola sesión horaria. ¿Sabes cuál es?",
+        "Menos operaciones, más beneficio: la fórmula para dejar de quemar cuentas."
+      ],
+      "pain_point": "Estar pegado a los gráficos todo el día, forzando entradas en sesiones de baja liquidez o alta manipulación, acumulando comisiones y desgaste mental.",
+      "agitation": "Ganas en la sesión de Nueva York y luego devuelves todo el profit en la sesión asiática por puro aburrimiento. Estás trabajando para el broker.",
+      "solution_feature": "Matriz analítica de AsTrade con desglose de P&L por sesión operativa (London, New York, Asian) y días de la semana.",
+      "astrade_action": "Identifica tu sesión más rentable y elimina las horas donde estadísticamente pierdes capital.",
+      "cta": "Filtra tus mejores horarios y opera con precisión en astradehub.com",
+      "hashtags": [
+        "#sesionesdetrading",
+        "#newyorksession",
+        "#londonsession",
+        "#overtrading",
+        "#astrade",
+        "#disciplinadetrader",
+        "#forexlatam"
+      ]
+    },
+    {
+      "day": 5,
+      "day_name": "Viernes",
+      "pillar": "Bitácora Visual & Registro Eficiente",
+      "theme_id": "journaling_visual",
+      "title": "El Hábito de la Bitácora Visual: Registrar o Desaparecer",
+      "hooks": [
+        "Si no registras tus operaciones con captura antes y después, no eres un trader, eres un apostador.",
+        "¿Sigues usando un Excel desordenado que nunca abres? Así se audita en 2026.",
+        "Este hábito de 30 segundos separó a los traders perdedores de los fondeados."
+      ],
+      "pain_point": "Llevar registros manuales lentos en hojas de cálculo que se abandonan tras unos días, sin capturas visuales para analizar el porqué de los aciertos y fallos.",
+      "agitation": "El fin de semana quieres revisar tus errores y no tienes capturas de cómo se veía el gráfico antes de entrar. Estás condenado a repetir el mismo error el próximo lunes.",
+      "solution_feature": "Bitácora AsTrade ultrarrápida: registro en 30 segundos con comparativa visual antes y después del trade, notas técnicas y calificación emocional.",
+      "astrade_action": "Carga la captura de tu setup y comprueba cómo cerró tu Take Profit con un solo clic.",
+      "cta": "Registra tus trades con rigor institucional en astradehub.com",
+      "hashtags": [
+        "#tradingjournal",
+        "#bitacoradetrading",
+        "#registrodetrades",
+        "#astrade",
+        "#crecimientopersonal",
+        "#tradingprofesional",
+        "#traderlifestyle"
+      ]
+    },
+    {
+      "day": 6,
+      "day_name": "Sábado",
+      "pillar": "Estudio de Caso / Breakdown Técnico 1:3",
+      "theme_id": "case_study_breakdown",
+      "title": "Desglose Paso a Paso de una Operación 1:3 en EURUSD",
+      "hooks": [
+        "Así estructuramos una operación 1:3 en EURUSD aplicando confluencias institucionales.",
+        "De setup inicial a Take Profit completo: el desglose exacto que debes ver hoy.",
+        "Cómo mantener un trade ganador hasta el objetivo final sin cerrarlo por pánico."
+      ],
+      "pain_point": "Cerrar las operaciones ganadoras a los pocos pips por miedo a que se devuelvan, mientras se dejan correr las perdedoras hasta tocar el Stop Loss.",
+      "agitation": "Tu análisis era perfecto para 60 pips de Take Profit, pero te saliste con 10 pips por ansiedad. Al final del mes tu cuenta está negativa a pesar de haber tenido la razón.",
+      "solution_feature": "Galería de setups AsTrade con registro de tesis pre-trade, gestión de orden (BE, parciales) y verificación post-trade.",
+      "astrade_action": "Audita las confluencias que marcaron la diferencia y replica la estructura en tu próxima semana.",
+      "cta": "Aprende a ejecutar con convicción institucional en astradehub.com",
+      "hashtags": [
+        "#eurusd",
+        "#estudiosdecaso",
+        "#priceaction",
+        "#smartmoneyconcepts",
+        "#astrade",
+        "#takeprofit",
+        "#analisisfinanciero"
+      ]
+    },
+    {
+      "day": 7,
+      "day_name": "Domingo",
+      "pillar": "Planificación Semanal & Metas de Cuentas",
+      "theme_id": "weekly_prep_goals",
+      "title": "Preparación Semanal y Enfoque en Metas de Evaluación",
+      "hooks": [
+        "El 90% de los traders fracasan el lunes a las 9:30 AM por no haber hecho esto el domingo.",
+        "Tu plan de trading para la semana: 3 reglas para proteger tu cuenta de evaluación.",
+        "No comiences la semana a ciegas. Define tus metas antes de que abra el mercado."
+      ],
+      "pain_point": "Empezar la semana operativa improvisando, sin objetivos definidos de riesgo diario ni claridad sobre las reglas de consistencia de la cuenta.",
+      "agitation": "El mercado abre con volatilidad y te metes a comprar sin niveles marcados. Para el mediodía ya violaste tu regla de pérdida diaria.",
+      "solution_feature": "Módulo de Metas AsTrade: seguimiento de objetivo de beneficio (ej. 8%), regla de consistencia y control de días mínimos de operativa.",
+      "astrade_action": "Configura tus metas semanales y deja que el panel te alerte cuando alcances tu objetivo.",
+      "cta": "Comienza tu semana de trading con ventaja en astradehub.com",
+      "hashtags": [
+        "#preparacionsemanal",
+        "#metasdetrading",
+        "#planydisciplina",
+        "#astrade",
+        "#forexsemanal",
+        "#tradingestrategico",
+        "#traderconsistente"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "introFrames": 0,
+  "outroFrames": 120,
+  "totalFrames": 1140,
+  "durationSeconds": 38.0,
+  "audioSrc": "audio/before_after_master_mix.mp3",
+  "acts": {
+    "before": {
+      "startFrame": 0,
+      "durationFrames": 330,
+      "doubtLocalFrame": 182
+    },
+    "after": {
+      "startFrame": 330,
+      "durationFrames": 330,
+      "unlockLocalFrame": 224
+    },
+    "showcase": {
+      "startFrame": 660,
+      "durationFrames": 360
+    }
+  },
+  "sfxCues": [],
+  "subtitles": []
+}

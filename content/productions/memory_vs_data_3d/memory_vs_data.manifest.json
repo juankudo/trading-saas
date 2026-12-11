@@ -1,0 +1,450 @@
+{
+ "schema_version": "1.0",
+ "created": "2026-12-11T05:25:00",
+ "id": "astrade-memory-vs-data-3d",
+ "brief": {
+  "prompt": "Idea 2: La Ilusi\u00f3n de la Memoria vs. Los Datos \u2014 Reel 3D estilo Pixar en 9:16 para AsTrade",
+  "kind": "ad",
+  "length_s": 18,
+  "aspect": "9:16",
+  "fps": 24,
+  "style": "stylized 3D Pixar animation, warm tungsten chaos vs cool midnight-blue cyan-emerald clarity, clean vertical 9:16",
+  "audio": {
+   "narration": true,
+   "music": true,
+   "sfx": false,
+   "lip_sync": false,
+   "music_file": null,
+   "language": "es"
+  },
+  "captions": "off",
+  "deliverables": [
+   "9:16"
+  ],
+  "commercial_use": true,
+  "defaults_used": [
+   "Remotion hybrid overlays and 54px word-synced captions",
+   "Chatterbox Spanish VO + ACE-Step 1.5 Apache-2.0 music",
+   "Wan 2.1 Fun Camera 1.3B (Apache-2.0) 9:16 motion"
+  ]
+ },
+ "target": {
+  "kind": "google_colab",
+  "url": "",
+  "gpu": "L4",
+  "vram_gb": 24,
+  "budget": {
+   "max_gpu_minutes": 45,
+   "max_credits": 10.0,
+   "credit_unit": "CU",
+   "deadline_minutes": 45
+  }
+ },
+ "tier": "standard",
+ "tier_reason": "Google Colab L4 (24 GB) with Apache-2.0/MIT commercial-safe stack (Wan 2.1 Fun Camera + Chatterbox + ACE-Step 1.5)",
+ "caps": {
+  "still_retries": 1,
+  "still_variants": 1,
+  "video_retries": 1,
+  "continuity_regens": 0,
+  "max_renders": 20,
+  "max_gpu_minutes": 45,
+  "pass_mean": 3.5,
+  "pass_min": 3
+ },
+ "gates": {
+  "bible": "human",
+  "plan": "human",
+  "spend": "human",
+  "final": "human"
+ },
+ "stages": {
+  "intake": "done",
+  "preflight": "pending",
+  "bible": "done",
+  "plan": "done",
+  "stills": "done",
+  "video": "pending",
+  "continuity": "pending",
+  "audio": "pending",
+  "post": "pending",
+  "assembly": "pending",
+  "critique": "pending"
+ },
+ "bible": {
+  "path": "bible.md",
+  "logline": "Tu memoria te miente al final de a\u00f1o para proteger tu ego. Los datos de AsTrade te muestran la realidad para romper el ciclo.",
+  "cast": [
+   {
+    "id": "trader",
+    "descriptor": "stylized 3D Pixar young male trader, warm light skin, tousled chestnut-brown hair",
+    "ref_image": "inputs/reference_split_3d.jpg",
+    "seed": null
+   }
+  ],
+  "style": "Pixar 3D stylized, dual amber/cyan-emerald lighting",
+  "lut": null,
+  "voice": "Chatterbox Multilingual Spanish (es), neutral calm confident narrator"
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "beat": "1 hook split screen",
+   "start_s": 0.0,
+   "duration_s": 3,
+   "type": "establishing",
+   "framing": "medium split screen",
+   "camera": "locked-off",
+   "cast": [
+    "trader"
+   ],
+   "location": "dual warm party desk vs midnight blue data desk",
+   "narration": "Tu memoria te miente al final de a\u00f1o para proteger tu ego.",
+   "sfx": "party horn abruptly cut by digital rewind glitch",
+   "chain_from": null,
+   "transition_in": "cut",
+   "still": {
+    "route": "still.flux2_4b",
+    "status": "done",
+    "prompt": "Stylized 3D Pixar split screen of young male trader celebrating on warm left side vs focused on midnight blue AsTrade data desk on right side, no text",
+    "seed": 1001,
+    "width": 576,
+    "height": 1024,
+    "approved": "keyframes/s01_split_hook.png"
+   },
+   "video": {
+    "route": "camera.fun",
+    "status": "done",
+    "prompt": "Subtle joyful party confetti falling and tiny breathing motion on the left celebrant while the right trader stays calm and focused looking at his glowing cyan monitor, locked camera",
+    "seed": 5001,
+    "width": 480,
+    "height": 832,
+    "frames": 49,
+    "fps": 16,
+    "params": {
+     "MOVES": "locked-off",
+     "STRENGTH": "1",
+     "FPS": "16",
+     "DISTANCE": "4",
+     "FOV": "40",
+     "CAM_W": "480",
+     "CAM_H": "832",
+     "CAM_SCALE": "1",
+     "STEPS": "8",
+     "NEGATIVE": "blurry, distorted face, extra limbs, garbled text, watermark"
+    },
+    "attempts": [
+     {
+      "n": 1,
+      "route": "camera.fun",
+      "seed": 5001,
+      "file": "astrade-memory-vs-data-3d\\google-colab\\s01_video\\vd_cam_00001.mp4",
+      "verdict": "pass"
+     }
+    ]
+   },
+   "status": "pending"
+  },
+  {
+   "id": "s02",
+   "beat": "2 memory bias",
+   "start_s": 3.0,
+   "duration_s": 4,
+   "type": "character",
+   "framing": "medium close-up",
+   "camera": "dolly-in",
+   "cast": [
+    "trader"
+   ],
+   "location": "warm amber cluttered party desk",
+   "narration": "Solo recuerdas el diez por ciento de los d\u00edas buenos, los tr\u00e9ids ganadores, la adrenalina.",
+   "sfx": "warm nostalgic chime and distant party echo",
+   "chain_from": null,
+   "transition_in": "xfade",
+   "still": {
+    "route": "still.flux2_4b",
+    "status": "done",
+    "prompt": "Stylized 3D Pixar young male trader in party hat happily hugging warm glowing monitor with confetti and messy desk, no text",
+    "seed": 1002,
+    "width": 576,
+    "height": 1024,
+    "approved": "keyframes/s02_memory_bias.png"
+   },
+   "video": {
+    "route": "camera.fun",
+    "status": "done",
+    "prompt": "Smooth slow push-in toward the euphoric trader hugging the glowing monitor as warm golden confetti drifts softly through the tungsten light",
+    "seed": 5002,
+    "width": 480,
+    "height": 832,
+    "frames": 65,
+    "fps": 16,
+    "params": {
+     "MOVES": "dolly-in",
+     "STRENGTH": "1",
+     "FPS": "16",
+     "DISTANCE": "4",
+     "FOV": "40",
+     "CAM_W": "480",
+     "CAM_H": "832",
+     "CAM_SCALE": "1",
+     "STEPS": "8",
+     "NEGATIVE": "blurry, distorted face, extra limbs, garbled text, watermark"
+    },
+    "attempts": [
+     {
+      "n": 1,
+      "route": "camera.fun",
+      "seed": 5002,
+      "file": "astrade-memory-vs-data-3d\\google-colab\\s02_video\\vd_cam_00002.mp4",
+      "verdict": "pass"
+     }
+    ]
+   },
+   "status": "pending"
+  },
+  {
+   "id": "s03",
+   "beat": "3 data reality",
+   "start_s": 7.0,
+   "duration_s": 4,
+   "type": "character",
+   "framing": "over the shoulder medium",
+   "camera": "zoom-in",
+   "cast": [
+    "trader"
+   ],
+   "location": "midnight blue analytical office",
+   "narration": "Pero olvidas el noventa por ciento donde repetiste el mismo error que te cost\u00f3 el a\u00f1o.",
+   "sfx": "fast digital scanner data typing",
+   "chain_from": null,
+   "transition_in": "xfade",
+   "still": {
+    "route": "still.flux2_4b",
+    "status": "done",
+    "prompt": "Stylized 3D Pixar young male trader in light-blue shirt looking seriously at holographic dark screen with red warning bars and cyan charts, no text",
+    "seed": 1003,
+    "width": 576,
+    "height": 1024,
+    "approved": "keyframes/s03_astrade_reality.png"
+   },
+   "video": {
+    "route": "camera.fun",
+    "status": "done",
+    "prompt": "Smooth camera zoom toward the glowing cyan and red holographic charts while the focused trader reflects cool screen light across his face",
+    "seed": 5003,
+    "width": 480,
+    "height": 832,
+    "frames": 65,
+    "fps": 16,
+    "params": {
+     "MOVES": "zoom-in",
+     "STRENGTH": "1",
+     "FPS": "16",
+     "DISTANCE": "4",
+     "FOV": "40",
+     "CAM_W": "480",
+     "CAM_H": "832",
+     "CAM_SCALE": "1",
+     "STEPS": "8",
+     "NEGATIVE": "blurry, distorted face, extra limbs, garbled text, watermark"
+    },
+    "attempts": [
+     {
+      "n": 1,
+      "route": "camera.fun",
+      "seed": 5003,
+      "file": "astrade-memory-vs-data-3d\\google-colab\\s03_video\\vd_cam_00003.mp4",
+      "verdict": "pass"
+     }
+    ]
+   },
+   "status": "pending"
+  },
+  {
+   "id": "s04",
+   "beat": "4 solution consistency",
+   "start_s": 11.0,
+   "duration_s": 4,
+   "type": "action",
+   "framing": "three-quarter medium",
+   "camera": "slow-creep-in",
+   "cast": [
+    "trader"
+   ],
+   "location": "midnight blue office with emerald glow",
+   "narration": "Romper el ciclo no es tener m\u00e1s motivaci\u00f3n. Es auditar tus decisiones.",
+   "sfx": "uplifting electronic swell",
+   "chain_from": null,
+   "transition_in": "xfade",
+   "still": {
+    "route": "still.flux2_4b",
+    "status": "done",
+    "prompt": "Stylized 3D Pixar young male trader nodding with relief tapping keyboard in front of glowing emerald rising curve monitor, no text",
+    "seed": 1004,
+    "width": 576,
+    "height": 1024,
+    "approved": "keyframes/s04_solution_2027.png"
+   },
+   "video": {
+    "route": "camera.fun",
+    "status": "done",
+    "prompt": "Gentle forward creep as the relieved trader nods subtly and taps the keyboard, emerald glow brightening softly on the clean upward curve",
+    "seed": 5004,
+    "width": 480,
+    "height": 832,
+    "frames": 65,
+    "fps": 16,
+    "params": {
+     "MOVES": "slow-creep-in",
+     "STRENGTH": "1",
+     "FPS": "16",
+     "DISTANCE": "4",
+     "FOV": "40",
+     "CAM_W": "480",
+     "CAM_H": "832",
+     "CAM_SCALE": "1",
+     "STEPS": "8",
+     "NEGATIVE": "blurry, distorted face, extra limbs, garbled text, watermark"
+    },
+    "attempts": [
+     {
+      "n": 1,
+      "route": "camera.fun",
+      "seed": 5004,
+      "file": "astrade-memory-vs-data-3d\\google-colab\\s04_video\\vd_cam_00004.mp4",
+      "verdict": "pass"
+     }
+    ]
+   },
+   "status": "pending"
+  },
+  {
+   "id": "s05",
+   "beat": "5 cta close",
+   "start_s": 15.0,
+   "duration_s": 3,
+   "type": "character",
+   "framing": "medium portrait",
+   "camera": "pull-back-reveal",
+   "cast": [
+    "trader"
+   ],
+   "location": "clean midnight blue office emerald bokeh",
+   "narration": "Este fin de a\u00f1o, deja de adivinar. Empieza a medir en As Tr\u00e9id. Link en bio.",
+   "sfx": "tech swoosh and clean beat hit",
+   "chain_from": null,
+   "transition_in": "xfade",
+   "still": {
+    "route": "still.flux2_4b",
+    "status": "done",
+    "prompt": "Stylized 3D Pixar young male trader smiling confidently looking at camera while closing matte dark laptop with radiant emerald glow, no text",
+    "seed": 1005,
+    "width": 576,
+    "height": 1024,
+    "approved": "keyframes/s05_cta_close.png"
+   },
+   "video": {
+    "route": "camera.fun",
+    "status": "done",
+    "prompt": "Smooth pull-back portrait reveal as the smiling trader closes the laptop gracefully and emerald light shimmers softly on the lid",
+    "seed": 5005,
+    "width": 480,
+    "height": 832,
+    "frames": 49,
+    "fps": 16,
+    "params": {
+     "MOVES": "pull-back-reveal",
+     "STRENGTH": "1",
+     "FPS": "16",
+     "DISTANCE": "4",
+     "FOV": "40",
+     "CAM_W": "480",
+     "CAM_H": "832",
+     "CAM_SCALE": "1",
+     "STEPS": "8",
+     "NEGATIVE": "blurry, distorted face, extra limbs, garbled text, watermark"
+    },
+    "attempts": [
+     {
+      "n": 1,
+      "route": "camera.fun",
+      "seed": 5005,
+      "file": "astrade-memory-vs-data-3d\\google-colab\\s05_video\\vd_cam_00005.mp4",
+      "verdict": "pass"
+     }
+    ]
+   },
+   "status": "pending"
+  }
+ ],
+ "audio": {
+  "voiceover": {
+   "route": "audio.voice",
+   "status": "pending",
+   "seed": 42,
+   "params": {
+    "language": "Spanish (es)"
+   }
+  },
+  "music": {
+   "route": "audio.music",
+   "status": "done",
+   "seed": 77,
+   "file": "generated/music_ace_step15.mp3",
+   "params": {
+    "tags": "modern uplifting electronic beat, soft ambient synth intro transitioning into crisp confident electronic rhythm, 118 bpm, clean commercial mix, no vocals",
+    "lyrics": "[instrumental]"
+   }
+  },
+  "sfx": []
+ },
+ "post": [],
+ "assembly": {
+  "status": "pending",
+  "xfade": 0.25,
+  "beats_file": null,
+  "captions": "off",
+  "exports": [
+   {
+    "aspect": "9:16",
+    "method": "crop",
+    "file": null
+   }
+  ],
+  "output": null
+ },
+ "cost": {
+  "renders": 0,
+  "estimate_gpu_minutes": null,
+  "actual_gpu_minutes": null,
+  "rates_s_per_render": {},
+  "rates_note": "Using placeholder tier rates; check Colab Resources panel."
+ },
+ "log": [
+  {
+   "t": "2026-12-11T11:21:22",
+   "event": "google_colab_ingest",
+   "detail": {
+    "files": 0,
+    "tier": "draft"
+   }
+  },
+  {
+   "t": "2026-12-11T12:05:46",
+   "event": "google_colab_ingest",
+   "detail": {
+    "files": 5,
+    "tier": "draft"
+   }
+  },
+  {
+   "t": "2026-12-11T16:29:26",
+   "event": "google_colab_ingest",
+   "detail": {
+    "files": 0,
+    "tier": "draft"
+   }
+  }
+ ]
+}

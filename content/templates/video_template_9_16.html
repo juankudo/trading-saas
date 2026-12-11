@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0">
+  <title>AsTrade — Vertical 9:16 Video Template</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- GSAP Animation Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts: Montserrat & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;0,900;1,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              base: '#0b0f19',
+              surface: '#161b22',
+              surfaceHover: '#1f242d',
+              border: '#30363d',
+              emerald: '#10b981',
+              emeraldLight: '#34d399',
+              cyan: '#06b6d4',
+              rose: '#f43f5e',
+              amber: '#f59e0b',
+              purple: '#a855f7'
+            }
+          },
+          fontFamily: {
+            heading: ['Montserrat', 'sans-serif'],
+            sans: ['Inter', 'Segoe UI', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Consolas', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ZERO-BLUR STANDARD: High-contrast sharp borders, clean vector graphics */
+    * {
+      box-sizing: border-box;
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      width: 1080px;
+      height: 1920px;
+      background-color: #0b0f19;
+      color: #ffffff;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      overflow: hidden;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient Glowing Orbs with Sharp Falloff (Zero Blur Filter) */
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .glow-emerald {
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.22) 0%, rgba(16, 185, 129, 0.08) 50%, rgba(11, 15, 25, 0) 75%);
+    }
+    .glow-cyan {
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.20) 0%, rgba(6, 182, 212, 0.06) 50%, rgba(11, 15, 25, 0) 75%);
+    }
+    .glow-rose {
+      background: radial-gradient(circle, rgba(244, 63, 94, 0.20) 0%, rgba(244, 63, 94, 0.06) 50%, rgba(11, 15, 25, 0) 75%);
+    }
+
+    /* High-contrast solid institutional cards */
+    .trade-card {
+      background-color: #161b22;
+      border: 2px solid #30363d;
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.9), 0 0 35px rgba(16, 185, 129, 0.12);
+    }
+    .trade-card-emerald {
+      border: 2px solid rgba(16, 185, 129, 0.5);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.9), 0 0 45px rgba(16, 185, 129, 0.25);
+    }
+    .trade-card-rose {
+      border: 2px solid rgba(244, 63, 94, 0.5);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.9), 0 0 45px rgba(244, 63, 94, 0.25);
+    }
+
+    /* Subtle Technical Grid Background */
+    .tech-grid {
+      background-size: 60px 60px;
+      background-image: 
+        linear-gradient(to right, rgba(48, 54, 61, 0.25) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(48, 54, 61, 0.25) 1px, transparent 1px);
+    }
+
+    /* Dynamic Subtitle Karaoke High-Retention Styles */
+    .karaoke-container {
+      background: rgba(9, 13, 22, 0.96);
+      border: 2px solid #30363d;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.95), 0 0 25px rgba(16, 185, 129, 0.2);
+    }
+    .word-token {
+      display: inline-block;
+      margin: 0 6px;
+      transition: color 0.12s ease, transform 0.12s ease;
+      -webkit-text-stroke: 1.5px #000000;
+      text-shadow: 0 4px 10px rgba(0, 0, 0, 0.95);
+    }
+    .word-token.active {
+      color: #34d399; /* Neon Emerald */
+      transform: scale(1.18);
+      font-weight: 900;
+      -webkit-text-stroke: 2px #000000;
+      text-shadow: 0 0 20px rgba(52, 211, 153, 0.8), 0 4px 14px rgba(0, 0, 0, 1);
+    }
+    .word-token.active-amber {
+      color: #facc15; /* Neon Yellow/Amber */
+      transform: scale(1.18);
+      font-weight: 900;
+      -webkit-text-stroke: 2px #000000;
+      text-shadow: 0 0 20px rgba(250, 204, 21, 0.8), 0 4px 14px rgba(0, 0, 0, 1);
+    }
+
+    /* Emerald Pulse Ring (Zero blur) */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      50% { transform: scale(1.05); opacity: 0.4; }
+      100% { transform: scale(0.95); opacity: 0.9; }
+    }
+    .pulse-ring {
+      animation: pulse-ring 2.5s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="relative flex flex-col justify-between p-12 tech-grid">
+
+  <!-- Ambient Glowing Orbs -->
+  <div class="glow-orb glow-emerald w-[750px] h-[750px] -top-32 -left-32"></div>
+  <div class="glow-orb glow-cyan w-[650px] h-[650px] top-[450px] -right-32"></div>
+  <div class="glow-orb glow-rose w-[700px] h-[700px] -bottom-32 -left-20"></div>
+
+  <!-- HEADER: Official AsTrade Branding -->
+  <header class="relative z-20 flex items-center justify-between pt-4 px-2">
+    <div class="flex items-center gap-4">
+      <!-- AsTrade SVG Logo Mark -->
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-400 p-2.5 flex items-center justify-center shadow-lg shadow-emerald-500/30 border border-emerald-400/40">
+        <svg viewBox="0 0 512 512" fill="none" class="w-full h-full">
+          <path d="M256 60L420 380H330L256 220L182 380H92L256 60Z" fill="#0b0f19" />
+          <path d="M256 160L360 380H290L256 300L222 380H152L256 160Z" fill="#ffffff" />
+          <circle cx="256" cy="380" r="28" fill="#10b981" />
+        </svg>
+      </div>
+      <div>
+        <div class="text-3xl font-black tracking-wide font-heading">
+          As<span class="text-emerald-400">Trade</span>
+        </div>
+        <p class="text-sm font-semibold text-gray-400 tracking-wider">INSTITUTIONAL JOURNAL</p>
+      </div>
+    </div>
+
+    <!-- Header Badge -->
+    <div class="flex items-center gap-3">
+      <div class="px-5 py-2.5 rounded-2xl bg-[#161b22] border-2 border-emerald-500/50 text-emerald-400 font-mono font-bold text-sm flex items-center gap-2.5 shadow-lg shadow-emerald-500/10">
+        <span class="w-3 h-3 rounded-full bg-emerald-400 pulse-ring"></span>
+        <span id="badge-category">PRO DASHBOARD</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- CENTER VISUAL STAGE (1080x1200 Dynamic Area) -->
+  <main class="relative z-10 flex-1 flex flex-col items-center justify-center my-6">
+
+    <!-- ========================================== -->
+    <!-- SCENE 1: HOOK CARD -->
+    <!-- ========================================== -->
+    <div id="scene-hook" class="w-[980px] trade-card rounded-3xl p-12 text-center flex flex-col items-center justify-center transition-all duration-500">
+      <div class="w-24 h-24 rounded-3xl bg-rose-500/20 border-2 border-rose-500/60 flex items-center justify-center text-5xl text-rose-400 mb-8 shadow-xl shadow-rose-500/20">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      
+      <div class="inline-block px-5 py-2 rounded-xl bg-rose-950/80 border border-rose-500/50 text-rose-300 text-base font-mono font-bold mb-6 uppercase tracking-wider">
+        ⚠️ Error Fatal en Cuentas de Evaluación
+      </div>
+
+      <h1 id="hook-title" class="text-5xl font-black font-heading leading-tight mb-8">
+        ¿Por qué el <span class="text-rose-400 underline decoration-rose-500 decoration-wavy">90% de los traders</span> pierden su prueba de fondeo?
+      </h1>
+
+      <div class="w-full bg-[#0b0f19] border-2 border-[#30363d] rounded-2xl p-6 text-xl text-gray-300 font-semibold leading-relaxed">
+        No es tu estrategia ni tus entradas... Es la regla del <span class="text-amber-400 font-bold">Drawdown Trailing</span> que jamás auditaste.
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SCENE 2: CARD 1 — DAILY DRAWDOWN LIMITER & RISK STOPLIGHT -->
+    <!-- ========================================== -->
+    <div id="scene-drawdown" class="w-[980px] trade-card rounded-3xl p-10 flex flex-col justify-between hidden transition-all duration-500">
+      <div class="flex items-center justify-between pb-6 border-b border-[#30363d]">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-500/50 flex items-center justify-center text-2xl text-amber-400">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div>
+            <span class="text-2xl font-black font-heading text-white">Límite de Drawdown & Semáforo</span>
+            <p class="text-sm text-gray-400 font-mono">Regla de Fondeo Institucional</p>
+          </div>
+        </div>
+        <div class="px-4 py-2 rounded-xl bg-amber-950/80 border border-amber-500/60 text-amber-300 font-mono font-bold text-sm">
+          LÍMITE MÁX: -5.0%
+        </div>
+      </div>
+
+      <!-- Stoplight Indicator Strip -->
+      <div class="my-6 grid grid-cols-3 gap-4">
+        <div class="p-4 rounded-xl bg-[#0b0f19] border-2 border-emerald-500/60 flex items-center gap-3">
+          <span class="w-4 h-4 rounded-full bg-emerald-400"></span>
+          <div>
+            <div class="text-xs text-gray-400 font-mono">0.0% a -2.5%</div>
+            <div class="text-sm font-bold text-emerald-400 font-heading">OPERATIVA ACTIVA</div>
+          </div>
+        </div>
+        <div class="p-4 rounded-xl bg-[#0b0f19] border-2 border-amber-500/60 flex items-center gap-3">
+          <span class="w-4 h-4 rounded-full bg-amber-400"></span>
+          <div>
+            <div class="text-xs text-gray-400 font-mono">-2.5% a -4.0%</div>
+            <div class="text-sm font-bold text-amber-400 font-heading">ALERTA AMARILLA</div>
+          </div>
+        </div>
+        <div class="p-4 rounded-xl bg-[#0b0f19] border-2 border-rose-500/60 flex items-center gap-3">
+          <span class="w-4 h-4 rounded-full bg-rose-400"></span>
+          <div>
+            <div class="text-xs text-gray-400 font-mono">> -4.0% Pérdida</div>
+            <div class="text-sm font-bold text-rose-400 font-heading">BLOQUEO AS-TRADE</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Balance Simulation -->
+      <div class="space-y-4 font-mono">
+        <div class="flex justify-between items-center bg-[#0b0f19] p-5 rounded-2xl border border-[#30363d]">
+          <span class="text-gray-400 text-lg">Balance Inicial de Evaluación:</span>
+          <span class="text-white font-bold text-2xl">$100,000 USD</span>
+        </div>
+        <div class="flex justify-between items-center bg-emerald-950/40 p-5 rounded-2xl border-2 border-emerald-500/60">
+          <span class="text-emerald-300 font-semibold text-lg">Ganancia Máxima Flotante (+3%):</span>
+          <span class="text-emerald-400 font-black text-3xl">+$3,000 ($103,000)</span>
+        </div>
+        <div class="flex justify-between items-center bg-rose-950/40 p-5 rounded-2xl border-2 border-rose-500/60">
+          <div>
+            <span class="text-rose-200 font-bold text-lg block">Nuevo Suelo de Stopout (Trailing):</span>
+            <span class="text-xs text-rose-300 font-sans">El piso subió $3,000 con tu ganancia</span>
+          </div>
+          <span class="text-rose-400 font-black text-3xl">$97,850 USD</span>
+        </div>
+      </div>
+
+      <div class="mt-6 p-4 rounded-2xl bg-brand-surface border border-brand-border text-center">
+        <span class="text-gray-300 text-base font-semibold">
+          💡 <span class="text-emerald-400">AsTrade</span> audita tu flotante tick a tick y evita que pierdas tu cuenta por sorpresa.
+        </span>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SCENE 3: CARD 2 — EQUITY CURVE & METRICS -->
+    <!-- ========================================== -->
+    <div id="scene-metrics" class="w-[980px] trade-card trade-card-emerald rounded-3xl p-10 flex flex-col justify-between hidden transition-all duration-500">
+      <div class="flex items-center justify-between pb-6 border-b border-[#30363d]">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-cyan-500/20 border border-cyan-500/50 flex items-center justify-center text-2xl text-cyan-400">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+          <div>
+            <span class="text-2xl font-black font-heading text-white">Curva de Equidad & Métricas Pro</span>
+            <p class="text-sm text-gray-400 font-mono">Consistencia Cuantificada</p>
+          </div>
+        </div>
+        <div class="px-4 py-2 rounded-xl bg-emerald-950/80 border border-emerald-500/60 text-emerald-300 font-mono font-bold text-sm">
+          CUENTA FONDEADA
+        </div>
+      </div>
+
+      <!-- Key KPI Grid -->
+      <div class="grid grid-cols-4 gap-4 my-6 font-mono text-center">
+        <div class="p-5 rounded-2xl bg-[#0b0f19] border border-[#30363d]">
+          <span class="text-xs uppercase text-gray-400 font-bold tracking-wider block mb-1">Profit Factor</span>
+          <span class="text-3xl font-black text-emerald-400">2.45</span>
+          <span class="text-xs text-emerald-500/80 block mt-1">Institucional</span>
+        </div>
+        <div class="p-5 rounded-2xl bg-[#0b0f19] border border-[#30363d]">
+          <span class="text-xs uppercase text-gray-400 font-bold tracking-wider block mb-1">Win Rate</span>
+          <span class="text-3xl font-black text-cyan-400">68.2%</span>
+          <span class="text-xs text-cyan-500/80 block mt-1">45 Trades</span>
+        </div>
+        <div class="p-5 rounded-2xl bg-[#0b0f19] border border-[#30363d]">
+          <span class="text-xs uppercase text-gray-400 font-bold tracking-wider block mb-1">Ratio R:R</span>
+          <span class="text-3xl font-black text-emerald-400">1:3.0</span>
+          <span class="text-xs text-emerald-500/80 block mt-1">Asimétrico</span>
+        </div>
+        <div class="p-5 rounded-2xl bg-[#0b0f19] border border-[#30363d]">
+          <span class="text-xs uppercase text-gray-400 font-bold tracking-wider block mb-1">Pérdida Hoy</span>
+          <span class="text-3xl font-black text-emerald-400">-0.82%</span>
+          <span class="text-xs text-gray-400 block mt-1">Max -5.0%</span>
+        </div>
+      </div>
+
+      <!-- Vector Equity Curve Chart (Zero Blur SVG) -->
+      <div class="w-full bg-[#0b0f19] rounded-2xl p-6 border border-[#30363d] relative">
+        <div class="flex justify-between items-center text-xs font-mono text-gray-400 mb-3">
+          <span>CURVA DE CRECIMIENTO DE CAPITAL ($100,000 ➔ $112,850)</span>
+          <span class="text-emerald-400 font-bold">+12.85% TOTAL</span>
+        </div>
+        <svg viewBox="0 0 880 200" fill="none" class="w-full h-44">
+          <!-- Horizontal Grid Lines -->
+          <line x1="0" y1="40" x2="880" y2="40" stroke="#1f2937" stroke-dasharray="4 4" stroke-width="1.5" />
+          <line x1="0" y1="90" x2="880" y2="90" stroke="#1f2937" stroke-dasharray="4 4" stroke-width="1.5" />
+          <line x1="0" y1="140" x2="880" y2="140" stroke="#1f2937" stroke-dasharray="4 4" stroke-width="1.5" />
+          
+          <!-- Area Gradient -->
+          <defs>
+            <linearGradient id="equityGrad" x1="0" y1="0" x2="0" y2="200" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#10b981" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#10b981" stop-opacity="0.0"/>
+            </linearGradient>
+          </defs>
+          <path d="M 0 160 Q 120 150 200 130 T 400 95 T 600 65 T 780 40 L 880 25 L 880 200 L 0 200 Z" fill="url(#equityGrad)" />
+          
+          <!-- Smooth Rising Curve -->
+          <path id="chart-path" d="M 0 160 Q 120 150 200 130 T 400 95 T 600 65 T 780 40 L 880 25" stroke="#10b981" stroke-width="4.5" stroke-linecap="round" fill="none" />
+          
+          <!-- Active Marker Dot -->
+          <circle cx="880" cy="25" r="8" fill="#34d399" stroke="#ffffff" stroke-width="3" />
+        </svg>
+      </div>
+
+      <p class="text-sm text-gray-300 font-semibold text-center mt-4">
+        Con ratio 1:3 solo necesitas un 40% de aciertos para duplicar tu cuenta de trading.
+      </p>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SCENE 4: CARD 3 — 30S TRADE JOURNAL & BEFORE/AFTER -->
+    <!-- ========================================== -->
+    <div id="scene-journal" class="w-[980px] trade-card rounded-3xl p-10 flex flex-col justify-between hidden transition-all duration-500">
+      <div class="flex items-center justify-between pb-6 border-b border-[#30363d]">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-purple-500/20 border border-purple-500/50 flex items-center justify-center text-2xl text-purple-400">
+            <i class="fa-solid fa-camera"></i>
+          </div>
+          <div>
+            <span class="text-2xl font-black font-heading text-white">Bitácora Visual en 30 Segundos</span>
+            <p class="text-sm text-gray-400 font-mono">Registro Automático con Gráficos</p>
+          </div>
+        </div>
+        <div class="px-4 py-2 rounded-xl bg-purple-950/80 border border-purple-500/60 text-purple-300 font-mono font-bold text-sm">
+          REGISTRO ULTRA RÁPIDO
+        </div>
+      </div>
+
+      <!-- Before / After Visual Gallery -->
+      <div class="grid grid-cols-2 gap-6 my-6">
+        <!-- Setup Card (Before) -->
+        <div class="bg-[#0b0f19] p-5 rounded-2xl border-2 border-[#30363d]">
+          <div class="flex justify-between items-center mb-3">
+            <span class="text-xs uppercase font-bold text-amber-400 font-mono">1. ANTES · SETUP</span>
+            <span class="text-xs text-gray-400 font-mono">EURUSD · 15M</span>
+          </div>
+          <div class="h-44 w-full bg-[#161b22] rounded-xl border border-[#30363d] flex flex-col items-center justify-center relative overflow-hidden">
+            <i class="fa-solid fa-chart-candlestick text-4xl text-gray-500 mb-2"></i>
+            <span class="text-sm font-semibold text-gray-300">Quiebre de Estructura + FVG</span>
+            <div class="absolute bottom-2 left-2 px-2.5 py-1 rounded bg-black/80 text-[10px] font-mono text-emerald-400 border border-emerald-500/40">
+              SL: 20 pips · TP: 60 pips
+            </div>
+          </div>
+        </div>
+
+        <!-- Outcome Card (After) -->
+        <div class="bg-[#0b0f19] p-5 rounded-2xl border-2 border-emerald-500/60">
+          <div class="flex justify-between items-center mb-3">
+            <span class="text-xs uppercase font-bold text-emerald-400 font-mono">2. DESPUÉS · FULL TP</span>
+            <span class="text-xs font-mono font-bold text-emerald-400">+$3,000 USD (+3.0%)</span>
+          </div>
+          <div class="h-44 w-full bg-emerald-950/20 rounded-xl border border-emerald-500/40 flex flex-col items-center justify-center relative overflow-hidden">
+            <i class="fa-solid fa-circle-check text-4xl text-emerald-400 mb-2"></i>
+            <span class="text-sm font-bold text-white">Full Take Profit Ejecutado</span>
+            <div class="absolute bottom-2 left-2 px-2.5 py-1 rounded bg-emerald-950/90 text-[10px] font-mono text-emerald-300 border border-emerald-500/60">
+              Ratio 1:3 · 5.00 Lotes
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Auto-tags & Emotion audit -->
+      <div class="p-5 rounded-2xl bg-[#0b0f19] border border-[#30363d] flex items-center justify-between font-mono text-sm">
+        <div class="flex items-center gap-3">
+          <span class="text-gray-400">Etiquetas:</span>
+          <span class="px-3 py-1 rounded-lg bg-[#161b22] text-emerald-400 border border-emerald-500/30">#Liquidez</span>
+          <span class="px-3 py-1 rounded-lg bg-[#161b22] text-cyan-400 border border-cyan-500/30">#SesionNY</span>
+          <span class="px-3 py-1 rounded-lg bg-[#161b22] text-purple-400 border border-purple-500/30">#1a3</span>
+        </div>
+        <div class="flex items-center gap-2 text-emerald-400 font-bold">
+          <i class="fa-solid fa-bolt"></i> 24s Tiempo de Registro
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SCENE 5: OUTRO & CALL TO ACTION (CTA) -->
+    <!-- ========================================== -->
+    <div id="scene-cta" class="w-[980px] trade-card rounded-3xl p-14 text-center flex flex-col items-center justify-center hidden transition-all duration-500">
+      <div class="w-24 h-24 rounded-3xl bg-gradient-to-tr from-emerald-500 to-teal-400 text-gray-950 flex items-center justify-center text-4xl font-black shadow-2xl shadow-emerald-500/40 mb-6 border-2 border-emerald-300">
+        <i class="fa-solid fa-crown"></i>
+      </div>
+      
+      <h2 class="text-5xl font-black font-heading text-white mb-4 leading-tight">
+        Lleva tu Trading al Nivel Institucional
+      </h2>
+      <p class="text-xl text-gray-300 max-w-xl mx-auto mb-8 font-medium">
+        Controla tu drawdown, audita tus métricas y pasa tus fases de challenge con disciplina matemática.
+      </p>
+
+      <div class="text-4xl font-mono font-black text-emerald-400 mb-8 bg-[#0b0f19] px-10 py-5 rounded-2xl border-2 border-emerald-500 shadow-2xl shadow-emerald-500/20">
+        astradehub.com
+      </div>
+
+      <div class="px-12 py-5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 text-gray-950 font-black text-2xl shadow-2xl shadow-emerald-500/40 mb-4 animate-pulse">
+        👉 Empieza Gratis en AsTrade
+      </div>
+
+      <p class="text-sm font-mono text-gray-400">
+        Bitácora · Reglas de Gestión · Analíticas Avanzadas
+      </p>
+    </div>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- FOOTER: HIGH-RETENTION KARAOKE SUBTITLES -->
+  <!-- ========================================== -->
+  <footer class="relative z-20 pb-4 flex flex-col items-center text-center">
+    <!-- Subtitle Container Box (Zero Blur, High Contrast) -->
+    <div class="w-[980px] karaoke-container p-6 rounded-3xl mb-4 min-h-[120px] flex items-center justify-center">
+      <p id="karaoke-text" class="text-3xl font-black font-heading tracking-wide uppercase leading-snug">
+        <!-- Injected word tokens -->
+        <span class="word-token active">AsTrade</span>
+        <span class="word-token">revoluciona</span>
+        <span class="word-token">tu</span>
+        <span class="word-token">gestión</span>
+        <span class="word-token">de</span>
+        <span class="word-token">riesgo</span>
+      </p>
+    </div>
+
+    <!-- Interactive Audio Playback Controls for Browser / Playwright -->
+    <div class="flex items-center gap-5 text-sm font-mono text-gray-400">
+      <button onclick="window.togglePlayback()" id="btn-play" class="px-6 py-2.5 rounded-xl bg-emerald-500 text-gray-950 font-black flex items-center gap-2 hover:bg-emerald-400 transition-colors">
+        <i id="btn-play-icon" class="fa-solid fa-play"></i> Reproducir Short
+      </button>
+      <span id="video-timer" class="px-5 py-2.5 rounded-xl bg-[#161b22] border border-[#30363d] font-bold text-gray-200">
+        00:00 / 00:35
+      </span>
+      <span class="text-xs text-gray-500">astradehub.com</span>
+    </div>
+  </footer>
+
+  <!-- AUDIO ELEMENTS -->
+  <audio id="audio-voice" src="" preload="auto"></audio>
+  <audio id="audio-music" src="../assets/music/happy-beats-business-moves-vol-1-by-ende-dot-app.mp3" preload="auto" loop></audio>
+
+  <!-- CONTROLLER SCRIPT (GSAP Timeline & Word Sync) -->
+  <script>
+    // State and Configuration
+    const state = {
+      isPlaying: false,
+      currentTime: 0,
+      duration: 35.0,
+      cues: [],
+      currentSceneId: 'scene-hook'
+    };
+
+    // DOM Elements
+    const elVoice = document.getElementById('audio-voice');
+    const elMusic = document.getElementById('audio-music');
+    const elKaraoke = document.getElementById('karaoke-text');
+    const elTimer = document.getElementById('video-timer');
+    const elBtnPlay = document.getElementById('btn-play');
+    const elBtnPlayIcon = document.getElementById('btn-play-icon');
+
+    const scenes = {
+      hook: document.getElementById('scene-hook'),
+      drawdown: document.getElementById('scene-drawdown'),
+      metrics: document.getElementById('scene-metrics'),
+      journal: document.getElementById('scene-journal'),
+      cta: document.getElementById('scene-cta')
+    };
+
+    // Default scenes timeline if no custom script is injected
+    const DEFAULT_TIMELINE = [
+      { time: 0.0, scene: 'hook', text: "¿POR QUÉ EL 90% DE TRADERS PIERDEN SU CUENTA?" },
+      { time: 6.0, scene: 'drawdown', text: "NO ES LA ESTRATEGIA... ES EL DRAWDOWN TRAILING." },
+      { time: 13.0, scene: 'metrics', text: "CON UN RATIO 1 A 3 LA MATEMÁTICA ESTÁ A TU FAVOR." },
+      { time: 21.0, scene: 'journal', text: "REGISTRA ANTES Y DESPUÉS EN MENOS DE 30 SEGUNDOS." },
+      { time: 28.0, scene: 'cta', text: "AUDITA TU OPERATIVA GRATIS EN ASTRADEHUB.COM" }
+    ];
+
+    let activeTimeline = DEFAULT_TIMELINE;
+
+    // Switch Scene with smooth GSAP transition
+    window.switchScene = function(targetKey) {
+      if (!scenes[targetKey] || state.currentSceneId === targetKey) return;
+      
+      const prevEl = scenes[state.currentSceneId];
+      const nextEl = scenes[targetKey];
+      state.currentSceneId = targetKey;
+
+      gsap.to(prevEl, {
+        opacity: 0,
+        y: -25,
+        duration: 0.28,
+        ease: 'power2.in',
+        onComplete: () => {
+          prevEl.classList.add('hidden');
+          nextEl.classList.remove('hidden');
+          gsap.fromTo(nextEl, 
+            { opacity: 0, y: 30, scale: 0.98 }, 
+            { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: 'back.out(1.2)' }
+          );
+        }
+      });
+    };
+
+    // Render Subtitle Text with Karaoke Spans
+    window.setSubtitleTokens = function(words, activeIndex = 0, isAmber = false) {
+      elKaraoke.innerHTML = '';
+      words.forEach((w, idx) => {
+        const span = document.createElement('span');
+        span.className = 'word-token' + (idx === activeIndex ? (isAmber ? ' active-amber' : ' active') : '');
+        span.textContent = w;
+        elKaraoke.appendChild(span);
+      });
+    };
+
+    // Update timecode display
+    function updateTimer(cur, total) {
+      const cSec = Math.floor(cur);
+      const tSec = Math.floor(total);
+      const cStr = `00:${cSec.toString().padStart(2, '0')}`;
+      const tStr = `00:${tSec.toString().padStart(2, '0')}`;
+      elTimer.textContent = `${cStr} / ${tStr}`;
+    }
+
+    // High frequency sync loop
+    function onTimeTick(timeSec) {
+      state.currentTime = timeSec;
+      updateTimer(timeSec, state.duration);
+
+      // Check scene timeline
+      for (let i = activeTimeline.length - 1; i >= 0; i--) {
+        if (timeSec >= activeTimeline[i].time) {
+          window.switchScene(activeTimeline[i].scene);
+          break;
+        }
+      }
+
+      // Check word-level cues if loaded
+      if (state.cues && state.cues.length > 0) {
+        const timeMs = Math.round(timeSec * 1000);
+        let activeCueIdx = -1;
+        for (let i = 0; i < state.cues.length; i++) {
+          if (timeMs >= state.cues[i].start_ms && timeMs <= state.cues[i].end_ms) {
+            activeCueIdx = i;
+            break;
+          }
+        }
+
+        if (activeCueIdx !== -1) {
+          // Window of 4-6 words around active cue
+          const startIdx = Math.max(0, activeCueIdx - 2);
+          const endIdx = Math.min(state.cues.length, startIdx + 6);
+          const chunk = state.cues.slice(startIdx, endIdx);
+          const relActive = activeCueIdx - startIdx;
+          
+          window.setSubtitleTokens(chunk.map(c => c.word), relActive);
+        }
+      } else {
+        // Fallback to phrase-level sync
+        for (let i = activeTimeline.length - 1; i >= 0; i--) {
+          if (timeSec >= activeTimeline[i].time) {
+            const words = activeTimeline[i].text.split(' ');
+            const progress = (timeSec - activeTimeline[i].time) / 4.0;
+            const wIdx = Math.min(words.length - 1, Math.floor(progress * words.length));
+            window.setSubtitleTokens(words, wIdx);
+            break;
+          }
+        }
+      }
+    }
+
+    // Playback Toggle
+    window.togglePlayback = function() {
+      if (!state.isPlaying) {
+        state.isPlaying = true;
+        elBtnPlay.classList.replace('bg-emerald-500', 'bg-rose-500');
+        elBtnPlay.innerHTML = '<i class="fa-solid fa-pause"></i> Pausar';
+        if (elMusic) {
+          elMusic.volume = 0.12;
+          elMusic.play().catch(() => {});
+        }
+        if (elVoice && elVoice.src) {
+          elVoice.play().catch(() => {});
+        }
+      } else {
+        state.isPlaying = false;
+        elBtnPlay.classList.replace('bg-rose-500', 'bg-emerald-500');
+        elBtnPlay.innerHTML = '<i class="fa-solid fa-play"></i> Reproducir Short';
+        if (elMusic) elMusic.pause();
+        if (elVoice) elVoice.pause();
+      }
+    };
+
+    // Public API for Playwright & Headless Capture Automation
+    window.seekTo = function(seconds) {
+      state.currentTime = seconds;
+      if (elVoice && elVoice.duration) {
+        elVoice.currentTime = seconds;
+      }
+      onTimeTick(seconds);
+    };
+
+    window.loadCues = function(cuesArray) {
+      state.cues = cuesArray;
+      if (cuesArray && cuesArray.length > 0) {
+        const lastCue = cuesArray[cuesArray.length - 1];
+        state.duration = (lastCue.end_ms / 1000) + 1.5;
+      }
+    };
+
+    window.setCustomTimeline = function(timelineArray) {
+      activeTimeline = timelineArray;
+    };
+
+    // Voice timeupdate event listener
+    elVoice.addEventListener('timeupdate', () => {
+      onTimeTick(elVoice.currentTime);
+    });
+
+    elVoice.addEventListener('loadedmetadata', () => {
+      if (elVoice.duration) {
+        state.duration = elVoice.duration;
+        updateTimer(0, state.duration);
+      }
+    });
+
+    // Mark stage ready
+    window.__ASTRADE_READY__ = true;
+    window.__ASTRADE_VERSION__ = "2.0.0";
+    console.log("AsTrade 9:16 Video Template Ready.");
+  </script>
+</body>
+</html>

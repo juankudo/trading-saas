@@ -1,0 +1,674 @@
+[
+  {
+    "word": "Un",
+    "start_ms": 100,
+    "end_ms": 275,
+    "duration_ms": 175
+  },
+  {
+    "word": "win",
+    "start_ms": 287,
+    "end_ms": 462,
+    "duration_ms": 175
+  },
+  {
+    "word": "reit",
+    "start_ms": 475,
+    "end_ms": 925,
+    "duration_ms": 450
+  },
+  {
+    "word": "del 80",
+    "start_ms": 937,
+    "end_ms": 1487,
+    "duration_ms": 550
+  },
+  {
+    "word": "por",
+    "start_ms": 1500,
+    "end_ms": 1675,
+    "duration_ms": 175
+  },
+  {
+    "word": "ciento",
+    "start_ms": 1687,
+    "end_ms": 2037,
+    "duration_ms": 350
+  },
+  {
+    "word": "te",
+    "start_ms": 2050,
+    "end_ms": 2187,
+    "duration_ms": 137
+  },
+  {
+    "word": "puede",
+    "start_ms": 2200,
+    "end_ms": 2450,
+    "duration_ms": 250
+  },
+  {
+    "word": "dejar",
+    "start_ms": 2462,
+    "end_ms": 2774,
+    "duration_ms": 312
+  },
+  {
+    "word": "en",
+    "start_ms": 2787,
+    "end_ms": 2862,
+    "duration_ms": 75
+  },
+  {
+    "word": "bancarrota",
+    "start_ms": 2875,
+    "end_ms": 3562,
+    "duration_ms": 687
+  },
+  {
+    "word": "Aquí",
+    "start_ms": 4425,
+    "end_ms": 4750,
+    "duration_ms": 325
+  },
+  {
+    "word": "la",
+    "start_ms": 4762,
+    "end_ms": 4887,
+    "duration_ms": 125
+  },
+  {
+    "word": "prueba",
+    "start_ms": 4900,
+    "end_ms": 5212,
+    "duration_ms": 312
+  },
+  {
+    "word": "matemática",
+    "start_ms": 5225,
+    "end_ms": 5962,
+    "duration_ms": 737
+  },
+  {
+    "word": "Obsesionarse",
+    "start_ms": 6825,
+    "end_ms": 7612,
+    "duration_ms": 787
+  },
+  {
+    "word": "con",
+    "start_ms": 7625,
+    "end_ms": 7812,
+    "duration_ms": 187
+  },
+  {
+    "word": "una",
+    "start_ms": 7825,
+    "end_ms": 8000,
+    "duration_ms": 175
+  },
+  {
+    "word": "tasa",
+    "start_ms": 8012,
+    "end_ms": 8412,
+    "duration_ms": 400
+  },
+  {
+    "word": "alta",
+    "start_ms": 8425,
+    "end_ms": 8637,
+    "duration_ms": 212
+  },
+  {
+    "word": "de",
+    "start_ms": 8650,
+    "end_ms": 8750,
+    "duration_ms": 100
+  },
+  {
+    "word": "aciertos",
+    "start_ms": 8762,
+    "end_ms": 9374,
+    "duration_ms": 612
+  },
+  {
+    "word": "arriesgando",
+    "start_ms": 9637,
+    "end_ms": 10224,
+    "duration_ms": 587
+  },
+  {
+    "word": "$100",
+    "start_ms": 10237,
+    "end_ms": 10924,
+    "duration_ms": 687
+  },
+  {
+    "word": "para",
+    "start_ms": 10937,
+    "end_ms": 11124,
+    "duration_ms": 187
+  },
+  {
+    "word": "ganar",
+    "start_ms": 11137,
+    "end_ms": 11462,
+    "duration_ms": 325
+  },
+  {
+    "word": "$10",
+    "start_ms": 11475,
+    "end_ms": 12175,
+    "duration_ms": 700
+  },
+  {
+    "word": "ratio",
+    "start_ms": 12450,
+    "end_ms": 12750,
+    "duration_ms": 300
+  },
+  {
+    "word": "invertido",
+    "start_ms": 12762,
+    "end_ms": 13324,
+    "duration_ms": 562
+  },
+  {
+    "word": "donde",
+    "start_ms": 13637,
+    "end_ms": 13874,
+    "duration_ms": 237
+  },
+  {
+    "word": "una",
+    "start_ms": 13887,
+    "end_ms": 14099,
+    "duration_ms": 212
+  },
+  {
+    "word": "sola",
+    "start_ms": 14112,
+    "end_ms": 14424,
+    "duration_ms": 312
+  },
+  {
+    "word": "pérdida",
+    "start_ms": 14437,
+    "end_ms": 14899,
+    "duration_ms": 462
+  },
+  {
+    "word": "borra",
+    "start_ms": 14912,
+    "end_ms": 15212,
+    "duration_ms": 300
+  },
+  {
+    "word": "las",
+    "start_ms": 15225,
+    "end_ms": 15412,
+    "duration_ms": 187
+  },
+  {
+    "word": "ganancias",
+    "start_ms": 15425,
+    "end_ms": 15962,
+    "duration_ms": 537
+  },
+  {
+    "word": "de",
+    "start_ms": 15975,
+    "end_ms": 16062,
+    "duration_ms": 87
+  },
+  {
+    "word": "diez",
+    "start_ms": 16075,
+    "end_ms": 16350,
+    "duration_ms": 275
+  },
+  {
+    "word": "operaciones",
+    "start_ms": 16362,
+    "end_ms": 17174,
+    "duration_ms": 812
+  },
+  {
+    "word": "Ganas",
+    "start_ms": 18037,
+    "end_ms": 18437,
+    "duration_ms": 400
+  },
+  {
+    "word": "8 operaciones",
+    "start_ms": 18450,
+    "end_ms": 19287,
+    "duration_ms": 837
+  },
+  {
+    "word": "pequeñas",
+    "start_ms": 19300,
+    "end_ms": 19750,
+    "duration_ms": 450
+  },
+  {
+    "word": "con",
+    "start_ms": 19762,
+    "end_ms": 19924,
+    "duration_ms": 162
+  },
+  {
+    "word": "orgullo",
+    "start_ms": 19937,
+    "end_ms": 20399,
+    "duration_ms": 462
+  },
+  {
+    "word": "pero",
+    "start_ms": 20725,
+    "end_ms": 20925,
+    "duration_ms": 200
+  },
+  {
+    "word": "una",
+    "start_ms": 20937,
+    "end_ms": 21137,
+    "duration_ms": 200
+  },
+  {
+    "word": "sola",
+    "start_ms": 21150,
+    "end_ms": 21425,
+    "duration_ms": 275
+  },
+  {
+    "word": "vela",
+    "start_ms": 21437,
+    "end_ms": 21662,
+    "duration_ms": 225
+  },
+  {
+    "word": "de",
+    "start_ms": 21675,
+    "end_ms": 21787,
+    "duration_ms": 112
+  },
+  {
+    "word": "retroceso",
+    "start_ms": 21800,
+    "end_ms": 22412,
+    "duration_ms": 612
+  },
+  {
+    "word": "sin",
+    "start_ms": 22425,
+    "end_ms": 22625,
+    "duration_ms": 200
+  },
+  {
+    "word": "stóp",
+    "start_ms": 22637,
+    "end_ms": 23074,
+    "duration_ms": 437
+  },
+  {
+    "word": "los",
+    "start_ms": 23087,
+    "end_ms": 23287,
+    "duration_ms": 200
+  },
+  {
+    "word": "borra",
+    "start_ms": 23300,
+    "end_ms": 23575,
+    "duration_ms": 275
+  },
+  {
+    "word": "toda",
+    "start_ms": 23587,
+    "end_ms": 23912,
+    "duration_ms": 325
+  },
+  {
+    "word": "tu",
+    "start_ms": 23925,
+    "end_ms": 24062,
+    "duration_ms": 137
+  },
+  {
+    "word": "cuenta",
+    "start_ms": 24075,
+    "end_ms": 24525,
+    "duration_ms": 450
+  },
+  {
+    "word": "El",
+    "start_ms": 25387,
+    "end_ms": 25599,
+    "duration_ms": 212
+  },
+  {
+    "word": "ego",
+    "start_ms": 25612,
+    "end_ms": 25812,
+    "duration_ms": 200
+  },
+  {
+    "word": "no",
+    "start_ms": 25825,
+    "end_ms": 26000,
+    "duration_ms": 175
+  },
+  {
+    "word": "paga",
+    "start_ms": 26012,
+    "end_ms": 26299,
+    "duration_ms": 287
+  },
+  {
+    "word": "las",
+    "start_ms": 26312,
+    "end_ms": 26474,
+    "duration_ms": 162
+  },
+  {
+    "word": "cuentas",
+    "start_ms": 26487,
+    "end_ms": 27062,
+    "duration_ms": 575
+  },
+  {
+    "word": "Para",
+    "start_ms": 27925,
+    "end_ms": 28137,
+    "duration_ms": 212
+  },
+  {
+    "word": "solucionar",
+    "start_ms": 28150,
+    "end_ms": 28750,
+    "duration_ms": 600
+  },
+  {
+    "word": "esto",
+    "start_ms": 28762,
+    "end_ms": 29074,
+    "duration_ms": 312
+  },
+  {
+    "word": "Panel",
+    "start_ms": 29362,
+    "end_ms": 29687,
+    "duration_ms": 325
+  },
+  {
+    "word": "de",
+    "start_ms": 29700,
+    "end_ms": 29775,
+    "duration_ms": 75
+  },
+  {
+    "word": "métricas",
+    "start_ms": 29787,
+    "end_ms": 30312,
+    "duration_ms": 525
+  },
+  {
+    "word": "institucionales",
+    "start_ms": 30325,
+    "end_ms": 31250,
+    "duration_ms": 925
+  },
+  {
+    "word": "As-Treid",
+    "start_ms": 31262,
+    "end_ms": 31724,
+    "duration_ms": 462
+  },
+  {
+    "word": "prófit",
+    "start_ms": 32012,
+    "end_ms": 32399,
+    "duration_ms": 387
+  },
+  {
+    "word": "fáktor",
+    "start_ms": 32412,
+    "end_ms": 32849,
+    "duration_ms": 437
+  },
+  {
+    "word": "Expectancy",
+    "start_ms": 33125,
+    "end_ms": 33837,
+    "duration_ms": 712
+  },
+  {
+    "word": "matemática",
+    "start_ms": 33850,
+    "end_ms": 34562,
+    "duration_ms": 712
+  },
+  {
+    "word": "y",
+    "start_ms": 34837,
+    "end_ms": 34924,
+    "duration_ms": 87
+  },
+  {
+    "word": "desglose",
+    "start_ms": 34937,
+    "end_ms": 35462,
+    "duration_ms": 525
+  },
+  {
+    "word": "de",
+    "start_ms": 35475,
+    "end_ms": 35587,
+    "duration_ms": 112
+  },
+  {
+    "word": "Ratio",
+    "start_ms": 35600,
+    "end_ms": 35937,
+    "duration_ms": 337
+  },
+  {
+    "word": "Riesgo",
+    "start_ms": 35950,
+    "end_ms": 36425,
+    "duration_ms": 475
+  },
+  {
+    "word": "Beneficio",
+    "start_ms": 36700,
+    "end_ms": 37250,
+    "duration_ms": 550
+  },
+  {
+    "word": "promedio",
+    "start_ms": 37262,
+    "end_ms": 37724,
+    "duration_ms": 462
+  },
+  {
+    "word": "real",
+    "start_ms": 37737,
+    "end_ms": 38149,
+    "duration_ms": 412
+  },
+  {
+    "word": "Compara",
+    "start_ms": 39012,
+    "end_ms": 39474,
+    "duration_ms": 462
+  },
+  {
+    "word": "tu",
+    "start_ms": 39487,
+    "end_ms": 39612,
+    "duration_ms": 125
+  },
+  {
+    "word": "prófit",
+    "start_ms": 39625,
+    "end_ms": 40012,
+    "duration_ms": 387
+  },
+  {
+    "word": "fáktor",
+    "start_ms": 40025,
+    "end_ms": 40437,
+    "duration_ms": 412
+  },
+  {
+    "word": "y",
+    "start_ms": 40450,
+    "end_ms": 40487,
+    "duration_ms": 37
+  },
+  {
+    "word": "descubre",
+    "start_ms": 40500,
+    "end_ms": 41000,
+    "duration_ms": 500
+  },
+  {
+    "word": "tu",
+    "start_ms": 41012,
+    "end_ms": 41124,
+    "duration_ms": 112
+  },
+  {
+    "word": "verdadera",
+    "start_ms": 41137,
+    "end_ms": 41637,
+    "duration_ms": 500
+  },
+  {
+    "word": "ventaja",
+    "start_ms": 41650,
+    "end_ms": 42112,
+    "duration_ms": 462
+  },
+  {
+    "word": "estadística",
+    "start_ms": 42125,
+    "end_ms": 42787,
+    "duration_ms": 662
+  },
+  {
+    "word": "en",
+    "start_ms": 42800,
+    "end_ms": 42887,
+    "duration_ms": 87
+  },
+  {
+    "word": "el",
+    "start_ms": 42900,
+    "end_ms": 43025,
+    "duration_ms": 125
+  },
+  {
+    "word": "dashboard",
+    "start_ms": 43037,
+    "end_ms": 43637,
+    "duration_ms": 600
+  },
+  {
+    "word": "Deja",
+    "start_ms": 44500,
+    "end_ms": 44837,
+    "duration_ms": 337
+  },
+  {
+    "word": "de",
+    "start_ms": 44850,
+    "end_ms": 44937,
+    "duration_ms": 87
+  },
+  {
+    "word": "jugar",
+    "start_ms": 44950,
+    "end_ms": 45312,
+    "duration_ms": 362
+  },
+  {
+    "word": "a",
+    "start_ms": 45325,
+    "end_ms": 45362,
+    "duration_ms": 37
+  },
+  {
+    "word": "la",
+    "start_ms": 45375,
+    "end_ms": 45462,
+    "duration_ms": 87
+  },
+  {
+    "word": "lotería",
+    "start_ms": 45475,
+    "end_ms": 45950,
+    "duration_ms": 475
+  },
+  {
+    "word": "y",
+    "start_ms": 45962,
+    "end_ms": 46024,
+    "duration_ms": 62
+  },
+  {
+    "word": "profesionaliza",
+    "start_ms": 46037,
+    "end_ms": 46862,
+    "duration_ms": 825
+  },
+  {
+    "word": "tus",
+    "start_ms": 46875,
+    "end_ms": 47100,
+    "duration_ms": 225
+  },
+  {
+    "word": "números",
+    "start_ms": 47112,
+    "end_ms": 47549,
+    "duration_ms": 437
+  },
+  {
+    "word": "en",
+    "start_ms": 47562,
+    "end_ms": 47687,
+    "duration_ms": 125
+  },
+  {
+    "word": "as",
+    "start_ms": 47700,
+    "end_ms": 47825,
+    "duration_ms": 125
+  },
+  {
+    "word": "treid",
+    "start_ms": 47837,
+    "end_ms": 48099,
+    "duration_ms": 262
+  },
+  {
+    "word": "jab",
+    "start_ms": 48112,
+    "end_ms": 48362,
+    "duration_ms": 250
+  },
+  {
+    "word": "punto",
+    "start_ms": 48375,
+    "end_ms": 48712,
+    "duration_ms": 337
+  },
+  {
+    "word": "com",
+    "start_ms": 48725,
+    "end_ms": 48987,
+    "duration_ms": 262
+  }
+]

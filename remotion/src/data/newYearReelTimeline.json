@@ -1,0 +1,694 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "introFrames": 0,
+  "outroFrames": 120,
+  "totalFrames": 1633,
+  "durationSeconds": 54.433,
+  "audioSrc": "audio/new_year_master_mix.mp3",
+  "acts": {
+    "problem": {
+      "startFrame": 0,
+      "durationFrames": 531,
+      "errorLocalFrame": 286
+    },
+    "discipline": {
+      "startFrame": 531,
+      "durationFrames": 385,
+      "unlockLocalFrame": 200
+    },
+    "showcase": {
+      "startFrame": 916,
+      "durationFrames": 597
+    }
+  },
+  "sfxCues": [
+    {
+      "id": "typing_1",
+      "frame": 15,
+      "file": "media/video1_assets/sfx/keyboard/keypress-001.wav"
+    },
+    {
+      "id": "sl_error_impact",
+      "frame": 286,
+      "file": "scratch/short_market_vs_trader/sfx/impactPunch_heavy_000.ogg"
+    },
+    {
+      "id": "astrade_transition",
+      "frame": 531,
+      "file": "scratch/short_market_vs_trader/sfx/impactBell_heavy_000.ogg"
+    },
+    {
+      "id": "setups_calc",
+      "frame": 731,
+      "file": "media/video1_assets/sfx/ui/switch30.ogg"
+    },
+    {
+      "id": "copy_click",
+      "frame": 1130,
+      "file": "media/video1_assets/sfx/ui/click1.ogg"
+    }
+  ],
+  "subtitles": [
+    {
+      "id": 1,
+      "act": "problem",
+      "startFrame": 3,
+      "endFrame": 81,
+      "text": "Otro año que termina igual:",
+      "words": [
+        {
+          "text": "Otro",
+          "startFrame": 3,
+          "endFrame": 18
+        },
+        {
+          "text": "año",
+          "startFrame": 19,
+          "endFrame": 33
+        },
+        {
+          "text": "que",
+          "startFrame": 34,
+          "endFrame": 49
+        },
+        {
+          "text": "termina",
+          "startFrame": 50,
+          "endFrame": 64
+        },
+        {
+          "text": "igual:",
+          "startFrame": 65,
+          "endFrame": 80
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "act": "problem",
+      "startFrame": 81,
+      "endFrame": 159,
+      "text": "promesas en enero y la misma frustración.",
+      "words": [
+        {
+          "text": "promesas",
+          "startFrame": 81,
+          "endFrame": 91
+        },
+        {
+          "text": "en",
+          "startFrame": 92,
+          "endFrame": 102
+        },
+        {
+          "text": "enero",
+          "startFrame": 103,
+          "endFrame": 113
+        },
+        {
+          "text": "y",
+          "startFrame": 114,
+          "endFrame": 125
+        },
+        {
+          "text": "la",
+          "startFrame": 126,
+          "endFrame": 136
+        },
+        {
+          "text": "misma",
+          "startFrame": 137,
+          "endFrame": 147
+        },
+        {
+          "text": "frustración.",
+          "startFrame": 148,
+          "endFrame": 158
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "act": "problem",
+      "startFrame": 164,
+      "endFrame": 250,
+      "text": "Operabas por impulso, sin bitácora de trading,",
+      "words": [
+        {
+          "text": "Operabas",
+          "startFrame": 164,
+          "endFrame": 175
+        },
+        {
+          "text": "por",
+          "startFrame": 176,
+          "endFrame": 188
+        },
+        {
+          "text": "impulso,",
+          "startFrame": 189,
+          "endFrame": 200
+        },
+        {
+          "text": "sin",
+          "startFrame": 201,
+          "endFrame": 212
+        },
+        {
+          "text": "bitácora",
+          "startFrame": 213,
+          "endFrame": 224
+        },
+        {
+          "text": "de",
+          "startFrame": 225,
+          "endFrame": 237
+        },
+        {
+          "text": "trading,",
+          "startFrame": 238,
+          "endFrame": 249
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "act": "problem",
+      "startFrame": 250,
+      "endFrame": 338,
+      "text": "repitiendo errores que ni siquiera veías.",
+      "words": [
+        {
+          "text": "repitiendo",
+          "startFrame": 250,
+          "endFrame": 264
+        },
+        {
+          "text": "errores",
+          "startFrame": 265,
+          "endFrame": 278
+        },
+        {
+          "text": "que",
+          "startFrame": 279,
+          "endFrame": 293
+        },
+        {
+          "text": "ni",
+          "startFrame": 294,
+          "endFrame": 308
+        },
+        {
+          "text": "siquiera",
+          "startFrame": 309,
+          "endFrame": 322
+        },
+        {
+          "text": "veías.",
+          "startFrame": 323,
+          "endFrame": 337
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "act": "problem",
+      "startFrame": 342,
+      "endFrame": 431,
+      "text": "Ganabas un día por confianza,",
+      "words": [
+        {
+          "text": "Ganabas",
+          "startFrame": 342,
+          "endFrame": 359
+        },
+        {
+          "text": "un",
+          "startFrame": 360,
+          "endFrame": 377
+        },
+        {
+          "text": "día",
+          "startFrame": 378,
+          "endFrame": 394
+        },
+        {
+          "text": "por",
+          "startFrame": 395,
+          "endFrame": 412
+        },
+        {
+          "text": "confianza,",
+          "startFrame": 413,
+          "endFrame": 430
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "act": "problem",
+      "startFrame": 431,
+      "endFrame": 519,
+      "text": "y al siguiente devolvías todo sin control.",
+      "words": [
+        {
+          "text": "y",
+          "startFrame": 431,
+          "endFrame": 443
+        },
+        {
+          "text": "al",
+          "startFrame": 444,
+          "endFrame": 455
+        },
+        {
+          "text": "siguiente",
+          "startFrame": 456,
+          "endFrame": 468
+        },
+        {
+          "text": "devolvías",
+          "startFrame": 469,
+          "endFrame": 480
+        },
+        {
+          "text": "todo",
+          "startFrame": 481,
+          "endFrame": 493
+        },
+        {
+          "text": "sin",
+          "startFrame": 494,
+          "endFrame": 505
+        },
+        {
+          "text": "control.",
+          "startFrame": 506,
+          "endFrame": 518
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "act": "discipline",
+      "startFrame": 531,
+      "endFrame": 608,
+      "text": "Este año nuevo no necesitas otra excusa.",
+      "words": [
+        {
+          "text": "Este",
+          "startFrame": 531,
+          "endFrame": 541
+        },
+        {
+          "text": "año",
+          "startFrame": 542,
+          "endFrame": 552
+        },
+        {
+          "text": "nuevo",
+          "startFrame": 553,
+          "endFrame": 563
+        },
+        {
+          "text": "no",
+          "startFrame": 564,
+          "endFrame": 574
+        },
+        {
+          "text": "necesitas",
+          "startFrame": 575,
+          "endFrame": 585
+        },
+        {
+          "text": "otra",
+          "startFrame": 586,
+          "endFrame": 596
+        },
+        {
+          "text": "excusa.",
+          "startFrame": 597,
+          "endFrame": 607
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "act": "discipline",
+      "startFrame": 608,
+      "endFrame": 684,
+      "text": "Deja atrás esa versión indisciplinada.",
+      "words": [
+        {
+          "text": "Deja",
+          "startFrame": 608,
+          "endFrame": 622
+        },
+        {
+          "text": "atrás",
+          "startFrame": 623,
+          "endFrame": 637
+        },
+        {
+          "text": "esa",
+          "startFrame": 638,
+          "endFrame": 653
+        },
+        {
+          "text": "versión",
+          "startFrame": 654,
+          "endFrame": 668
+        },
+        {
+          "text": "indisciplinada.",
+          "startFrame": 669,
+          "endFrame": 683
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "act": "discipline",
+      "startFrame": 688,
+      "endFrame": 796,
+      "text": "Empieza el año con disciplina diaria:",
+      "words": [
+        {
+          "text": "Empieza",
+          "startFrame": 688,
+          "endFrame": 705
+        },
+        {
+          "text": "el",
+          "startFrame": 706,
+          "endFrame": 723
+        },
+        {
+          "text": "año",
+          "startFrame": 724,
+          "endFrame": 741
+        },
+        {
+          "text": "con",
+          "startFrame": 742,
+          "endFrame": 759
+        },
+        {
+          "text": "disciplina",
+          "startFrame": 760,
+          "endFrame": 777
+        },
+        {
+          "text": "diaria:",
+          "startFrame": 778,
+          "endFrame": 795
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "act": "discipline",
+      "startFrame": 796,
+      "endFrame": 904,
+      "text": "registra cada trade en AsTrade y cumple tus metas.",
+      "words": [
+        {
+          "text": "registra",
+          "startFrame": 796,
+          "endFrame": 807
+        },
+        {
+          "text": "cada",
+          "startFrame": 808,
+          "endFrame": 819
+        },
+        {
+          "text": "trade",
+          "startFrame": 820,
+          "endFrame": 831
+        },
+        {
+          "text": "en",
+          "startFrame": 832,
+          "endFrame": 843
+        },
+        {
+          "text": "AsTrade",
+          "startFrame": 844,
+          "endFrame": 855
+        },
+        {
+          "text": "y",
+          "startFrame": 856,
+          "endFrame": 867
+        },
+        {
+          "text": "cumple",
+          "startFrame": 868,
+          "endFrame": 879
+        },
+        {
+          "text": "tus",
+          "startFrame": 880,
+          "endFrame": 891
+        },
+        {
+          "text": "metas.",
+          "startFrame": 892,
+          "endFrame": 903
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "act": "showcase",
+      "startFrame": 916,
+      "endFrame": 1030,
+      "text": "Ves tu curva real y mejores horarios,",
+      "words": [
+        {
+          "text": "Ves",
+          "startFrame": 916,
+          "endFrame": 931
+        },
+        {
+          "text": "tu",
+          "startFrame": 932,
+          "endFrame": 948
+        },
+        {
+          "text": "curva",
+          "startFrame": 949,
+          "endFrame": 964
+        },
+        {
+          "text": "real",
+          "startFrame": 965,
+          "endFrame": 980
+        },
+        {
+          "text": "y",
+          "startFrame": 981,
+          "endFrame": 996
+        },
+        {
+          "text": "mejores",
+          "startFrame": 997,
+          "endFrame": 1013
+        },
+        {
+          "text": "horarios,",
+          "startFrame": 1014,
+          "endFrame": 1029
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "act": "showcase",
+      "startFrame": 1030,
+      "endFrame": 1144,
+      "text": "protegiendo tu drawdown antes de romper reglas.",
+      "words": [
+        {
+          "text": "protegiendo",
+          "startFrame": 1030,
+          "endFrame": 1045
+        },
+        {
+          "text": "tu",
+          "startFrame": 1046,
+          "endFrame": 1062
+        },
+        {
+          "text": "drawdown",
+          "startFrame": 1063,
+          "endFrame": 1078
+        },
+        {
+          "text": "antes",
+          "startFrame": 1079,
+          "endFrame": 1094
+        },
+        {
+          "text": "de",
+          "startFrame": 1095,
+          "endFrame": 1110
+        },
+        {
+          "text": "romper",
+          "startFrame": 1111,
+          "endFrame": 1127
+        },
+        {
+          "text": "reglas.",
+          "startFrame": 1128,
+          "endFrame": 1143
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "act": "showcase",
+      "startFrame": 1149,
+      "endFrame": 1233,
+      "text": "Cada nota construye consistencia diaria",
+      "words": [
+        {
+          "text": "Cada",
+          "startFrame": 1149,
+          "endFrame": 1165
+        },
+        {
+          "text": "nota",
+          "startFrame": 1166,
+          "endFrame": 1182
+        },
+        {
+          "text": "construye",
+          "startFrame": 1183,
+          "endFrame": 1198
+        },
+        {
+          "text": "consistencia",
+          "startFrame": 1199,
+          "endFrame": 1215
+        },
+        {
+          "text": "diaria",
+          "startFrame": 1216,
+          "endFrame": 1232
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "act": "showcase",
+      "startFrame": 1233,
+      "endFrame": 1317,
+      "text": "hasta romper el ciclo para siempre.",
+      "words": [
+        {
+          "text": "hasta",
+          "startFrame": 1233,
+          "endFrame": 1246
+        },
+        {
+          "text": "romper",
+          "startFrame": 1247,
+          "endFrame": 1260
+        },
+        {
+          "text": "el",
+          "startFrame": 1261,
+          "endFrame": 1274
+        },
+        {
+          "text": "ciclo",
+          "startFrame": 1275,
+          "endFrame": 1288
+        },
+        {
+          "text": "para",
+          "startFrame": 1289,
+          "endFrame": 1302
+        },
+        {
+          "text": "siempre.",
+          "startFrame": 1303,
+          "endFrame": 1316
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "act": "showcase",
+      "startFrame": 1323,
+      "endFrame": 1413,
+      "text": "Haz que este año sí cuente.",
+      "words": [
+        {
+          "text": "Haz",
+          "startFrame": 1323,
+          "endFrame": 1337
+        },
+        {
+          "text": "que",
+          "startFrame": 1338,
+          "endFrame": 1352
+        },
+        {
+          "text": "este",
+          "startFrame": 1353,
+          "endFrame": 1367
+        },
+        {
+          "text": "año",
+          "startFrame": 1368,
+          "endFrame": 1382
+        },
+        {
+          "text": "sí",
+          "startFrame": 1383,
+          "endFrame": 1397
+        },
+        {
+          "text": "cuente.",
+          "startFrame": 1398,
+          "endFrame": 1412
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "act": "showcase",
+      "startFrame": 1413,
+      "endFrame": 1503,
+      "text": "Empieza hoy en astradehub.com.",
+      "words": [
+        {
+          "text": "Empieza",
+          "startFrame": 1413,
+          "endFrame": 1434
+        },
+        {
+          "text": "hoy",
+          "startFrame": 1435,
+          "endFrame": 1457
+        },
+        {
+          "text": "en",
+          "startFrame": 1458,
+          "endFrame": 1480
+        },
+        {
+          "text": "astradehub.com.",
+          "startFrame": 1481,
+          "endFrame": 1502
+        }
+      ]
+    }
+  ]
+}

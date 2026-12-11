@@ -1,0 +1,752 @@
+[
+  {
+    "word": "Si",
+    "start_ms": 100,
+    "end_ms": 350,
+    "duration_ms": 250
+  },
+  {
+    "word": "no",
+    "start_ms": 362,
+    "end_ms": 524,
+    "duration_ms": 162
+  },
+  {
+    "word": "registras",
+    "start_ms": 537,
+    "end_ms": 1124,
+    "duration_ms": 587
+  },
+  {
+    "word": "tus",
+    "start_ms": 1137,
+    "end_ms": 1312,
+    "duration_ms": 175
+  },
+  {
+    "word": "operaciones",
+    "start_ms": 1325,
+    "end_ms": 1950,
+    "duration_ms": 625
+  },
+  {
+    "word": "con",
+    "start_ms": 1962,
+    "end_ms": 2112,
+    "duration_ms": 150
+  },
+  {
+    "word": "captura",
+    "start_ms": 2125,
+    "end_ms": 2637,
+    "duration_ms": 512
+  },
+  {
+    "word": "antes",
+    "start_ms": 2650,
+    "end_ms": 2975,
+    "duration_ms": 325
+  },
+  {
+    "word": "y",
+    "start_ms": 2987,
+    "end_ms": 3037,
+    "duration_ms": 50
+  },
+  {
+    "word": "después",
+    "start_ms": 3050,
+    "end_ms": 3575,
+    "duration_ms": 525
+  },
+  {
+    "word": "no",
+    "start_ms": 3800,
+    "end_ms": 4062,
+    "duration_ms": 262
+  },
+  {
+    "word": "eres",
+    "start_ms": 4075,
+    "end_ms": 4325,
+    "duration_ms": 250
+  },
+  {
+    "word": "un",
+    "start_ms": 4337,
+    "end_ms": 4474,
+    "duration_ms": 137
+  },
+  {
+    "word": "tréiders",
+    "start_ms": 4487,
+    "end_ms": 5049,
+    "duration_ms": 562
+  },
+  {
+    "word": "eres",
+    "start_ms": 5312,
+    "end_ms": 5587,
+    "duration_ms": 275
+  },
+  {
+    "word": "un",
+    "start_ms": 5600,
+    "end_ms": 5725,
+    "duration_ms": 125
+  },
+  {
+    "word": "apostador",
+    "start_ms": 5737,
+    "end_ms": 6399,
+    "duration_ms": 662
+  },
+  {
+    "word": "Llevar",
+    "start_ms": 7262,
+    "end_ms": 7599,
+    "duration_ms": 337
+  },
+  {
+    "word": "registros",
+    "start_ms": 7612,
+    "end_ms": 8174,
+    "duration_ms": 562
+  },
+  {
+    "word": "manuales",
+    "start_ms": 8187,
+    "end_ms": 8662,
+    "duration_ms": 475
+  },
+  {
+    "word": "lentos",
+    "start_ms": 8675,
+    "end_ms": 9062,
+    "duration_ms": 387
+  },
+  {
+    "word": "en",
+    "start_ms": 9075,
+    "end_ms": 9187,
+    "duration_ms": 112
+  },
+  {
+    "word": "hojas",
+    "start_ms": 9200,
+    "end_ms": 9475,
+    "duration_ms": 275
+  },
+  {
+    "word": "de",
+    "start_ms": 9487,
+    "end_ms": 9574,
+    "duration_ms": 87
+  },
+  {
+    "word": "cálculo",
+    "start_ms": 9587,
+    "end_ms": 10074,
+    "duration_ms": 487
+  },
+  {
+    "word": "que",
+    "start_ms": 10087,
+    "end_ms": 10199,
+    "duration_ms": 112
+  },
+  {
+    "word": "se",
+    "start_ms": 10212,
+    "end_ms": 10324,
+    "duration_ms": 112
+  },
+  {
+    "word": "abandonan",
+    "start_ms": 10337,
+    "end_ms": 10887,
+    "duration_ms": 550
+  },
+  {
+    "word": "tras",
+    "start_ms": 10900,
+    "end_ms": 11125,
+    "duration_ms": 225
+  },
+  {
+    "word": "unos",
+    "start_ms": 11137,
+    "end_ms": 11399,
+    "duration_ms": 262
+  },
+  {
+    "word": "días",
+    "start_ms": 11412,
+    "end_ms": 11724,
+    "duration_ms": 312
+  },
+  {
+    "word": "sin",
+    "start_ms": 11962,
+    "end_ms": 12212,
+    "duration_ms": 250
+  },
+  {
+    "word": "capturas",
+    "start_ms": 12225,
+    "end_ms": 12750,
+    "duration_ms": 525
+  },
+  {
+    "word": "visuales",
+    "start_ms": 12762,
+    "end_ms": 13274,
+    "duration_ms": 512
+  },
+  {
+    "word": "para",
+    "start_ms": 13287,
+    "end_ms": 13512,
+    "duration_ms": 225
+  },
+  {
+    "word": "analizar",
+    "start_ms": 13525,
+    "end_ms": 14012,
+    "duration_ms": 487
+  },
+  {
+    "word": "el",
+    "start_ms": 14025,
+    "end_ms": 14137,
+    "duration_ms": 112
+  },
+  {
+    "word": "porqué",
+    "start_ms": 14150,
+    "end_ms": 14500,
+    "duration_ms": 350
+  },
+  {
+    "word": "de",
+    "start_ms": 14512,
+    "end_ms": 14612,
+    "duration_ms": 100
+  },
+  {
+    "word": "los",
+    "start_ms": 14625,
+    "end_ms": 14787,
+    "duration_ms": 162
+  },
+  {
+    "word": "aciertos",
+    "start_ms": 14800,
+    "end_ms": 15350,
+    "duration_ms": 550
+  },
+  {
+    "word": "y",
+    "start_ms": 15362,
+    "end_ms": 15412,
+    "duration_ms": 50
+  },
+  {
+    "word": "fallos",
+    "start_ms": 15425,
+    "end_ms": 15975,
+    "duration_ms": 550
+  },
+  {
+    "word": "El",
+    "start_ms": 16837,
+    "end_ms": 17024,
+    "duration_ms": 187
+  },
+  {
+    "word": "fin",
+    "start_ms": 17037,
+    "end_ms": 17224,
+    "duration_ms": 187
+  },
+  {
+    "word": "de",
+    "start_ms": 17237,
+    "end_ms": 17312,
+    "duration_ms": 75
+  },
+  {
+    "word": "semana",
+    "start_ms": 17325,
+    "end_ms": 17725,
+    "duration_ms": 400
+  },
+  {
+    "word": "quieres",
+    "start_ms": 17737,
+    "end_ms": 18099,
+    "duration_ms": 362
+  },
+  {
+    "word": "revisar",
+    "start_ms": 18112,
+    "end_ms": 18549,
+    "duration_ms": 437
+  },
+  {
+    "word": "tus",
+    "start_ms": 18562,
+    "end_ms": 18749,
+    "duration_ms": 187
+  },
+  {
+    "word": "errores",
+    "start_ms": 18762,
+    "end_ms": 19237,
+    "duration_ms": 475
+  },
+  {
+    "word": "y",
+    "start_ms": 19250,
+    "end_ms": 19312,
+    "duration_ms": 62
+  },
+  {
+    "word": "no",
+    "start_ms": 19325,
+    "end_ms": 19500,
+    "duration_ms": 175
+  },
+  {
+    "word": "tienes",
+    "start_ms": 19512,
+    "end_ms": 19849,
+    "duration_ms": 337
+  },
+  {
+    "word": "capturas",
+    "start_ms": 19862,
+    "end_ms": 20387,
+    "duration_ms": 525
+  },
+  {
+    "word": "de",
+    "start_ms": 20400,
+    "end_ms": 20487,
+    "duration_ms": 87
+  },
+  {
+    "word": "cómo",
+    "start_ms": 20500,
+    "end_ms": 20750,
+    "duration_ms": 250
+  },
+  {
+    "word": "se",
+    "start_ms": 20762,
+    "end_ms": 20899,
+    "duration_ms": 137
+  },
+  {
+    "word": "veía",
+    "start_ms": 20912,
+    "end_ms": 21237,
+    "duration_ms": 325
+  },
+  {
+    "word": "el",
+    "start_ms": 21250,
+    "end_ms": 21337,
+    "duration_ms": 87
+  },
+  {
+    "word": "gráfico",
+    "start_ms": 21350,
+    "end_ms": 21837,
+    "duration_ms": 487
+  },
+  {
+    "word": "antes",
+    "start_ms": 21850,
+    "end_ms": 22175,
+    "duration_ms": 325
+  },
+  {
+    "word": "de",
+    "start_ms": 22187,
+    "end_ms": 22262,
+    "duration_ms": 75
+  },
+  {
+    "word": "entrar",
+    "start_ms": 22275,
+    "end_ms": 22750,
+    "duration_ms": 475
+  },
+  {
+    "word": "Estás",
+    "start_ms": 23612,
+    "end_ms": 23987,
+    "duration_ms": 375
+  },
+  {
+    "word": "condenado",
+    "start_ms": 24000,
+    "end_ms": 24487,
+    "duration_ms": 487
+  },
+  {
+    "word": "a",
+    "start_ms": 24500,
+    "end_ms": 24525,
+    "duration_ms": 25
+  },
+  {
+    "word": "repetir",
+    "start_ms": 24537,
+    "end_ms": 25012,
+    "duration_ms": 475
+  },
+  {
+    "word": "el",
+    "start_ms": 25025,
+    "end_ms": 25125,
+    "duration_ms": 100
+  },
+  {
+    "word": "mismo",
+    "start_ms": 25137,
+    "end_ms": 25487,
+    "duration_ms": 350
+  },
+  {
+    "word": "error",
+    "start_ms": 25500,
+    "end_ms": 25775,
+    "duration_ms": 275
+  },
+  {
+    "word": "el",
+    "start_ms": 25787,
+    "end_ms": 25899,
+    "duration_ms": 112
+  },
+  {
+    "word": "próximo",
+    "start_ms": 25912,
+    "end_ms": 26374,
+    "duration_ms": 462
+  },
+  {
+    "word": "lunes",
+    "start_ms": 26387,
+    "end_ms": 26912,
+    "duration_ms": 525
+  },
+  {
+    "word": "Para",
+    "start_ms": 27775,
+    "end_ms": 28000,
+    "duration_ms": 225
+  },
+  {
+    "word": "solucionar",
+    "start_ms": 28012,
+    "end_ms": 28599,
+    "duration_ms": 587
+  },
+  {
+    "word": "esto",
+    "start_ms": 28612,
+    "end_ms": 28912,
+    "duration_ms": 300
+  },
+  {
+    "word": "Bitácora",
+    "start_ms": 29237,
+    "end_ms": 29762,
+    "duration_ms": 525
+  },
+  {
+    "word": "As-Treid",
+    "start_ms": 29775,
+    "end_ms": 30125,
+    "duration_ms": 350
+  },
+  {
+    "word": "ultrarrápida",
+    "start_ms": 30137,
+    "end_ms": 30862,
+    "duration_ms": 725
+  },
+  {
+    "word": "registro",
+    "start_ms": 31162,
+    "end_ms": 31637,
+    "duration_ms": 475
+  },
+  {
+    "word": "en",
+    "start_ms": 31650,
+    "end_ms": 31750,
+    "duration_ms": 100
+  },
+  {
+    "word": "30 segundos",
+    "start_ms": 31762,
+    "end_ms": 32612,
+    "duration_ms": 850
+  },
+  {
+    "word": "con",
+    "start_ms": 32625,
+    "end_ms": 32775,
+    "duration_ms": 150
+  },
+  {
+    "word": "comparativa",
+    "start_ms": 32787,
+    "end_ms": 33424,
+    "duration_ms": 637
+  },
+  {
+    "word": "visual",
+    "start_ms": 33437,
+    "end_ms": 33799,
+    "duration_ms": 362
+  },
+  {
+    "word": "antes",
+    "start_ms": 33812,
+    "end_ms": 34149,
+    "duration_ms": 337
+  },
+  {
+    "word": "y",
+    "start_ms": 34162,
+    "end_ms": 34212,
+    "duration_ms": 50
+  },
+  {
+    "word": "después",
+    "start_ms": 34225,
+    "end_ms": 34625,
+    "duration_ms": 400
+  },
+  {
+    "word": "del",
+    "start_ms": 34637,
+    "end_ms": 34787,
+    "duration_ms": 150
+  },
+  {
+    "word": "treid",
+    "start_ms": 34800,
+    "end_ms": 35087,
+    "duration_ms": 287
+  },
+  {
+    "word": "notas",
+    "start_ms": 35400,
+    "end_ms": 35787,
+    "duration_ms": 387
+  },
+  {
+    "word": "técnicas",
+    "start_ms": 35800,
+    "end_ms": 36362,
+    "duration_ms": 562
+  },
+  {
+    "word": "y",
+    "start_ms": 36375,
+    "end_ms": 36437,
+    "duration_ms": 62
+  },
+  {
+    "word": "calificación",
+    "start_ms": 36450,
+    "end_ms": 37162,
+    "duration_ms": 712
+  },
+  {
+    "word": "emocional",
+    "start_ms": 37175,
+    "end_ms": 37812,
+    "duration_ms": 637
+  },
+  {
+    "word": "Carga",
+    "start_ms": 38675,
+    "end_ms": 38987,
+    "duration_ms": 312
+  },
+  {
+    "word": "la",
+    "start_ms": 39000,
+    "end_ms": 39087,
+    "duration_ms": 87
+  },
+  {
+    "word": "captura",
+    "start_ms": 39100,
+    "end_ms": 39537,
+    "duration_ms": 437
+  },
+  {
+    "word": "de",
+    "start_ms": 39550,
+    "end_ms": 39675,
+    "duration_ms": 125
+  },
+  {
+    "word": "tu",
+    "start_ms": 39687,
+    "end_ms": 39799,
+    "duration_ms": 112
+  },
+  {
+    "word": "sétaps",
+    "start_ms": 39812,
+    "end_ms": 40324,
+    "duration_ms": 512
+  },
+  {
+    "word": "y",
+    "start_ms": 40337,
+    "end_ms": 40399,
+    "duration_ms": 62
+  },
+  {
+    "word": "comprueba",
+    "start_ms": 40412,
+    "end_ms": 40899,
+    "duration_ms": 487
+  },
+  {
+    "word": "cómo",
+    "start_ms": 40912,
+    "end_ms": 41149,
+    "duration_ms": 237
+  },
+  {
+    "word": "cerró",
+    "start_ms": 41162,
+    "end_ms": 41462,
+    "duration_ms": 300
+  },
+  {
+    "word": "tu",
+    "start_ms": 41475,
+    "end_ms": 41637,
+    "duration_ms": 162
+  },
+  {
+    "word": "téik",
+    "start_ms": 41650,
+    "end_ms": 42000,
+    "duration_ms": 350
+  },
+  {
+    "word": "prófit",
+    "start_ms": 42012,
+    "end_ms": 42412,
+    "duration_ms": 400
+  },
+  {
+    "word": "con",
+    "start_ms": 42425,
+    "end_ms": 42612,
+    "duration_ms": 187
+  },
+  {
+    "word": "un",
+    "start_ms": 42625,
+    "end_ms": 42762,
+    "duration_ms": 137
+  },
+  {
+    "word": "solo",
+    "start_ms": 42775,
+    "end_ms": 43075,
+    "duration_ms": 300
+  },
+  {
+    "word": "clic",
+    "start_ms": 43087,
+    "end_ms": 43474,
+    "duration_ms": 387
+  },
+  {
+    "word": "Registra",
+    "start_ms": 44337,
+    "end_ms": 44887,
+    "duration_ms": 550
+  },
+  {
+    "word": "tus",
+    "start_ms": 44900,
+    "end_ms": 45112,
+    "duration_ms": 212
+  },
+  {
+    "word": "treids",
+    "start_ms": 45125,
+    "end_ms": 45462,
+    "duration_ms": 337
+  },
+  {
+    "word": "con",
+    "start_ms": 45475,
+    "end_ms": 45662,
+    "duration_ms": 187
+  },
+  {
+    "word": "rigor",
+    "start_ms": 45675,
+    "end_ms": 45950,
+    "duration_ms": 275
+  },
+  {
+    "word": "institucional",
+    "start_ms": 45962,
+    "end_ms": 46749,
+    "duration_ms": 787
+  },
+  {
+    "word": "en",
+    "start_ms": 46762,
+    "end_ms": 46874,
+    "duration_ms": 112
+  },
+  {
+    "word": "as",
+    "start_ms": 46887,
+    "end_ms": 47012,
+    "duration_ms": 125
+  },
+  {
+    "word": "treid",
+    "start_ms": 47025,
+    "end_ms": 47287,
+    "duration_ms": 262
+  },
+  {
+    "word": "jab",
+    "start_ms": 47300,
+    "end_ms": 47575,
+    "duration_ms": 275
+  },
+  {
+    "word": "punto",
+    "start_ms": 47587,
+    "end_ms": 47937,
+    "duration_ms": 350
+  },
+  {
+    "word": "com",
+    "start_ms": 47950,
+    "end_ms": 48225,
+    "duration_ms": 275
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "introFrames": 0,
+  "outroFrames": 75,
+  "totalFrames": 1080,
+  "durationSeconds": 36.0,
+  "audioSrc": "audio/labyrinth_master_mix.mp3",
+  "beats": {
+    "torches": {
+      "startFrame": 0,
+      "durationFrames": 360
+    },
+    "scan": {
+      "startFrame": 360,
+      "durationFrames": 330
+    },
+    "exit": {
+      "startFrame": 690,
+      "durationFrames": 180
+    },
+    "cta": {
+      "startFrame": 870,
+      "durationFrames": 135
+    }
+  },
+  "sfxCues": [],
+  "subtitles": []
+}

@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0">
+  <title>AsTrade — Promo #3 Bitácora Multicuenta & Metas de Fondeo (Mobile Executive Edition)</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- GSAP Animation Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts: Montserrat, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;0,900;1,900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontSize: {
+            '3xl': ['40px', { lineHeight: '1.2' }],
+            '4xl': ['40px', { lineHeight: '1.2' }],
+            '5xl': ['48px', { lineHeight: '1.2' }],
+            '6xl': ['60px', { lineHeight: '1.15' }],
+            '7xl': ['76px', { lineHeight: '1.1' }],
+            '8xl': ['92px', { lineHeight: '1.05' }],
+            '9xl': ['112px', { lineHeight: '1.0' }],
+          },
+          colors: {
+            brand: {
+              base: '#0b0f19',
+              surface: '#161b22',
+              surfaceHover: '#1f242d',
+              border: '#30363d',
+              emerald: '#10b981',
+              emeraldLight: '#34d399',
+              cyan: '#06b6d4',
+              rose: '#f43f5e',
+              amber: '#f59e0b',
+              purple: '#a855f7'
+            }
+          },
+          fontFamily: {
+            heading: ['Montserrat', 'sans-serif'],
+            sans: ['Inter', 'Segoe UI', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Consolas', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      width: 1080px;
+      height: 1920px;
+      background-color: #0b0f19;
+      color: #ffffff;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      overflow: hidden;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      filter: blur(50px);
+    }
+    .glow-emerald {
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.32) 0%, rgba(16, 185, 129, 0.10) 50%, rgba(11, 15, 25, 0) 75%);
+    }
+    .glow-cyan {
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.28) 0%, rgba(6, 182, 212, 0.08) 50%, rgba(11, 15, 25, 0) 75%);
+    }
+    .glow-rose {
+      background: radial-gradient(circle, rgba(244, 63, 94, 0.28) 0%, rgba(244, 63, 94, 0.08) 50%, rgba(11, 15, 25, 0) 75%);
+    }
+
+    .trade-card {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      margin: auto;
+      width: 1020px;
+      height: 1480px;
+      background: linear-gradient(180deg, #181f2c 0%, #111622 100%);
+      border: 3.5px solid #30363d;
+      box-shadow: 0 45px 90px -15px rgba(0, 0, 0, 0.98), 0 0 60px rgba(16, 185, 129, 0.18);
+      will-change: transform, opacity;
+    }
+    .trade-card-emerald {
+      border: 3.5px solid rgba(16, 185, 129, 0.75);
+      box-shadow: 0 45px 90px -15px rgba(0, 0, 0, 0.98), 0 0 70px rgba(16, 185, 129, 0.35);
+    }
+    .trade-card-rose {
+      border: 3.5px solid rgba(244, 63, 94, 0.75);
+      box-shadow: 0 45px 90px -15px rgba(0, 0, 0, 0.98), 0 0 70px rgba(244, 63, 94, 0.35);
+    }
+
+    .tech-grid {
+      background-size: 80px 80px;
+      background-image: 
+        linear-gradient(to right, rgba(48, 54, 61, 0.28) 1.5px, transparent 1.5px),
+        linear-gradient(to bottom, rgba(48, 54, 61, 0.28) 1.5px, transparent 1.5px);
+    }
+
+    @keyframes pulse-glow {
+      0% { transform: scale(0.96); opacity: 0.95; }
+      50% { transform: scale(1.06); opacity: 0.45; }
+      100% { transform: scale(0.96); opacity: 0.95; }
+    }
+    .pulse-glow {
+      animation: pulse-glow 2.2s infinite ease-in-out;
+    }
+
+    /* Specular Light Sweep on CTA Button */
+    @keyframes shine-sweep {
+      0% { transform: translateX(-150%) skewX(-20deg); }
+      50% { transform: translateX(250%) skewX(-20deg); }
+      100% { transform: translateX(250%) skewX(-20deg); }
+    }
+    .shine-effect {
+      position: relative;
+      overflow: hidden;
+    }
+    .shine-effect::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: 0;
+      width: 40%;
+      height: 200%;
+      background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.4), transparent);
+      animation: shine-sweep 3.5s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="relative flex flex-col justify-between p-12 tech-grid">
+
+  <!-- Ambient Glowing Orbs with Depth -->
+  <div id="orb-emerald" class="glow-orb glow-emerald w-[950px] h-[950px] -top-32 -left-32"></div>
+  <div id="orb-cyan" class="glow-orb glow-cyan w-[850px] h-[850px] top-[500px] -right-32"></div>
+  <div id="orb-rose" class="glow-orb glow-rose w-[900px] h-[900px] -bottom-32 -left-20"></div>
+
+  <!-- ========================================== -->
+  <!-- HEADER: AsTrade Official Monogram Identity -->
+  <!-- ========================================== -->
+  <header class="relative z-20 flex items-center justify-between pt-4 px-4">
+    <div class="flex items-center gap-6">
+      <!-- Authentic Monogram Icon from app.html -->
+      <div id="main-header-icon" class="w-24 h-24 rounded-3xl bg-gradient-to-tr from-slate-900 to-slate-800 border-2 border-emerald-500/50 flex items-center justify-center p-3.5 shadow-2xl shadow-emerald-500/30 shrink-0">
+        <svg class="w-full h-full" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="app_astrade_grad" x1="60" y1="460" x2="380" y2="50" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#059669"/>
+                    <stop offset="50%" stop-color="#10b981"/>
+                    <stop offset="100%" stop-color="#34d399"/>
+                </linearGradient>
+            </defs>
+            <path d="M 124 308 L 204 122 C 216 92, 234 68, 256 68 C 278 68, 296 92, 308 122 L 456 448 C 462 460, 454 470, 440 470 L 374 470 C 362 470, 354 462, 348 450 L 282 236 C 274 210, 266 196, 256 196 C 246 196, 238 210, 230 236 L 192 292 L 124 308 Z" fill="url(#app_astrade_grad)"/>
+            <path d="M 56 448 C 50 460, 58 470, 72 470 L 138 470 C 150 470, 158 462, 164 450 L 176 414 C 186 380, 204 362, 244 362 C 276 362, 304 342, 328 298 L 314 270 C 290 300, 262 316, 234 316 C 202 316, 184 324, 170 336 L 186 312 L 118 328 L 92 382 C 76 416, 64 436, 56 448 Z" fill="url(#app_astrade_grad)"/>
+        </svg>
+      </div>
+      <div>
+        <div class="text-5xl font-black tracking-wide font-heading">
+          As<span class="text-emerald-400">Trade</span>
+        </div>
+        <p class="text-2xl font-black text-emerald-400/90 tracking-widest font-mono mt-0.5">TRADING JOURNAL PRO</p>
+      </div>
+    </div>
+
+    <!-- Live Header Badge -->
+    <div class="flex items-center gap-4">
+      <div class="px-8 py-4 rounded-2xl bg-[#161b22] border-2 border-emerald-500/60 text-emerald-400 font-mono font-black text-2xl flex items-center gap-3.5 shadow-xl shadow-emerald-500/15">
+        <span class="w-4 h-4 rounded-full bg-emerald-400 pulse-glow"></span>
+        <span id="header-badge-text">BITÁCORA MULTICUENTA</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================== -->
+  <!-- CENTER VISUAL STAGE (1080x1520 Stage) -->
+  <!-- ========================================== -->
+  <main class="relative z-10 flex-1 flex items-center justify-center my-4 w-full h-[1520px]">
+
+    <!-- ========================================== -->
+    <!-- SCENE 1: THE HOOK (Gestionas múltiples cuentas?) -->
+    <!-- ========================================== -->
+    <div id="scene-hook" class="trade-card rounded-[48px] p-16 flex flex-col justify-between">
+      
+      <div class="flex flex-col items-center text-center">
+        <!-- Badge -->
+        <div id="hook-badge" class="inline-block px-12 py-5 rounded-2xl bg-rose-950/90 border-3 border-rose-500/70 text-rose-300 text-5xl font-mono font-black mb-8 uppercase tracking-wider shadow-lg shadow-rose-500/15">
+          ⚠️ CAOS OPERATIVO
+        </div>
+
+        <!-- Giant Headline -->
+        <h1 id="hook-title" class="text-7xl font-black font-heading leading-[1.15] mb-8 text-white tracking-tight">
+          ¿Manejas varias cuentas <span class="text-rose-400 underline decoration-rose-500 decoration-wavy">en hojas de cálculo</span>?
+        </h1>
+
+        <!-- High-Impact Truth Capsule -->
+        <div class="w-full bg-[#0b0f19] border-3 border-[#30363d] rounded-3xl p-10 text-center shadow-2xl">
+          <div id="hook-desc-sub" class="text-6xl font-black text-gray-200 mb-4 font-sans">
+            MEZCLAR FONDOS Y REGLAS ES EL FIN DE TU CUENTA
+          </div>
+          <div id="hook-desc-main" class="text-6xl font-black text-amber-400 font-heading tracking-tight">
+            EL ERROR: NO TENER AISLAMIENTO REAL.
+          </div>
+        </div>
+      </div>
+
+      <!-- High-Contrast Reality Grid -->
+      <div class="w-full grid grid-cols-2 gap-8 font-mono">
+        <!-- Spreadsheet Chaos Card -->
+        <div class="bg-rose-950/50 border-3 border-rose-500/70 rounded-3xl p-8 text-center shadow-xl shadow-rose-500/20">
+          <div id="hook-stat-slow-title" class="text-5xl text-rose-300 font-black mb-2">Hojas de Cálculo</div>
+          <div class="text-8xl font-black text-rose-400 tracking-tight my-3">Caos Total</div>
+          <div id="hook-stat-slow-desc" class="text-4xl text-gray-200 font-sans font-bold mt-2">Reglas cruzadas y errores</div>
+        </div>
+        <!-- Unified Multi-Account Card -->
+        <div class="bg-emerald-950/50 border-3 border-emerald-500/70 rounded-3xl p-8 text-center shadow-xl shadow-emerald-500/20">
+          <div id="hook-stat-fast-title" class="text-5xl text-emerald-300 font-black mb-2">Panel Unificado AsTrade</div>
+          <div class="text-8xl font-black text-emerald-400 tracking-tight my-3">1 Clic</div>
+          <div id="hook-stat-fast-desc" class="text-4xl text-gray-200 font-sans font-bold mt-2">Aislamiento total e instantáneo</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SCENE 2: THE PAIN (La Confusión de Capital) -->
+    <!-- ========================================== -->
+    <div id="scene-pain" class="trade-card rounded-[48px] p-12 flex flex-col justify-between hidden">
+      
+      <!-- Top Header -->
+      <div class="flex items-center justify-between pb-6 border-b-3 border-[#30363d]">
+        <div>
+          <span id="pain-heading" class="text-7xl font-black font-heading text-white tracking-tight">Confusión de Capital</span>
+          <p id="pain-subheading" class="text-4xl text-gray-200 font-mono mt-1 font-bold">Confundir reglas te costará miles de dólares</p>
+        </div>
+        <div id="pain-badge" class="px-8 py-4 rounded-2xl bg-rose-950/90 border-3 border-rose-500/80 text-rose-300 font-mono font-black text-4xl shadow-lg shadow-rose-500/20 shrink-0">
+          LÍMITES CRUZADOS
+        </div>
+      </div>
+
+      <!-- Main Blown Challenge Card -->
+      <div class="my-auto space-y-8 font-mono">
+        <div class="bg-rose-950/60 p-10 rounded-3xl border-3 border-rose-500 shadow-2xl shadow-rose-500/25 text-center">
+          <div id="pain-alert-title" class="text-4xl text-rose-300 font-mono font-bold tracking-wider mb-4 uppercase">
+            ⚠️ REGLAS CRUZADAS = EVALUACIÓN DE FONDEO PERDIDA
+          </div>
+          <div class="text-9xl font-black text-rose-400 tracking-tight my-4">
+            -$5,000 USD
+          </div>
+          <div class="flex justify-center items-center gap-6 mt-6 flex-wrap">
+            <span id="pain-risk-real" class="px-6 py-3 rounded-2xl bg-rose-900/90 text-rose-200 text-4xl font-black border-2 border-rose-500">
+              EVALUACIÓN PROP FIRM: Max DD 5%
+            </span>
+            <span id="pain-risk-limit" class="px-6 py-3 rounded-2xl bg-[#0b0f19] text-gray-300 text-4xl font-black border-2 border-[#30363d]">
+              CAPITAL PERSONAL: Sin límite rígido
+            </span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-6 text-center">
+          <div class="p-6 rounded-3xl bg-[#0b0f19] border-3 border-[#30363d]">
+            <div id="pain-box1-title" class="text-4xl text-gray-400 font-bold mb-1">Sin Aislamiento</div>
+            <div class="text-5xl font-black text-rose-400 tracking-tight">DESCALIFICADO</div>
+          </div>
+          <div class="p-6 rounded-3xl bg-[#0b0f19] border-3 border-emerald-500">
+            <div id="pain-box2-title" class="text-4xl text-gray-400 font-bold mb-1">Con AsTrade</div>
+            <div class="text-5xl font-black text-emerald-400 tracking-tight">CUENTA PROTEGIDA</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Net Impact Box -->
+      <div class="p-8 rounded-3xl bg-[#0b0f19] border-3 border-[#30363d] flex items-center justify-between font-mono">
+        <span id="pain-summary-text" class="text-gray-100 text-4xl font-bold leading-snug max-w-[620px]">
+          💡 Tratar una evaluación con mentalidad de capital real viola el drawdown máximo diario.
+        </span>
+        <span id="pain-drained-badge" class="px-7 py-4 rounded-2xl bg-rose-950 text-rose-300 font-black text-4xl border-3 border-rose-500/80 shadow-xl shadow-rose-500/25 shrink-0">
+          COSTO OPERATIVO
+        </span>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SCENE 3: UTILITY (Bitácora Multicuenta Unificada) -->
+    <!-- ========================================== -->
+    <div id="scene-utility" class="trade-card trade-card-emerald rounded-[48px] px-8 py-10 flex flex-col justify-between hidden">
+      
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between pb-6 border-b-3 border-[#30363d]">
+        <div class="min-w-0 pr-4">
+          <span id="util-heading" class="text-7xl font-black font-heading text-white tracking-tight">Bitácora Multicuenta</span>
+          <p id="util-subheading" class="text-4xl text-gray-200 font-mono mt-1 font-bold">Audita cuentas reales y de fondeo simultáneamente</p>
+        </div>
+
+        <!-- Filter Pill Button -->
+        <div class="px-6 py-3 rounded-2xl bg-emerald-500 text-gray-950 font-mono font-black text-3xl flex items-center gap-3 shadow-xl shadow-emerald-500/30 shrink-0">
+          <i class="fa-solid fa-layer-group"></i>
+          <span id="util-badge">PANEL UNIFICADO</span>
+        </div>
+      </div>
+
+      <!-- 3-Account Multi-Stack Cards -->
+      <div class="space-y-4 my-auto font-mono">
+        <!-- Account 1: FTMO Challenge 100K -->
+        <div class="bg-[#161b22] p-6 rounded-3xl border-3 border-emerald-500 flex justify-between items-center shadow-xl">
+          <div>
+            <div class="flex items-center gap-3 mb-1">
+              <span class="w-5 h-5 rounded-full bg-emerald-400"></span>
+              <span class="text-emerald-300 font-black text-5xl font-heading">FTMO 100K Challenge</span>
+              <span class="px-4 py-1.5 rounded-xl bg-emerald-950 text-emerald-300 text-3xl font-mono font-bold border border-emerald-500/60">Fase 1 · Meta: +$8,000</span>
+            </div>
+            <p id="util-acc1-desc" class="text-3xl text-gray-300 font-sans mt-0.5">Avance: 81.2% · Retorno auditado +$6,500</p>
+          </div>
+          <span class="text-emerald-400 font-black text-8xl tracking-tight shrink-0">+$6,500</span>
+        </div>
+
+        <!-- Account 2: Funded Account 50K -->
+        <div class="bg-[#161b22] p-6 rounded-3xl border-3 border-emerald-500 flex justify-between items-center shadow-xl">
+          <div>
+            <div class="flex items-center gap-3 mb-1">
+              <span class="w-5 h-5 rounded-full bg-cyan-400"></span>
+              <span class="text-cyan-300 font-black text-5xl font-heading">Cuenta Fondeada 50K</span>
+              <span class="px-4 py-1.5 rounded-xl bg-cyan-950 text-cyan-300 text-3xl font-mono font-bold border border-cyan-500/60">Colchón DD: 4.8% Seguro</span>
+            </div>
+            <p id="util-acc2-desc" class="text-3xl text-gray-300 font-sans mt-0.5">Retiros periódicos · Riesgo institucional</p>
+          </div>
+          <span class="text-cyan-400 font-black text-8xl tracking-tight shrink-0">+$2,400</span>
+        </div>
+
+        <!-- Account 3: Real Personal Capital 10K -->
+        <div class="bg-[#161b22] p-6 rounded-3xl border-3 border-emerald-500 flex justify-between items-center shadow-xl">
+          <div>
+            <div class="flex items-center gap-3 mb-1">
+              <span class="w-5 h-5 rounded-full bg-amber-400"></span>
+              <span class="text-amber-300 font-black text-5xl font-heading">Capital Real $10K</span>
+              <span class="px-4 py-1.5 rounded-xl bg-amber-950 text-amber-300 text-3xl font-mono font-bold border border-amber-500/60">Modo Libre · Crecimiento</span>
+            </div>
+            <p id="util-acc3-desc" class="text-3xl text-gray-300 font-sans mt-0.5">Retorno acumulado: +18.4% sin estrés</p>
+          </div>
+          <span class="text-amber-400 font-black text-8xl tracking-tight shrink-0">+$1,840</span>
+        </div>
+      </div>
+
+      <!-- Radar of Targets & Drawdown Shield -->
+      <div class="p-6 rounded-3xl bg-[#0b0f19] border-3 border-[#30363d] flex items-center justify-between font-mono">
+        <span id="util-note" class="text-4xl text-gray-200 font-bold max-w-[650px]">
+          👉 Monitorea tus metas y protege tu colchón de drawdown en tiempo real.
+        </span>
+        <span class="text-emerald-400 font-black text-3xl px-6 py-2.5 rounded-2xl bg-emerald-950/80 border border-emerald-500/60 shrink-0">
+          100% AISLADO
+        </span>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SCENE 4: LAUNCH & BLACK FRIDAY CTA -->
+    <!-- ========================================== -->
+    <div id="scene-cta" class="trade-card rounded-[48px] p-16 text-center flex flex-col justify-between hidden">
+      
+      <div class="flex flex-col items-center">
+        <!-- Rocket Icon -->
+        <div class="w-36 h-36 rounded-3xl bg-gradient-to-tr from-emerald-500 to-teal-400 text-gray-950 flex items-center justify-center text-7xl font-black shadow-2xl shadow-emerald-500/40 mb-8 border-3 border-emerald-300">
+          <i class="fa-solid fa-rocket"></i>
+        </div>
+        
+        <h2 id="cta-title" class="text-7xl font-black font-heading text-white mb-6 leading-tight">
+          Gran Lanzamiento Oficial
+        </h2>
+
+        <!-- Launch Date & Promo Box -->
+        <div class="w-full bg-[#0b0f19] border-3 border-emerald-500 rounded-3xl p-8 my-6 shadow-2xl shadow-emerald-500/30 font-mono">
+          <div class="flex items-center justify-center gap-4 text-emerald-400 font-black text-5xl mb-3">
+            <i class="fa-solid fa-calendar-days text-5xl"></i>
+            <span id="cta-date">30 DE NOVIEMBRE · 21:00 HS (ESPAÑA)</span>
+          </div>
+          <div class="inline-block px-8 py-3.5 rounded-2xl bg-amber-500/20 border-3 border-amber-500/70 text-amber-300 font-black text-4xl mt-2">
+            🔥 <span id="cta-discount">DESCUENTO ESPECIAL BLACK FRIDAY HASTA EL 6 DE DICIEMBRE</span>
+          </div>
+        </div>
+
+        <!-- Official Domain -->
+        <div class="text-7xl font-mono font-black text-emerald-400 my-6 tracking-wide">
+          astradehub.com
+        </div>
+      </div>
+
+      <!-- Action Button with Specular Light Sweep -->
+      <div class="flex flex-col items-center">
+        <div id="cta-btn" class="w-full py-9 rounded-3xl bg-gradient-to-r from-emerald-500 to-teal-400 text-gray-950 font-black text-6xl shadow-2xl shadow-emerald-500/50 mb-6 shine-effect text-center cursor-pointer">
+          👉 Entra al Enlace en la Bio
+        </div>
+
+        <p id="cta-footer-note" class="text-4xl font-mono text-gray-200 font-bold">
+          Asegura tu precio especial de lanzamiento antes del 6 de diciembre
+        </p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- CLEAN FOOTER: Professional Fintech Status -->
+  <!-- ========================================== -->
+  <footer class="relative z-20 pb-4 flex items-center justify-between px-6 font-mono text-gray-400">
+    <div class="flex items-center gap-4">
+      <span class="w-3.5 h-3.5 rounded-full bg-emerald-500 pulse-glow"></span>
+      <span class="text-3xl text-gray-200 font-black tracking-wide">astradehub.com</span>
+    </div>
+
+    <!-- Playback controls for browser preview -->
+    <div class="flex items-center gap-5">
+      <span id="video-timer" class="px-6 py-2.5 rounded-xl bg-[#161b22] border border-[#30363d] font-bold text-gray-200 text-2xl">
+        00:00 / 00:40
+      </span>
+      <button onclick="window.togglePlayback()" id="btn-play" class="px-6 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-400 border border-emerald-500/40 font-bold text-xl flex items-center gap-2 transition-colors">
+        <i id="btn-play-icon" class="fa-solid fa-play"></i> Play
+      </button>
+    </div>
+  </footer>
+
+  <!-- AUDIO ELEMENTS -->
+  <audio id="audio-voice" src="" preload="auto"></audio>
+  <audio id="audio-music" src="../../media/video1_assets/music/happy-beats-business-moves-vol-1-by-ende-dot-app.mp3" preload="auto" loop></audio>
+
+  <!-- SCRIPT LOGIC (2D Scene Engine & Timeline) -->
+  <script>
+    // Detect Language from URL Query Param (?lang=es or ?lang=en)
+    const urlParams = new URLSearchParams(window.location.search);
+    const LANG = urlParams.get('lang') || 'es';
+
+    const I18N = {
+      es: {
+        headerBadge: "BITÁCORA MULTICUENTA",
+        hookBadge: "⚠️ CAOS OPERATIVO",
+        hookTitle: '¿Manejas varias cuentas <span class="text-rose-400 underline decoration-rose-500 decoration-wavy">en hojas de cálculo</span>?',
+        hookDescSub: "MEZCLAR FONDOS Y REGLAS ES EL FIN DE TU CUENTA",
+        hookDescMain: "EL ERROR: NO TENER AISLAMIENTO REAL.",
+        hookStatSlowTitle: "Hojas de Cálculo",
+        hookStatSlowDesc: "Reglas cruzadas y errores",
+        hookStatFastTitle: "Panel Unificado AsTrade",
+        hookStatFastDesc: "Aislamiento total e instantáneo",
+        painHeading: "Confusión de Capital",
+        painSubheading: "Confundir reglas te costará miles de dólares",
+        painBadge: "LÍMITES CRUZADOS",
+        painAlertTitle: "⚠️ REGLAS CRUZADAS = EVALUACIÓN DE FONDEO PERDIDA",
+        painRiskReal: "EVALUACIÓN PROP FIRM: Max DD 5%",
+        painRiskLimit: "CAPITAL PERSONAL: Sin límite rígido",
+        painBox1Title: "Sin Aislamiento",
+        painBox2Title: "Con AsTrade",
+        painSummaryText: "💡 Tratar una evaluación con mentalidad de capital real viola el drawdown máximo diario.",
+        painDrainedBadge: "COSTO OPERATIVO",
+        utilHeading: "Bitácora Multicuenta",
+        utilSubheading: "Audita cuentas reales y de fondeo simultáneamente",
+        utilBadge: "PANEL UNIFICADO",
+        utilAcc1Desc: "Avance: 81.2% · Retorno auditado +$6,500",
+        utilAcc2Desc: "Retiros periódicos · Riesgo institucional",
+        utilAcc3Desc: "Retorno acumulado: +18.4% sin estrés",
+        utilNote: "👉 Monitorea tus metas y protege tu colchón de drawdown en tiempo real.",
+        ctaTitle: "Gran Lanzamiento Oficial",
+        ctaDate: "30 DE NOVIEMBRE · 21:00 HS (ESPAÑA)",
+        ctaDiscount: "DESCUENTO ESPECIAL BLACK FRIDAY HASTA EL 6 DE DICIEMBRE",
+        ctaBtn: "👉 Entra al Enlace en la Bio",
+        ctaNote: "Asegura tu precio especial de lanzamiento antes del 6 de diciembre",
+        audioVoiceSrc: "../../scratch/promo_03/audio/promo_03_es_master_voice.mp3",
+        duration: 39.58,
+        scenesTimeline: [
+          { time: 0.0, scene: 'hook' },
+          { time: 7.03, scene: 'pain' },
+          { time: 14.87, scene: 'utility' },
+          { time: 28.40, scene: 'cta' }
+        ]
+      },
+      en: {
+        headerBadge: "MULTI-ACCOUNT JOURNAL",
+        hookBadge: "⚠️ OPERATIONAL CHAOS",
+        hookTitle: 'Managing multiple accounts <span class="text-rose-400 underline decoration-rose-500 decoration-wavy">in messy spreadsheets</span>?',
+        hookDescSub: "MIXING FUNDS & RULES DESTROYS YOUR CAPITAL",
+        hookDescMain: "THE ISSUE: ZERO REAL ISOLATION.",
+        hookStatSlowTitle: "Messy Spreadsheets",
+        hookStatSlowDesc: "Crossed rules and blown accounts",
+        hookStatFastTitle: "Unified AsTrade Dashboard",
+        hookStatFastDesc: "Instant, total account isolation",
+        painHeading: "The Capital Confusion",
+        painSubheading: "Mixing rules will cost you thousands of dollars",
+        painBadge: "BREACHED LIMITS",
+        painAlertTitle: "⚠️ CROSSED RULES = BLOWN FUNDED ACCOUNT",
+        painRiskReal: "PROP FIRM CHALLENGE: Max DD 5%",
+        painRiskLimit: "PERSONAL CAPITAL: No hard limit",
+        painBox1Title: "Without Isolation",
+        painBox2Title: "With AsTrade",
+        painSummaryText: "💡 Treating a prop challenge like a personal account violates maximum daily drawdown.",
+        painDrainedBadge: "OPERATIONAL LOSS",
+        utilHeading: "Unified Multi-Account Journal",
+        utilSubheading: "Track real and prop firm accounts simultaneously",
+        utilBadge: "UNIFIED DASHBOARD",
+        utilAcc1Desc: "Progress: 81.2% · Audited gain +$6,500",
+        utilAcc2Desc: "Regular payouts · Institutional risk control",
+        utilAcc3Desc: "Cumulative return: +18.4% stress-free",
+        utilNote: "👉 Track your profit targets and protect your drawdown buffer in real time.",
+        ctaTitle: "Official Global Launch",
+        ctaDate: "NOVEMBER 30TH · 9:00 PM (SPAIN TIME)",
+        ctaDiscount: "EXCLUSIVE BLACK FRIDAY DISCOUNT UNTIL DECEMBER 6TH",
+        ctaBtn: "👉 Click the Link in Bio",
+        ctaNote: "Lock in your early-bird launch pricing before December 6th",
+        audioVoiceSrc: "../../scratch/promo_03/audio/promo_03_en_master_voice.mp3",
+        duration: 39.08,
+        scenesTimeline: [
+          { time: 0.0, scene: 'hook' },
+          { time: 6.38, scene: 'pain' },
+          { time: 13.40, scene: 'utility' },
+          { time: 27.05, scene: 'cta' }
+        ]
+      }
+    };
+
+    const currentI18n = I18N[LANG] || I18N.es;
+
+    // Apply i18n text
+    document.getElementById('header-badge-text').textContent = currentI18n.headerBadge;
+    document.getElementById('hook-badge').textContent = currentI18n.hookBadge;
+    document.getElementById('hook-title').innerHTML = currentI18n.hookTitle;
+    document.getElementById('hook-desc-sub').textContent = currentI18n.hookDescSub;
+    document.getElementById('hook-desc-main').textContent = currentI18n.hookDescMain;
+    document.getElementById('hook-stat-slow-title').textContent = currentI18n.hookStatSlowTitle;
+    document.getElementById('hook-stat-slow-desc').textContent = currentI18n.hookStatSlowDesc;
+    document.getElementById('hook-stat-fast-title').textContent = currentI18n.hookStatFastTitle;
+    document.getElementById('hook-stat-fast-desc').textContent = currentI18n.hookStatFastDesc;
+
+    document.getElementById('pain-heading').textContent = currentI18n.painHeading;
+    document.getElementById('pain-subheading').textContent = currentI18n.painSubheading;
+    document.getElementById('pain-badge').textContent = currentI18n.painBadge;
+    document.getElementById('pain-alert-title').textContent = currentI18n.painAlertTitle;
+    document.getElementById('pain-risk-real').textContent = currentI18n.painRiskReal;
+    document.getElementById('pain-risk-limit').textContent = currentI18n.painRiskLimit;
+    document.getElementById('pain-box1-title').textContent = currentI18n.painBox1Title;
+    document.getElementById('pain-box2-title').textContent = currentI18n.painBox2Title;
+    document.getElementById('pain-summary-text').textContent = currentI18n.painSummaryText;
+    document.getElementById('pain-drained-badge').textContent = currentI18n.painDrainedBadge;
+
+    document.getElementById('util-heading').textContent = currentI18n.utilHeading;
+    document.getElementById('util-subheading').textContent = currentI18n.utilSubheading;
+    document.getElementById('util-badge').textContent = currentI18n.utilBadge;
+    document.getElementById('util-acc1-desc').textContent = currentI18n.utilAcc1Desc;
+    document.getElementById('util-acc2-desc').textContent = currentI18n.utilAcc2Desc;
+    document.getElementById('util-acc3-desc').textContent = currentI18n.utilAcc3Desc;
+    document.getElementById('util-note').textContent = currentI18n.utilNote;
+
+    document.getElementById('cta-title').textContent = currentI18n.ctaTitle;
+    document.getElementById('cta-date').textContent = currentI18n.ctaDate;
+    document.getElementById('cta-discount').textContent = currentI18n.ctaDiscount;
+    document.getElementById('cta-btn').textContent = currentI18n.ctaBtn;
+    document.getElementById('cta-footer-note').textContent = currentI18n.ctaNote;
+
+    const elVoice = document.getElementById('audio-voice');
+    const elMusic = document.getElementById('audio-music');
+    const elTimer = document.getElementById('video-timer');
+    const elBtnPlay = document.getElementById('btn-play');
+    const elBtnPlayIcon = document.getElementById('btn-play-icon');
+
+    elVoice.src = currentI18n.audioVoiceSrc;
+    const duration = currentI18n.duration;
+
+    const scenes = {
+      hook: document.getElementById('scene-hook'),
+      pain: document.getElementById('scene-pain'),
+      utility: document.getElementById('scene-utility'),
+      cta: document.getElementById('scene-cta')
+    };
+
+    let activeScene = 'hook';
+    let isPlaying = false;
+
+    // Gentle Ambient Glow Pulse
+    gsap.to(['#orb-emerald', '#orb-cyan', '#orb-rose'], {
+      scale: 1.06,
+      opacity: 0.85,
+      duration: 5,
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut'
+    });
+
+    // Ultra-Snappy 2D Scene Switcher (Zero-Ghosting, Instant Response)
+    function showScene(sceneKey) {
+      if (activeScene === sceneKey) return;
+      const incoming = scenes[sceneKey];
+      activeScene = sceneKey; // Lock immediately
+
+      gsap.killTweensOf(Object.values(scenes));
+
+      // Instantly hide all other scenes (prevents any overlapping ghosting or translucent blending)
+      Object.keys(scenes).forEach(k => {
+        if (k !== sceneKey) {
+          scenes[k].classList.add('hidden');
+          gsap.set(scenes[k], { opacity: 1, scale: 1, y: 0, zIndex: 0 });
+        }
+      });
+
+      // Snap incoming scene into view with crisp, instant micro-scale (0.16s)
+      incoming.classList.remove('hidden');
+      incoming.style.zIndex = "10";
+      gsap.fromTo(incoming, {
+        opacity: 0,
+        scale: 0.97
+      }, {
+        duration: 0.16,
+        opacity: 1,
+        scale: 1,
+        ease: 'power2.out'
+      });
+    }
+
+    function updateTick(currentTime) {
+      const t = Math.min(currentTime, duration);
+      const min = Math.floor(t / 60).toString().padStart(2, '0');
+      const sec = Math.floor(t % 60).toString().padStart(2, '0');
+      elTimer.textContent = `${min}:${sec} / 00:${Math.floor(duration)}`;
+
+      // Determine current scene
+      let curBlock = currentI18n.scenesTimeline[0];
+      for (let i = 0; i < currentI18n.scenesTimeline.length; i++) {
+        if (t >= currentI18n.scenesTimeline[i].time) {
+          curBlock = currentI18n.scenesTimeline[i];
+        }
+      }
+
+      showScene(curBlock.scene);
+    }
+
+    window.togglePlayback = function() {
+      if (isPlaying) {
+        elVoice.pause();
+        elMusic.pause();
+        isPlaying = false;
+        elBtnPlayIcon.className = "fa-solid fa-play";
+      } else {
+        elMusic.volume = 0.18;
+        elVoice.volume = 1.0;
+        elVoice.play().catch(e => console.log(e));
+        elMusic.play().catch(e => console.log(e));
+        isPlaying = true;
+        elBtnPlayIcon.className = "fa-solid fa-pause";
+
+        function step() {
+          if (!isPlaying) return;
+          updateTick(elVoice.currentTime);
+          if (elVoice.currentTime >= duration || elVoice.ended) {
+            isPlaying = false;
+            elBtnPlayIcon.className = "fa-solid fa-play";
+            return;
+          }
+          requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+    };
+
+    // Public hook for Playwright frame-by-frame seeking (deterministic recording)
+    window.seekTime = function(targetSeconds) {
+      updateTick(targetSeconds);
+    };
+
+    // Initial render
+    updateTick(0.0);
+  </script>
+</body>
+</html>

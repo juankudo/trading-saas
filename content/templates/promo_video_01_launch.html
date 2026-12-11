@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0">
+  <title>AsTrade — Promo #1 Launch & Black Friday (Mobile Executive Edition)</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- GSAP Animation Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts: Montserrat, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;0,900;1,900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              base: '#0b0f19',
+              surface: '#161b22',
+              surfaceHover: '#1f242d',
+              border: '#30363d',
+              emerald: '#10b981',
+              emeraldLight: '#34d399',
+              cyan: '#06b6d4',
+              rose: '#f43f5e',
+              amber: '#f59e0b',
+              purple: '#a855f7'
+            }
+          },
+          fontFamily: {
+            heading: ['Montserrat', 'sans-serif'],
+            sans: ['Inter', 'Segoe UI', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Consolas', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      width: 1080px;
+      height: 1920px;
+      background-color: #0b0f19;
+      color: #ffffff;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      overflow: hidden;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      filter: blur(50px);
+    }
+    .glow-emerald {
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.32) 0%, rgba(16, 185, 129, 0.10) 50%, rgba(11, 15, 25, 0) 75%);
+    }
+    .glow-cyan {
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.28) 0%, rgba(6, 182, 212, 0.08) 50%, rgba(11, 15, 25, 0) 75%);
+    }
+    .glow-rose {
+      background: radial-gradient(circle, rgba(244, 63, 94, 0.28) 0%, rgba(244, 63, 94, 0.08) 50%, rgba(11, 15, 25, 0) 75%);
+    }
+
+    .trade-card {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      margin: auto;
+      width: 1020px;
+      height: 1480px;
+      background: linear-gradient(180deg, #181f2c 0%, #111622 100%);
+      border: 3.5px solid #30363d;
+      box-shadow: 0 45px 90px -15px rgba(0, 0, 0, 0.98), 0 0 60px rgba(16, 185, 129, 0.18);
+      will-change: transform, opacity;
+    }
+    .trade-card-emerald {
+      border: 3.5px solid rgba(16, 185, 129, 0.75);
+      box-shadow: 0 45px 90px -15px rgba(0, 0, 0, 0.98), 0 0 70px rgba(16, 185, 129, 0.35);
+    }
+    .trade-card-rose {
+      border: 3.5px solid rgba(244, 63, 94, 0.75);
+      box-shadow: 0 45px 90px -15px rgba(0, 0, 0, 0.98), 0 0 70px rgba(244, 63, 94, 0.35);
+    }
+
+    .tech-grid {
+      background-size: 80px 80px;
+      background-image: 
+        linear-gradient(to right, rgba(48, 54, 61, 0.28) 1.5px, transparent 1.5px),
+        linear-gradient(to bottom, rgba(48, 54, 61, 0.28) 1.5px, transparent 1.5px);
+    }
+
+    @keyframes pulse-glow {
+      0% { transform: scale(0.96); opacity: 0.95; }
+      50% { transform: scale(1.06); opacity: 0.45; }
+      100% { transform: scale(0.96); opacity: 0.95; }
+    }
+    .pulse-glow {
+      animation: pulse-glow 2.2s infinite ease-in-out;
+    }
+
+    /* Specular Light Sweep on CTA Button */
+    @keyframes shine-sweep {
+      0% { transform: translateX(-150%) skewX(-20deg); }
+      50% { transform: translateX(250%) skewX(-20deg); }
+      100% { transform: translateX(250%) skewX(-20deg); }
+    }
+    .shine-effect {
+      position: relative;
+      overflow: hidden;
+    }
+    .shine-effect::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: 0;
+      width: 40%;
+      height: 200%;
+      background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.4), transparent);
+      animation: shine-sweep 3.5s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="relative flex flex-col justify-between p-12 tech-grid">
+
+  <!-- Ambient Glowing Orbs with Depth -->
+  <div id="orb-emerald" class="glow-orb glow-emerald w-[950px] h-[950px] -top-32 -left-32"></div>
+  <div id="orb-cyan" class="glow-orb glow-cyan w-[850px] h-[850px] top-[500px] -right-32"></div>
+  <div id="orb-rose" class="glow-orb glow-rose w-[900px] h-[900px] -bottom-32 -left-20"></div>
+
+  <!-- ========================================== -->
+  <!-- HEADER: AsTrade Official Monogram Identity -->
+  <!-- ========================================== -->
+  <header class="relative z-20 flex items-center justify-between pt-4 px-4">
+    <div class="flex items-center gap-6">
+      <!-- Authentic Monogram Icon from app.html -->
+      <div id="main-header-icon" class="w-24 h-24 rounded-3xl bg-gradient-to-tr from-slate-900 to-slate-800 border-2 border-emerald-500/50 flex items-center justify-center p-3.5 shadow-2xl shadow-emerald-500/30 shrink-0">
+        <svg class="w-full h-full" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="app_astrade_grad" x1="60" y1="460" x2="380" y2="50" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#059669"/>
+                    <stop offset="50%" stop-color="#10b981"/>
+                    <stop offset="100%" stop-color="#34d399"/>
+                </linearGradient>
+            </defs>
+            <path d="M 124 308 L 204 122 C 216 92, 234 68, 256 68 C 278 68, 296 92, 308 122 L 456 448 C 462 460, 454 470, 440 470 L 374 470 C 362 470, 354 462, 348 450 L 282 236 C 274 210, 266 196, 256 196 C 246 196, 238 210, 230 236 L 192 292 L 124 308 Z" fill="url(#app_astrade_grad)"/>
+            <path d="M 56 448 C 50 460, 58 470, 72 470 L 138 470 C 150 470, 158 462, 164 450 L 176 414 C 186 380, 204 362, 244 362 C 276 362, 304 342, 328 298 L 314 270 C 290 300, 262 316, 234 316 C 202 316, 184 324, 170 336 L 186 312 L 118 328 L 92 382 C 76 416, 64 436, 56 448 Z" fill="url(#app_astrade_grad)"/>
+        </svg>
+      </div>
+      <div>
+        <div class="text-5xl font-black tracking-wide font-heading">
+          As<span class="text-emerald-400">Trade</span>
+        </div>
+        <p class="text-2xl font-black text-emerald-400/90 tracking-widest font-mono mt-0.5">TRADING JOURNAL PRO</p>
+      </div>
+    </div>
+
+    <!-- Live Header Badge -->
+    <div class="flex items-center gap-4">
+      <div class="px-8 py-4 rounded-2xl bg-[#161b22] border-2 border-emerald-500/60 text-emerald-400 font-mono font-black text-2xl flex items-center gap-3.5 shadow-xl shadow-emerald-500/15">
+        <span class="w-4 h-4 rounded-full bg-emerald-400 pulse-glow"></span>
+        <span id="header-badge-text">CALENDARIO & AUDITORÍA</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================== -->
+  <!-- CENTER VISUAL STAGE (1080x1520 Stage) -->
+  <!-- ========================================== -->
+  <main class="relative z-10 flex-1 flex items-center justify-center my-4 w-full h-[1520px]">
+
+    <!-- ========================================== -->
+    <!-- SCENE 1: THE HOOK (Maximized Mobile Typography) -->
+    <!-- ========================================== -->
+    <div id="scene-hook" class="trade-card rounded-[48px] p-16 flex flex-col justify-between">
+      
+      <div class="flex flex-col items-center text-center">
+        <!-- Badge -->
+        <div id="hook-badge" class="inline-block px-12 py-5 rounded-2xl bg-rose-950/90 border-3 border-rose-500/70 text-rose-300 text-5xl font-mono font-black mb-8 uppercase tracking-wider shadow-lg shadow-rose-500/15">
+          ⚠️ ¿TE SUENA FAMILIAR?
+        </div>
+
+        <!-- Giant Headline -->
+        <h1 id="hook-title" class="text-7xl font-black font-heading leading-[1.15] mb-8 text-white tracking-tight">
+          ¿Por qué tus viernes <span class="text-rose-400 underline decoration-rose-500 decoration-wavy">siempre terminan en rojo</span>?
+        </h1>
+
+        <!-- High-Impact Truth Capsule -->
+        <div class="w-full bg-[#0b0f19] border-3 border-[#30363d] rounded-3xl p-10 text-center shadow-2xl">
+          <div id="hook-desc-sub" class="text-6xl font-black text-gray-200 mb-4 font-sans">
+            TU ESTRATEGIA NO ESTÁ ROTA.
+          </div>
+          <div id="hook-desc-main" class="text-6xl font-black text-amber-400 font-heading tracking-tight">
+            EL PROBLEMA: OPERAS A CIEGAS.
+          </div>
+        </div>
+      </div>
+
+      <!-- High-Contrast Reality Grid -->
+      <div class="w-full grid grid-cols-2 gap-8 font-mono">
+        <!-- Loss Card -->
+        <div class="bg-rose-950/50 border-3 border-rose-500/70 rounded-3xl p-8 text-center shadow-xl shadow-rose-500/20">
+          <div id="hook-stat-loss-title" class="text-5xl text-rose-300 font-black mb-2">Pérdida Típica</div>
+          <div class="text-8xl font-black text-rose-400 tracking-tight my-3">-$2,800</div>
+          <div id="hook-stat-loss-desc" class="text-4xl text-gray-200 font-sans font-bold mt-2">Sin bitácora ni plan</div>
+        </div>
+        <!-- Profit Card -->
+        <div class="bg-emerald-950/50 border-3 border-emerald-500/70 rounded-3xl p-8 text-center shadow-xl shadow-emerald-500/20">
+          <div id="hook-stat-win-title" class="text-5xl text-emerald-300 font-black mb-2">Ganancia Real</div>
+          <div class="text-8xl font-black text-emerald-400 tracking-tight my-3">+$3,450</div>
+          <div id="hook-stat-win-desc" class="text-4xl text-gray-200 font-sans font-bold mt-2">Sesión auditada</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SCENE 2: THE HIDDEN LEAK (SESSION BREAKDOWN) -->
+    <!-- ========================================== -->
+    <div id="scene-leak" class="trade-card rounded-[48px] p-12 flex flex-col justify-between hidden">
+      
+      <!-- Top Header -->
+      <div class="flex items-center justify-between pb-6 border-b-3 border-[#30363d]">
+        <div>
+          <span id="leak-heading" class="text-7xl font-black font-heading text-white tracking-tight">Auditoría por Sesiones</span>
+          <p id="leak-subheading" class="text-3xl text-gray-200 font-mono mt-1 font-bold">Dónde ganas y dónde devuelves dinero</p>
+        </div>
+        <div id="leak-badge" class="px-8 py-4 rounded-2xl bg-amber-950/90 border-3 border-amber-500/80 text-amber-300 font-mono font-black text-4xl shadow-lg shadow-amber-500/20 shrink-0">
+          FUGA DETECTADA
+        </div>
+      </div>
+
+      <!-- Comparison Session Cards -->
+      <div class="space-y-6 my-auto font-mono">
+        <!-- New York (Green Session) -->
+        <div class="bg-emerald-950/50 p-8 rounded-3xl border-3 border-emerald-500 flex justify-between items-center shadow-2xl shadow-emerald-500/20">
+          <div class="flex-1 pr-6">
+            <div class="flex items-center gap-4 mb-2 flex-wrap">
+              <span class="w-7 h-7 rounded-full bg-emerald-400 shadow-md shadow-emerald-400 shrink-0"></span>
+              <span id="lbl-ny" class="text-emerald-300 font-black text-5xl font-heading">SESIÓN NUEVA YORK</span>
+              <span id="lbl-ny-badge" class="px-5 py-2 rounded-xl bg-emerald-900/90 text-emerald-300 text-3xl font-mono font-black border-2 border-emerald-500/60 shrink-0">74% Win Rate</span>
+            </div>
+            <p id="desc-ny" class="text-3xl text-gray-200 font-sans font-semibold mt-1">18 Trades ganadores · Setup de Alta Probabilidad</p>
+          </div>
+          <span class="text-emerald-400 font-black text-8xl tracking-tight shrink-0">+$3,450</span>
+        </div>
+
+        <!-- London (Red Session) -->
+        <div class="bg-rose-950/50 p-8 rounded-3xl border-3 border-rose-500 flex justify-between items-center shadow-2xl shadow-rose-500/20">
+          <div class="flex-1 pr-6">
+            <div class="flex items-center gap-4 mb-2 flex-wrap">
+              <span class="w-7 h-7 rounded-full bg-rose-400 shadow-md shadow-rose-400 shrink-0"></span>
+              <span id="lbl-london" class="text-rose-300 font-black text-5xl font-heading">SESIÓN LONDRES</span>
+              <span id="lbl-london-badge" class="px-5 py-2 rounded-xl bg-rose-900/90 text-rose-300 text-3xl font-mono font-black border-2 border-rose-500/60 shrink-0">28% Win Rate</span>
+            </div>
+            <p id="desc-london" class="text-3xl text-rose-100 font-sans font-semibold mt-1">Sobreoperativa & Entradas Forzadas</p>
+          </div>
+          <span class="text-rose-400 font-black text-8xl tracking-tight shrink-0">-$2,800</span>
+        </div>
+      </div>
+
+      <!-- Net Impact Box -->
+      <div class="p-8 rounded-3xl bg-[#0b0f19] border-3 border-[#30363d] flex items-center justify-between font-mono">
+        <span id="leak-summary-text" class="text-gray-100 text-4xl font-bold leading-snug max-w-[580px]">
+          💡 Ganaste $3,450 en Nueva York pero casi todo se evaporó en Londres.
+        </span>
+        <span id="leak-drained-badge" class="px-7 py-4 rounded-2xl bg-rose-950 text-rose-300 font-black text-4xl border-3 border-rose-500/80 shadow-xl shadow-rose-500/25 shrink-0">
+          -$2,800 EVAPORADOS
+        </span>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SCENE 3: ASTRADE PERFORMANCE CALENDAR & METRICS -->
+    <!-- ========================================== -->
+    <div id="scene-calendar" class="trade-card trade-card-emerald rounded-[48px] p-12 flex flex-col justify-between hidden">
+      
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between pb-6 border-b-3 border-[#30363d]">
+        <div class="pr-4">
+          <span id="cal-heading" class="text-5xl font-black font-heading text-white tracking-tight">Calendario de Rendimiento</span>
+          <p id="cal-subheading" class="text-3xl text-gray-200 font-mono mt-1 font-bold">P&L Diario y Consistencia Matemática</p>
+        </div>
+
+        <!-- Filter Pill Button -->
+        <div class="px-6 py-3 rounded-2xl bg-emerald-500 text-gray-950 font-mono font-black text-2xl flex items-center gap-3 shadow-xl shadow-emerald-500/30 shrink-0">
+          <i class="fa-solid fa-filter"></i>
+          <span id="cal-filter-text">FILTRADO: SOLO NUEVA YORK</span>
+        </div>
+      </div>
+
+      <!-- High-Impact Mobile Daily Grid -->
+      <div class="my-auto">
+        <div class="grid grid-cols-5 gap-3 font-mono text-center mb-4">
+          <span id="day-0" class="text-3xl text-gray-200 font-black">LUN</span>
+          <span id="day-1" class="text-3xl text-gray-200 font-black">MAR</span>
+          <span id="day-2" class="text-3xl text-gray-200 font-black">MIÉ</span>
+          <span id="day-3" class="text-3xl text-gray-200 font-black">JUE</span>
+          <span id="day-4" class="text-3xl text-gray-200 font-black">VIE</span>
+        </div>
+        <div class="grid grid-cols-5 gap-3 font-mono text-center">
+          <div class="bg-[#0b0f19] border-3 border-emerald-500 p-4 rounded-3xl shadow-lg">
+            <div class="text-3xl text-gray-300 font-bold">10 NOV</div>
+            <div class="text-[38px] font-black text-emerald-400 mt-2 tracking-tighter">+$620</div>
+          </div>
+          <div class="bg-[#0b0f19] border-3 border-emerald-500 p-4 rounded-3xl shadow-lg">
+            <div class="text-3xl text-gray-300 font-bold">11 NOV</div>
+            <div class="text-[38px] font-black text-emerald-400 mt-2 tracking-tighter">+$1,150</div>
+          </div>
+          <div class="bg-[#0b0f19] border-3 border-emerald-500 p-4 rounded-3xl shadow-lg">
+            <div class="text-3xl text-gray-300 font-bold">12 NOV</div>
+            <div class="text-[38px] font-black text-emerald-400 mt-2 tracking-tighter">+$890</div>
+          </div>
+          <div class="bg-[#0b0f19] border-3 border-emerald-500 p-4 rounded-3xl shadow-lg">
+            <div class="text-3xl text-gray-300 font-bold">13 NOV</div>
+            <div class="text-[38px] font-black text-emerald-400 mt-2 tracking-tighter">+$1,420</div>
+          </div>
+          <div class="bg-[#0b0f19] border-3 border-emerald-500 p-4 rounded-3xl shadow-lg">
+            <div class="text-3xl text-gray-300 font-bold">14 NOV</div>
+            <div class="text-[38px] font-black text-emerald-400 mt-2 tracking-tighter">+$750</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Growth Chart SVG with Animated Drawing Line -->
+      <div class="w-full bg-[#0b0f19] rounded-3xl p-8 border-3 border-[#30363d] relative">
+        <div class="flex justify-between items-end font-mono mb-4">
+          <div>
+            <span id="lbl-growth" class="text-3xl font-bold text-gray-300 block mb-1">CRECIMIENTO DE CAPITAL AUDITADO</span>
+            <span class="text-emerald-400 font-black text-6xl tracking-tight">+$12,850 USD (+12.8%)</span>
+          </div>
+          <div class="px-5 py-2.5 rounded-2xl bg-emerald-950/90 border-2 border-emerald-500/60 text-emerald-300 font-bold text-2xl flex items-center gap-2 shrink-0">
+            <i class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span id="cal-discipline">Disciplina Cuantificada</span>
+          </div>
+        </div>
+        <svg viewBox="0 0 880 160" fill="none" class="w-full h-40 overflow-visible">
+          <defs>
+            <linearGradient id="promoEquityGrad" x1="0" y1="0" x2="0" y2="160" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#10b981" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#10b981" stop-opacity="0.0"/>
+            </linearGradient>
+          </defs>
+          <path d="M 0 130 Q 150 120 280 90 T 520 60 T 720 30 L 880 20 L 880 160 L 0 160 Z" fill="url(#promoEquityGrad)" />
+          <path id="equity-line" d="M 0 130 Q 150 120 280 90 T 520 60 T 720 30 L 880 20" stroke="#10b981" stroke-width="6" stroke-linecap="round" fill="none" />
+          <circle id="equity-dot" cx="880" cy="20" r="10" fill="#34d399" stroke="#ffffff" stroke-width="3.5" />
+        </svg>
+      </div>
+
+      <div class="mt-4 flex items-center justify-between font-mono">
+        <span id="cal-note" class="text-3xl text-gray-200 font-bold max-w-[800px]">Filtro activo: Elimina pérdidas de Londres automáticamente</span>
+        <span class="text-emerald-400 font-black text-2xl px-4 py-1.5 rounded-xl bg-emerald-950/60 border border-emerald-500/40 shrink-0">100% AUDITADO</span>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SCENE 4: LAUNCH & BLACK FRIDAY CTA -->
+    <!-- ========================================== -->
+    <div id="scene-cta" class="trade-card rounded-[48px] p-16 text-center flex flex-col justify-between hidden">
+      
+      <div class="flex flex-col items-center">
+        <!-- Rocket Icon -->
+        <div class="w-36 h-36 rounded-3xl bg-gradient-to-tr from-emerald-500 to-teal-400 text-gray-950 flex items-center justify-center text-7xl font-black shadow-2xl shadow-emerald-500/40 mb-8 border-3 border-emerald-300">
+          <i class="fa-solid fa-rocket"></i>
+        </div>
+        
+        <h2 id="cta-title" class="text-7xl font-black font-heading text-white mb-6 leading-tight">
+          Gran Lanzamiento Oficial
+        </h2>
+
+        <!-- Launch Date & Promo Box -->
+        <div class="w-full bg-[#0b0f19] border-3 border-emerald-500 rounded-3xl p-8 my-6 shadow-2xl shadow-emerald-500/30 font-mono">
+          <div class="flex items-center justify-center gap-4 text-emerald-400 font-black text-5xl mb-3">
+            <i class="fa-solid fa-calendar-days text-5xl"></i>
+            <span id="cta-date">30 DE NOVIEMBRE · 21:00 HS (ESPAÑA)</span>
+          </div>
+          <div class="inline-block px-8 py-3.5 rounded-2xl bg-amber-500/20 border-3 border-amber-500/70 text-amber-300 font-black text-4xl mt-2">
+            🔥 <span id="cta-discount">DESCUENTO ESPECIAL BLACK FRIDAY HASTA EL 6 DE DICIEMBRE</span>
+          </div>
+        </div>
+
+        <!-- Official Domain -->
+        <div class="text-7xl font-mono font-black text-emerald-400 my-6 tracking-wide">
+          astradehub.com
+        </div>
+      </div>
+
+      <!-- Action Button with Specular Light Sweep -->
+      <div class="flex flex-col items-center">
+        <div id="cta-btn" class="w-full py-9 rounded-3xl bg-gradient-to-r from-emerald-500 to-teal-400 text-gray-950 font-black text-6xl shadow-2xl shadow-emerald-500/50 mb-6 shine-effect text-center cursor-pointer">
+          👉 Entra al Enlace en la Bio
+        </div>
+
+        <p id="cta-footer-note" class="text-4xl font-mono text-gray-200 font-bold">
+          Asegura tu precio especial de lanzamiento antes del 6 de diciembre
+        </p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- CLEAN FOOTER: Professional Fintech Status -->
+  <!-- ========================================== -->
+  <footer class="relative z-20 pb-4 flex items-center justify-between px-6 font-mono text-gray-400">
+    <div class="flex items-center gap-4">
+      <span class="w-3.5 h-3.5 rounded-full bg-emerald-500 pulse-glow"></span>
+      <span class="text-3xl text-gray-200 font-black tracking-wide">astradehub.com</span>
+    </div>
+
+    <!-- Playback controls for browser preview -->
+    <div class="flex items-center gap-5">
+      <span id="video-timer" class="px-6 py-2.5 rounded-xl bg-[#161b22] border border-[#30363d] font-bold text-gray-200 text-2xl">
+        00:00 / 00:35
+      </span>
+      <button onclick="window.togglePlayback()" id="btn-play" class="px-6 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-400 border border-emerald-500/40 font-bold text-xl flex items-center gap-2 transition-colors">
+        <i id="btn-play-icon" class="fa-solid fa-play"></i> Play
+      </button>
+    </div>
+  </footer>
+
+  <!-- AUDIO ELEMENTS -->
+  <audio id="audio-voice" src="" preload="auto"></audio>
+  <audio id="audio-music" src="../../media/video1_assets/music/happy-beats-business-moves-vol-1-by-ende-dot-app.mp3" preload="auto" loop></audio>
+
+  <!-- SCRIPT LOGIC (2D Scene Engine & Timeline) -->
+  <script>
+    // Detect Language from URL Query Param (?lang=es or ?lang=en)
+    const urlParams = new URLSearchParams(window.location.search);
+    const LANG = urlParams.get('lang') || 'es';
+
+    const I18N = {
+      es: {
+        headerBadge: "CALENDARIO & AUDITORÍA",
+        hookBadge: "⚠️ ¿TE SUENA FAMILIAR?",
+        hookTitle: '¿Por qué tus viernes <span class="text-rose-400 underline decoration-rose-500 decoration-wavy">siempre terminan en rojo</span>?',
+        hookDescSub: "TU ESTRATEGIA NO ESTÁ ROTA.",
+        hookDescMain: "EL PROBLEMA: OPERAS A CIEGAS.",
+        hookStatLossTitle: "Pérdida Típica",
+        hookStatLossDesc: "Sin bitácora ni plan",
+        hookStatWinTitle: "Ganancia Real",
+        hookStatWinDesc: "Sesión auditada",
+        leakHeading: "Auditoría por Sesiones",
+        leakSubheading: "Dónde ganas y dónde devuelves dinero",
+        leakBadge: "FUGA DETECTADA",
+        lblNy: "SESIÓN NUEVA YORK",
+        lblNyBadge: "74% Win Rate",
+        descNy: "18 Trades ganadores · Setup de Alta Probabilidad",
+        lblLondon: "SESIÓN LONDRES",
+        lblLondonBadge: "28% Win Rate",
+        descLondon: "Sobreoperativa & Entradas Forzadas",
+        leakSummary: "💡 Ganaste $3,450 en Nueva York pero casi todo se evaporó en Londres.",
+        leakDrainedBadge: "-$2,800 EVAPORADOS",
+        calHeading: "Calendario de Rendimiento",
+        calSubheading: "P&L Diario y Consistencia Matemática",
+        calFilter: "FILTRADO: SOLO NUEVA YORK",
+        lblGrowth: "CRECIMIENTO DE CAPITAL AUDITADO",
+        calDays: ["LUN", "MAR", "MIÉ", "JUE", "VIE"],
+        calNote: "Filtro activo: Elimina pérdidas de Londres automáticamente",
+        calDiscipline: "Disciplina Cuantificada",
+        ctaTitle: "Gran Lanzamiento Oficial",
+        ctaDate: "30 DE NOVIEMBRE · 21:00 HS (ESPAÑA)",
+        ctaDiscount: "DESCUENTO ESPECIAL BLACK FRIDAY HASTA EL 6 DE DICIEMBRE",
+        ctaBtn: "👉 Entra al Enlace en la Bio",
+        ctaNote: "Asegura tu precio especial de lanzamiento antes del 6 de diciembre",
+        audioVoiceSrc: "../../scratch/promo_01/audio/promo_01_es_master_voice.mp3",
+        duration: 35.41,
+        scenesTimeline: [
+          { time: 0.0, scene: 'hook' },
+          { time: 6.38, scene: 'leak' },
+          { time: 13.69, scene: 'calendar' },
+          { time: 24.73, scene: 'cta' }
+        ]
+      },
+      en: {
+        headerBadge: "PERFORMANCE & AUDIT",
+        hookBadge: "⚠️ SOUNDS FAMILIAR?",
+        hookTitle: 'Why do your Fridays <span class="text-rose-400 underline decoration-rose-500 decoration-wavy">always end up in red</span>?',
+        hookDescSub: "YOUR STRATEGY IS NOT BROKEN.",
+        hookDescMain: "THE REAL PROBLEM: TRADING BLIND.",
+        hookStatLossTitle: "Typical Loss",
+        hookStatLossDesc: "Fridays without journal",
+        hookStatWinTitle: "Audited Profit",
+        hookStatWinDesc: "Disciplined session",
+        leakHeading: "Session Audit Breakdown",
+        leakSubheading: "Where you make money vs where you give it back",
+        leakBadge: "LEAK DETECTED",
+        lblNy: "NEW YORK SESSION",
+        lblNyBadge: "74% Win Rate",
+        descNy: "18 Winning Trades · High-Probability Setup",
+        lblLondon: "LONDON SESSION",
+        lblLondonBadge: "28% Win Rate",
+        descLondon: "Overtrading & Forced Entries",
+        leakSummary: "💡 You made $3,450 in New York but gave almost all back in London.",
+        leakDrainedBadge: "-$2,800 DRAINED",
+        calHeading: "Performance Calendar",
+        calSubheading: "Daily P&L and Mathematical Consistency",
+        calFilter: "FILTERED: NEW YORK ONLY",
+        lblGrowth: "AUDITED CAPITAL GROWTH",
+        calDays: ["MON", "TUE", "WED", "THU", "FRI"],
+        calNote: "Active filter: Eliminates London session losses",
+        calDiscipline: "Audited Consistency",
+        ctaTitle: "Official Global Launch",
+        ctaDate: "NOVEMBER 30TH · 9:00 PM (SPAIN TIME)",
+        ctaDiscount: "EXCLUSIVE BLACK FRIDAY DISCOUNT UNTIL DECEMBER 6TH",
+        ctaBtn: "👉 Click the Link in Bio",
+        ctaNote: "Lock in your early-bird launch pricing before December 6th",
+        audioVoiceSrc: "../../scratch/promo_01/audio/promo_01_en_master_voice.mp3",
+        duration: 36.41,
+        scenesTimeline: [
+          { time: 0.0, scene: 'hook' },
+          { time: 5.56, scene: 'leak' },
+          { time: 12.78, scene: 'calendar' },
+          { time: 24.70, scene: 'cta' }
+        ]
+      }
+    };
+
+    const currentI18n = I18N[LANG] || I18N.es;
+
+    // Apply i18n text
+    document.getElementById('header-badge-text').textContent = currentI18n.headerBadge;
+    document.getElementById('hook-badge').textContent = currentI18n.hookBadge;
+    document.getElementById('hook-title').innerHTML = currentI18n.hookTitle;
+    document.getElementById('hook-desc-sub').textContent = currentI18n.hookDescSub;
+    document.getElementById('hook-desc-main').textContent = currentI18n.hookDescMain;
+    document.getElementById('hook-stat-loss-title').textContent = currentI18n.hookStatLossTitle;
+    document.getElementById('hook-stat-loss-desc').textContent = currentI18n.hookStatLossDesc;
+    document.getElementById('hook-stat-win-title').textContent = currentI18n.hookStatWinTitle;
+    document.getElementById('hook-stat-win-desc').textContent = currentI18n.hookStatWinDesc;
+    document.getElementById('leak-heading').textContent = currentI18n.leakHeading;
+    document.getElementById('leak-subheading').textContent = currentI18n.leakSubheading;
+    document.getElementById('leak-badge').textContent = currentI18n.leakBadge;
+    document.getElementById('lbl-ny').textContent = currentI18n.lblNy;
+    document.getElementById('lbl-ny-badge').textContent = currentI18n.lblNyBadge;
+    document.getElementById('desc-ny').textContent = currentI18n.descNy;
+    document.getElementById('lbl-london').textContent = currentI18n.lblLondon;
+    document.getElementById('lbl-london-badge').textContent = currentI18n.lblLondonBadge;
+    document.getElementById('desc-london').textContent = currentI18n.descLondon;
+    document.getElementById('leak-summary-text').textContent = currentI18n.leakSummary;
+    document.getElementById('leak-drained-badge').textContent = currentI18n.leakDrainedBadge;
+    document.getElementById('cal-heading').textContent = currentI18n.calHeading;
+    document.getElementById('cal-subheading').textContent = currentI18n.calSubheading;
+    document.getElementById('cal-filter-text').textContent = currentI18n.calFilter;
+    document.getElementById('lbl-growth').textContent = currentI18n.lblGrowth;
+    document.getElementById('cal-note').textContent = currentI18n.calNote;
+    document.getElementById('cal-discipline').textContent = currentI18n.calDiscipline;
+    if (currentI18n.calDays && currentI18n.calDays.length === 5) {
+      for (let d = 0; d < 5; d++) {
+        const elDay = document.getElementById(`day-${d}`);
+        if (elDay) elDay.textContent = currentI18n.calDays[d];
+      }
+    }
+    document.getElementById('cta-title').textContent = currentI18n.ctaTitle;
+    document.getElementById('cta-date').textContent = currentI18n.ctaDate;
+    document.getElementById('cta-discount').textContent = currentI18n.ctaDiscount;
+    document.getElementById('cta-btn').textContent = currentI18n.ctaBtn;
+    document.getElementById('cta-footer-note').textContent = currentI18n.ctaNote;
+
+    const elVoice = document.getElementById('audio-voice');
+    const elMusic = document.getElementById('audio-music');
+    const elTimer = document.getElementById('video-timer');
+    const elBtnPlay = document.getElementById('btn-play');
+    const elBtnPlayIcon = document.getElementById('btn-play-icon');
+
+    elVoice.src = currentI18n.audioVoiceSrc;
+    const duration = currentI18n.duration;
+
+    const scenes = {
+      hook: document.getElementById('scene-hook'),
+      leak: document.getElementById('scene-leak'),
+      calendar: document.getElementById('scene-calendar'),
+      cta: document.getElementById('scene-cta')
+    };
+
+    let activeScene = 'hook';
+    let isPlaying = false;
+
+    // Gentle Ambient Glow Pulse
+    gsap.to(['#orb-emerald', '#orb-cyan', '#orb-rose'], {
+      scale: 1.06,
+      opacity: 0.85,
+      duration: 5,
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut'
+    });
+
+    // Ultra-Snappy 2D Scene Switcher (Zero-Ghosting, Instant Response)
+    function showScene(sceneKey) {
+      if (activeScene === sceneKey) return;
+      const outgoing = scenes[activeScene];
+      const incoming = scenes[sceneKey];
+      activeScene = sceneKey; // Lock immediately
+
+      gsap.killTweensOf(Object.values(scenes));
+
+      // Instantly hide all other scenes (prevents any overlapping ghosting or translucent blending)
+      Object.keys(scenes).forEach(k => {
+        if (k !== sceneKey) {
+          scenes[k].classList.add('hidden');
+          gsap.set(scenes[k], { opacity: 1, scale: 1, y: 0, zIndex: 0 });
+        }
+      });
+
+      // Snap incoming scene into view with crisp, instant micro-scale (0.16s)
+      incoming.classList.remove('hidden');
+      incoming.style.zIndex = "10";
+      gsap.fromTo(incoming, {
+        opacity: 0,
+        scale: 0.97
+      }, {
+        duration: 0.16,
+        opacity: 1,
+        scale: 1,
+        ease: 'power2.out'
+      });
+
+      // If Calendar scene, animate the equity curve drawing
+      if (sceneKey === 'calendar') {
+        const line = document.getElementById('equity-line');
+        if (line) {
+          gsap.fromTo(line, { strokeDasharray: 1000, strokeDashoffset: 1000 }, { strokeDashoffset: 0, duration: 1.0, ease: 'power2.out' });
+        }
+      }
+    }
+
+    function updateTick(currentTime) {
+      const t = Math.min(currentTime, duration);
+      const min = Math.floor(t / 60).toString().padStart(2, '0');
+      const sec = Math.floor(t % 60).toString().padStart(2, '0');
+      elTimer.textContent = `${min}:${sec} / 00:${Math.floor(duration)}`;
+
+      // Determine current scene
+      let curBlock = currentI18n.scenesTimeline[0];
+      for (let i = 0; i < currentI18n.scenesTimeline.length; i++) {
+        if (t >= currentI18n.scenesTimeline[i].time) {
+          curBlock = currentI18n.scenesTimeline[i];
+        }
+      }
+
+      showScene(curBlock.scene);
+    }
+
+    window.togglePlayback = function() {
+      if (isPlaying) {
+        elVoice.pause();
+        elMusic.pause();
+        isPlaying = false;
+        elBtnPlayIcon.className = "fa-solid fa-play";
+      } else {
+        elMusic.volume = 0.18;
+        elVoice.volume = 1.0;
+        elVoice.play().catch(e => console.log(e));
+        elMusic.play().catch(e => console.log(e));
+        isPlaying = true;
+        elBtnPlayIcon.className = "fa-solid fa-pause";
+
+        function step() {
+          if (!isPlaying) return;
+          updateTick(elVoice.currentTime);
+          if (elVoice.currentTime >= duration || elVoice.ended) {
+            isPlaying = false;
+            elBtnPlayIcon.className = "fa-solid fa-play";
+            return;
+          }
+          requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+    };
+
+    // Public hook for Playwright frame-by-frame seeking (deterministic recording)
+    window.seekTime = function(targetSeconds) {
+      updateTick(targetSeconds);
+    };
+
+    // Initial render
+    updateTick(0.0);
+  </script>
+</body>
+</html>

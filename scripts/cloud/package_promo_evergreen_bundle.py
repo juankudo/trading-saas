@@ -1,0 +1,70 @@
+"""
+Empaquetador Ultra-Ligero para Google Colab — AsTrade Promo Evergreen
+Empaqueta todo lo necesario para filmar y renderizar en la nube en 'astrade_promo_evergreen_bundle.zip'
+"""
+
+import os
+import zipfile
+
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+ZIP_NAME = os.path.join(BASE_DIR, "astrade_promo_evergreen_bundle.zip")
+
+INCLUDE_FILES = [
+    "content/templates/promo_evergreen_style.html",
+    "media/video1_assets/music/happy-beats-business-moves-vol-1-by-ende-dot-app.mp3",
+    "scripts/render/render_promo_evergreen.py",
+    "scripts/cloud/remote_runner_promo_evergreen.py"
+]
+
+INCLUDE_DIRS = [
+    "scratch/promo_evergreen",
+    "assets/logo"
+]
+
+def main():
+    if os.path.exists(ZIP_NAME):
+        try:
+            os.remove(ZIP_NAME)
+        except Exception:
+            pass
+
+    file_count = 0
+    total_bytes = 0
+
+    print("=" * 70)
+    print("📦 EMPAQUETANDO BUNDLE PARA GOOGLE COLAB — PROMO EVERGREEN")
+    print("=" * 70)
+
+    with zipfile.ZipFile(ZIP_NAME, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
+        for rel_file in INCLUDE_FILES:
+            full_path = os.path.join(BASE_DIR, rel_file)
+            if os.path.exists(full_path):
+                zf.write(full_path, arcname=rel_file)
+                file_count += 1
+                total_bytes += os.path.getsize(full_path)
+                print(f"  + [FILE] {rel_file}")
+
+        for rel_dir in INCLUDE_DIRS:
+            full_dir = os.path.join(BASE_DIR, rel_dir)
+            if not os.path.exists(full_dir):
+                continue
+            for root, dirs, files in os.walk(full_dir):
+                for f in files:
+                    if f.endswith(".pyc") or "__pycache__" in root or f.endswith(".tmp") or f.endswith(".webm"):
+                        continue
+                    full_f = os.path.join(root, f)
+                    arc = os.path.relpath(full_f, BASE_DIR)
+                    zf.write(full_f, arcname=arc)
+                    file_count += 1
+                    total_bytes += os.path.getsize(full_f)
+                    print(f"  + [DIR]  {arc}")
+
+    zip_mb = os.path.getsize(ZIP_NAME) / (1024 * 1024)
+    print("\n" + "─" * 70)
+    print(f"✅ Paquete creado con éxito: {ZIP_NAME}")
+    print(f"📁 Total de archivos: {file_count}")
+    print(f"📦 Tamaño total: {zip_mb:.2f} MB")
+    print("=" * 70)
+
+if __name__ == "__main__":
+    main()

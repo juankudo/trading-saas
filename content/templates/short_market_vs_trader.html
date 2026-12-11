@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0">
+  <title>AsTrade Short — Market VS Trader</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- GSAP Animation Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800;900&family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* Strict Zero-Blur Contract: NO blur filters */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      filter: none !important;
+      backdrop-filter: none !important;
+    }
+
+    body {
+      width: 1080px;
+      height: 1920px;
+      background: radial-gradient(circle at 50% 35%, #1e293b 0%, #090d16 85%);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow: hidden;
+      user-select: none;
+      position: relative;
+    }
+
+    /* Safe Zone Frame: x: 60..940px, y: 180..1310px */
+    .safe-container {
+      position: absolute;
+      top: 180px;
+      left: 60px;
+      width: 880px;
+      height: 1130px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+    }
+
+    /* Typography floors: Headlines >= 74px, KPIs >= 88px, body/subtitles/labels >= 40px */
+    .headline-main {
+      max-width: 800px;
+      font-size: 76px;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .kpi-number {
+      font-size: 92px;
+      font-weight: 900;
+      font-family: 'JetBrains Mono', monospace;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .subtitle-label {
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      text-align: center;
+    }
+
+    /* Subtitles Container (Safe zone: y: 1160..1300px) */
+    .karaoke-bar {
+      position: absolute;
+      bottom: 600px;
+      left: 140px;
+      width: 800px;
+      min-height: 130px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 3px solid rgba(16, 185, 129, 0.5);
+      border-radius: 28px;
+      padding: 16px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 50;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+    }
+
+    .karaoke-word {
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #94a3b8;
+      display: inline-block;
+      margin: 0 8px;
+      transition: color 0.08s ease, transform 0.08s ease;
+    }
+
+    .karaoke-word.active {
+      color: #10b981;
+      transform: scale(1.08);
+      font-weight: 900;
+      text-shadow: 0 0 12px rgba(16, 185, 129, 0.8);
+    }
+
+    .karaoke-word.spoken {
+      color: #f8fafc;
+    }
+
+    /* Scene Container */
+    .scene-view {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 190px;
+    }
+
+    .scene-view.active {
+      display: flex;
+    }
+
+    /* Boxing Ring SVG Visuals */
+    .ring-canvas {
+      width: 800px;
+      height: 620px;
+      border-radius: 32px;
+      background: radial-gradient(circle at center, #334155 0%, #1e293b 100%);
+      border: 4px solid #475569;
+      position: relative;
+      overflow: hidden;
+      margin-top: 24px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Boxing Ropes */
+    .ring-rope {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: #ef4444;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+    .rope-1 { top: 120px; }
+    .rope-2 { top: 220px; background: #3b82f6; }
+    .rope-3 { top: 320px; background: #ffffff; }
+
+    /* Punch Hit Flash */
+    #punch-impact-flash {
+      position: absolute;
+      inset: 0;
+      background: rgba(239, 68, 68, 0.4);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 30;
+    }
+
+    /* Punch Star Explosion SVG */
+    #hit-spark {
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 35;
+      transform: translate(-50%, -50%) scale(0.5);
+    }
+
+    /* UI Capture Frame */
+    .ui-panel-card {
+      width: 800px;
+      height: 600px;
+      background: #111827;
+      border: 3px solid #10b981;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ui-panel-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Ambient Glow & Grid -->
+  <div class="absolute inset-0 bg-[#090d16] overflow-hidden pointer-events-none">
+    <div class="absolute -top-[200px] left-1/2 -translate-x-1/2 w-[900px] height-[500px] bg-emerald-500/10 rounded-full"></div>
+    <div class="absolute top-[800px] -left-[200px] w-[600px] h-[600px] bg-teal-500/10 rounded-full"></div>
+  </div>
+
+  <!-- Red Punch Hit Flash Overlay -->
+  <div id="punch-impact-flash"></div>
+
+  <!-- Persistent AsTrade Brand Badge -->
+  <svg data-brand="astrade" width="64" height="64" viewBox="0 0 64 64" style="position: absolute; top: 190px; left: 70px; z-index: 40;" aria-hidden="true" data-decorative="true">
+    <defs>
+      <linearGradient id="app_astrade_grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#10b981" />
+        <stop offset="100%" stop-color="#06b6d4" />
+      </linearGradient>
+    </defs>
+    <rect width="64" height="64" rx="16" fill="url(#app_astrade_grad)" />
+    <path d="M19 46L32 18L45 46H37.5L32 34L26.5 46H19Z" fill="#090d16" />
+  </svg>
+
+  <!-- Hit Spark Star Graphic -->
+  <svg id="hit-spark" viewBox="0 0 100 100">
+    <polygon points="50,0 62,35 98,35 68,57 79,92 50,70 21,92 32,57 2,35 38,35" fill="#facc15" stroke="#ef4444" stroke-width="4"/>
+  </svg>
+
+  <!-- ============================================================ -->
+  <!-- SCENE 1: HOOK BEATDOWN (0s .. 2.8s) -->
+  <!-- ============================================================ -->
+  <div id="scene-hook_beatdown" class="scene-view active">
+    <div class="w-[800px] flex items-center justify-between mb-4">
+      <div class="flex items-center gap-3 bg-red-950/80 border-2 border-red-500/60 px-5 py-2.5 rounded-2xl">
+        <span class="w-4 h-4 rounded-full bg-red-500 animate-pulse"></span>
+        <span class="text-red-300 font-extrabold text-[40px] tracking-wide uppercase">ROUND 1</span>
+      </div>
+      <span class="text-gray-400 font-mono text-[40px] font-bold">VS TRADING MARKET</span>
+    </div>
+
+    <h1 class="headline-main text-white drop-shadow-lg" id="hook-title">
+      ¿EL MERCADO<br><span class="text-red-500">NOQUEÓ</span><br>TU CUENTA?
+    </h1>
+
+    <!-- Boxing Ring Stage -->
+    <div class="ring-canvas">
+      <div class="ring-rope rope-1"></div>
+      <div class="ring-rope rope-2"></div>
+      <div class="ring-rope rope-3"></div>
+
+      <!-- Left Boxer: MARKET -->
+      <div id="boxer-market" class="absolute bottom-6 left-12 flex flex-col items-center">
+        <div class="bg-red-600 text-white font-black text-[40px] px-4 py-1 rounded-xl mb-2 shadow-md">
+          MARKET
+        </div>
+        <svg width="220" height="280" viewBox="0 0 100 130">
+          <!-- Boxer Body -->
+          <circle cx="50" cy="35" r="22" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
+          <path d="M50 20 Q55 12 65 18" stroke="#334155" stroke-width="3" fill="none"/>
+          <path d="M25 58 Q50 65 75 58 L70 120 L30 120 Z" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+          <!-- Gloves -->
+          <g id="market-glove">
+            <circle cx="82" cy="50" r="16" fill="#ef4444" stroke="#991b1b" stroke-width="3"/>
+            <rect x="74" y="58" width="16" height="8" rx="3" fill="#ffffff"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Right Boxer: TRADER (Ponke Monkey) -->
+      <div id="boxer-trader" class="absolute bottom-6 right-12 flex flex-col items-center">
+        <!-- Overhead "NEW ACCOUNT" glowing popup -->
+        <div id="badge-new-account" class="opacity-0 bg-emerald-500 text-gray-950 font-black text-[40px] px-5 py-1.5 rounded-2xl mb-2 shadow-lg border-2 border-white animate-bounce">
+          NEW ACCOUNT 🔥
+        </div>
+        <div class="bg-amber-500 text-gray-950 font-black text-[40px] px-4 py-1 rounded-xl mb-2 shadow-md">
+          TRADER
+        </div>
+        <svg id="trader-avatar-svg" width="220" height="280" viewBox="0 0 100 130">
+          <!-- Monkey head / body -->
+          <ellipse cx="50" cy="45" rx="32" ry="28" fill="#d97706" stroke="#78350f" stroke-width="3"/>
+          <!-- Mouth -->
+          <ellipse id="trader-mouth" cx="50" cy="55" rx="22" ry="10" fill="#f87171" stroke="#991b1b" stroke-width="2"/>
+          <!-- Smug Eyes -->
+          <circle cx="38" cy="40" r="4" fill="#0f172a"/>
+          <circle cx="62" cy="40" r="4" fill="#0f172a"/>
+          <!-- Body -->
+          <path d="M20 74 Q50 82 80 74 L75 125 L25 125 Z" fill="#b45309" stroke="#78350f" stroke-width="3"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCENE 2: BELL PIVOT (2.8s .. 7.5s) -->
+  <!-- ============================================================ -->
+  <div id="scene-bell_pivot" class="scene-view">
+    <div class="flex items-center gap-4 bg-emerald-950/80 border-2 border-emerald-500 px-6 py-2 rounded-2xl mb-4">
+      <i class="fa-solid fa-bell text-amber-400 text-[40px] animate-bounce"></i>
+      <span class="text-emerald-300 font-extrabold text-[40px] uppercase">EL CONTRAATAQUE COMIENZA</span>
+    </div>
+
+    <h1 class="headline-main text-white drop-shadow-md" id="bell-title">
+      DEJA DE OPERAR <span class="text-red-400">A CIEGAS</span>
+    </h1>
+
+    <div class="w-[800px] h-[620px] bg-gradient-to-b from-gray-900 to-gray-950 border-3 border-emerald-500/70 rounded-3xl mt-6 p-8 flex flex-col items-center justify-center text-center shadow-2xl relative overflow-hidden">
+      <!-- AsTrade Brand Logo -->
+      <div class="flex items-center gap-4 mb-6">
+        <div class="w-20 h-20 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center shadow-lg shadow-emerald-500/30">
+          <i class="fa-solid fa-shield-halved text-gray-950 text-[48px]"></i>
+        </div>
+        <span class="font-extrabold text-[64px] tracking-tight bg-gradient-to-r from-emerald-400 to-teal-300 bg-clip-text text-transparent">
+          AsTrade
+        </span>
+      </div>
+
+      <div class="bg-gray-800/90 border border-emerald-500/50 rounded-2xl p-6 w-full text-center">
+        <p class="subtitle-label text-emerald-400 font-bold mb-2">
+          SISTEMA PROFESIONAL ANTI-QUIEBRE
+        </p>
+        <p class="text-gray-300 text-[40px] font-medium leading-snug">
+          Blindaje de Cuentas de Fondeo · Lotaje Exacto · Métricas Reales
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCENE 3: PILLAR DRAWDOWN (7.5s .. 12.1s) -->
+  <!-- ============================================================ -->
+  <div id="scene-pillar_drawdown" class="scene-view">
+    <div class="flex items-center gap-3 bg-emerald-950/80 border border-emerald-500/50 px-5 py-1.5 rounded-xl mb-3">
+      <i class="fa-solid fa-shield-cat text-emerald-400 text-[40px]"></i>
+      <span class="text-emerald-300 font-bold text-[40px] uppercase">PILAR 1: ANTI-DRAWDOWN</span>
+    </div>
+
+    <h1 class="headline-main text-white" id="drawdown-title">
+      CONTROL DE<br><span class="text-emerald-400">DRAWDOWN</span>
+    </h1>
+
+    <div class="ui-panel-card">
+      <img id="img-drawdown" src="../../scratch/short_market_vs_trader/ui_assets/ui_drawdown_rules.png" alt="Drawdown Rules UI">
+    </div>
+
+    <div class="w-[800px] flex items-center justify-between mt-3 px-2">
+      <span class="bg-gray-800 border border-gray-700 text-gray-200 text-[40px] font-bold px-4 py-1.5 rounded-xl">
+        <i class="fa-solid fa-check text-emerald-400 mr-2"></i>Fondeo Reglas 5%
+      </span>
+      <span class="bg-gray-800 border border-gray-700 text-gray-200 text-[40px] font-bold px-4 py-1.5 rounded-xl">
+        <i class="fa-solid fa-check text-emerald-400 mr-2"></i>Drawdown Máximo 10%
+      </span>
+      <span class="bg-emerald-950 border border-emerald-500 text-emerald-300 text-[40px] font-bold px-4 py-1.5 rounded-xl">
+        <i class="fa-solid fa-lock mr-2"></i>Anti-Quiebre
+      </span>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCENE 4: PILLAR CALCULATOR (12.1s .. 17.1s) -->
+  <!-- ============================================================ -->
+  <div id="scene-pillar_calculator" class="scene-view">
+    <div class="flex items-center gap-3 bg-emerald-950/80 border border-emerald-500/50 px-5 py-1.5 rounded-xl mb-3">
+      <i class="fa-solid fa-calculator text-emerald-400 text-[40px]"></i>
+      <span class="text-emerald-300 font-bold text-[40px] uppercase">PILAR 2: GESTIÓN DE RIESGO</span>
+    </div>
+
+    <h1 class="headline-main text-white" id="calculator-title">
+      CALCULADORA DE <span class="text-emerald-400">LOTAJE PRO</span>
+    </h1>
+
+    <div class="ui-panel-card">
+      <img id="img-calculator" src="../../scratch/short_market_vs_trader/ui_assets/ui_calculator_pro.png" alt="Lot Calculator UI">
+    </div>
+
+    <div class="w-[800px] flex items-center justify-between mt-3 px-2">
+      <span class="bg-gray-800 border border-gray-700 text-gray-200 text-[40px] font-bold px-4 py-1.5 rounded-xl">
+        <i class="fa-solid fa-bolt text-amber-400 mr-2"></i>Cálculo en &lt; 2s
+      </span>
+      <span class="bg-gray-800 border border-gray-700 text-gray-200 text-[40px] font-bold px-4 py-1.5 rounded-xl">
+        <i class="fa-solid fa-crosshairs text-red-400 mr-2"></i>Stop Loss Blindado
+      </span>
+      <span class="bg-emerald-950 border border-emerald-500 text-emerald-300 text-[40px] font-bold px-4 py-1.5 rounded-xl">
+        <i class="fa-solid fa-bullseye mr-2"></i>Take Profit R:R
+      </span>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCENE 5: PILLAR JOURNAL (17.1s .. 22.0s) -->
+  <!-- ============================================================ -->
+  <div id="scene-pillar_journal" class="scene-view">
+    <div class="flex items-center gap-3 bg-emerald-950/80 border border-emerald-500/50 px-5 py-1.5 rounded-xl mb-3">
+      <i class="fa-solid fa-chart-line text-emerald-400 text-[40px]"></i>
+      <span class="text-emerald-300 font-bold text-[40px] uppercase">PILAR 3: ANALÍTICA AVANZADA</span>
+    </div>
+
+    <h1 class="headline-main text-white" id="journal-title">
+      BITÁCORA <span class="text-emerald-400">EN VIVO</span>
+    </h1>
+
+    <div class="ui-panel-card">
+      <img id="img-journal" src="../../scratch/short_market_vs_trader/ui_assets/ui_journal_analytics.png" alt="Journal Analytics UI">
+    </div>
+
+    <div class="w-[800px] flex items-center justify-between mt-3 px-2">
+      <span class="bg-gray-800 border border-gray-700 text-gray-200 text-[40px] font-bold px-4 py-1.5 rounded-xl">
+        <i class="fa-solid fa-percent text-emerald-400 mr-2"></i>Win Rate Real
+      </span>
+      <span class="bg-gray-800 border border-gray-700 text-gray-200 text-[40px] font-bold px-4 py-1.5 rounded-xl">
+        <i class="fa-solid fa-scale-balanced text-teal-400 mr-2"></i>Profit Factor
+      </span>
+      <span class="bg-emerald-950 border border-emerald-500 text-emerald-300 text-[40px] font-bold px-4 py-1.5 rounded-xl">
+        <i class="fa-solid fa-chart-area mr-2"></i>Curva de Equidad
+      </span>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCENE 6: PILLAR BACKTESTING (22.0s .. 26.7s) -->
+  <!-- ============================================================ -->
+  <div id="scene-pillar_backtesting" class="scene-view">
+    <div class="flex items-center gap-3 bg-emerald-950/80 border border-emerald-500/50 px-5 py-1.5 rounded-xl mb-3">
+      <i class="fa-solid fa-flask-vial text-emerald-400 text-[40px]"></i>
+      <span class="text-emerald-300 font-bold text-[40px] uppercase">PILAR 4: LABORATORIO PRO</span>
+    </div>
+
+    <h1 class="headline-main text-white" id="backtesting-title">
+      LABORATORIO DE <span class="text-emerald-400">BACKTESTING</span>
+    </h1>
+
+    <div class="ui-panel-card">
+      <img id="img-backtesting" src="../../scratch/short_market_vs_trader/ui_assets/ui_backtesting_lab.png" alt="Backtesting Lab UI">
+    </div>
+
+    <div class="w-[800px] flex items-center justify-between mt-3 px-2">
+      <span class="bg-gray-800 border border-gray-700 text-gray-200 text-[40px] font-bold px-4 py-1.5 rounded-xl">
+        <i class="fa-solid fa-vial text-indigo-400 mr-2"></i>Auditoría Setups
+      </span>
+      <span class="bg-gray-800 border border-gray-700 text-gray-200 text-[40px] font-bold px-4 py-1.5 rounded-xl">
+        <i class="fa-solid fa-money-bill-transfer text-emerald-400 mr-2"></i>Profit Split
+      </span>
+      <span class="bg-emerald-950 border border-emerald-500 text-emerald-300 text-[40px] font-bold px-4 py-1.5 rounded-xl">
+        <i class="fa-solid fa-sack-dollar mr-2"></i>Simulador Payout
+      </span>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCENE 7: KNOCKOUT CTA (26.7s .. END) -->
+  <!-- ============================================================ -->
+  <div id="scene-knockout_cta" class="scene-view">
+    <div class="flex items-center gap-4 bg-red-600 text-white font-black text-[42px] px-8 py-2 rounded-2xl mb-4 shadow-xl shadow-red-600/40 animate-pulse">
+      ¡K.O. AL MERCADO! 🏆
+    </div>
+
+    <h1 class="headline-main text-white mb-2" id="cta-title">
+      DOMINA TU <span class="text-emerald-400">TRADING</span>
+    </h1>
+
+    <div class="w-[800px] bg-gradient-to-b from-gray-900 to-gray-950 border-3 border-emerald-500 rounded-3xl p-8 flex flex-col items-center justify-center text-center shadow-2xl mt-4">
+      <div class="flex items-center gap-3 mb-4">
+        <i class="fa-solid fa-shield-halved text-emerald-400 text-[48px]"></i>
+        <span class="text-white font-black text-[56px] tracking-tight">AsTrade</span>
+      </div>
+
+      <!-- Offer Box -->
+      <div class="bg-emerald-950/90 border-2 border-emerald-400 rounded-2xl p-6 w-full mb-6">
+        <p id="cta-trial" class="text-emerald-300 font-extrabold text-[44px] leading-tight mb-2">7 DÍAS GRATIS</p>
+        <p class="text-white font-mono text-[40px] mb-2">($0 HOY)</p>
+        <p class="text-amber-400 font-black text-[48px] uppercase tracking-wide">
+          + 20% OFF EXCLUSIVO
+        </p>
+      </div>
+
+      <!-- Domain Button -->
+      <div class="w-full bg-gradient-to-r from-emerald-500 to-teal-400 text-gray-950 font-black text-[46px] py-4 rounded-2xl shadow-xl flex items-center justify-center gap-3">
+        <span>astradehub.com</span>
+        <i class="fa-solid fa-arrow-right text-[40px]"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- KARAOKE SUBTITLE BAR (Safe Zone: y: 1160..1300px) -->
+  <!-- ============================================================ -->
+  <div class="karaoke-bar" id="karaoke-container">
+    <div id="karaoke-text-wrapper" class="flex flex-wrap items-center justify-center">
+      <!-- Words injected dynamically via JS -->
+    </div>
+  </div>
+
+  <script>
+    // URL Params: ?lang=es | ?lang=en
+    const urlParams = new URLSearchParams(window.location.search);
+    const activeLang = urlParams.get('lang') === 'en' ? 'en' : 'es';
+    document.documentElement.lang = activeLang;
+
+    // Localized Text Strings
+    if (activeLang === 'en') {
+      document.getElementById('hook-title').innerHTML = 'DID THE MARKET<br><span class="text-red-500">KNOCK OUT</span><br>YOUR ACCOUNT?';
+      document.getElementById('bell-title').innerHTML = 'STOP TRADING<br><span class="text-red-400">BLIND</span>';
+      document.getElementById('drawdown-title').innerHTML = 'DRAWDOWN<br><span class="text-emerald-400">CONTROL</span>';
+      document.getElementById('calculator-title').innerHTML = 'LOT SIZE<br><span class="text-emerald-400">CALCULATOR PRO</span>';
+      document.getElementById('journal-title').innerHTML = 'LIVE <span class="text-emerald-400">ANALYTICS JOURNAL</span>';
+      document.getElementById('backtesting-title').innerHTML = 'BACKTESTING<br><span class="text-emerald-400">LAB PRO</span>';
+      document.getElementById('cta-title').innerHTML = 'MASTER YOUR <span class="text-emerald-400">TRADING</span>';
+
+      // Switch to English captured images if present
+      const imgPrefix = '../../scratch/short_market_vs_trader/ui_assets/en/';
+      document.getElementById('img-drawdown').src = imgPrefix + 'ui_drawdown_rules.png';
+      document.getElementById('img-calculator').src = imgPrefix + 'ui_calculator_pro.png';
+      document.getElementById('img-journal').src = imgPrefix + 'ui_journal_analytics.png';
+      document.getElementById('img-backtesting').src = imgPrefix + 'ui_backtesting_lab.png';
+      const ctaTrial = document.getElementById('cta-trial');
+      if (ctaTrial) ctaTrial.innerText = '7 DAYS FREE TRIAL';
+    }
+
+    // Default Fallback Manifest (matching generate_short_market_vs_trader_audio.py)
+    let manifest = null;
+    const sceneIds = [
+      "hook_beatdown",
+      "bell_pivot",
+      "pillar_drawdown",
+      "pillar_calculator",
+      "pillar_journal",
+      "pillar_backtesting",
+      "knockout_cta"
+    ];
+
+    // Master Timeline State
+    let currentTimeSec = 0;
+    let activeSceneId = "hook_beatdown";
+
+    // Load Manifest
+    async function initManifest() {
+      try {
+        const resp = await fetch('../../scratch/short_market_vs_trader/audio/manifest_short_mvt.json');
+        if (resp.ok) {
+          manifest = await resp.json();
+        }
+      } catch (e) {
+        console.warn("Could not fetch manifest, using embedded default timeline", e);
+      }
+    }
+    initManifest();
+
+    // Deterministic Seek API: window.seekTime(seconds)
+    window.seekTime = function(t) {
+      currentTimeSec = Math.max(0, t);
+      const track = (manifest && manifest[activeLang]) ? manifest[activeLang] : null;
+      const scenes = track ? track.scenes : null;
+
+      // Determine active scene
+      let currentScene = null;
+      if (scenes) {
+        for (const s of scenes) {
+          if (currentTimeSec >= s.start_sec && currentTimeSec <= s.end_sec) {
+            currentScene = s;
+            break;
+          }
+        }
+        if (!currentScene && currentTimeSec >= scenes[scenes.length - 1].end_sec) {
+          currentScene = scenes[scenes.length - 1];
+        }
+      } else {
+        // Fallback timing: ~4.5s per scene
+        const idx = Math.min(sceneIds.length - 1, Math.floor(currentTimeSec / 4.8));
+        currentScene = { id: sceneIds[idx], start_sec: idx * 4.8, end_sec: (idx + 1) * 4.8, cues: [] };
+      }
+
+      if (!currentScene) return;
+
+      activeSceneId = currentScene.id;
+
+      // Switch active scene DOM
+      sceneIds.forEach(id => {
+        const el = document.getElementById('scene-' + id);
+        if (el) {
+          if (id === activeSceneId) {
+            el.classList.add('active');
+          } else {
+            el.classList.remove('active');
+          }
+        }
+      });
+
+      // Special Animation in Hook Beatdown: Rhythmic Punches at 0.65s, 1.45s, 2.30s
+      if (activeSceneId === 'hook_beatdown') {
+        const flash = document.getElementById('punch-impact-flash');
+        const spark = document.getElementById('hit-spark');
+        const glove = document.getElementById('market-glove');
+        const mouth = document.getElementById('trader-mouth');
+        const traderAvatar = document.getElementById('boxer-trader');
+        const newAccountBadge = document.getElementById('badge-new-account');
+
+        const punchMoments = [0.65, 1.45, 2.30];
+        let isHit = false;
+
+        for (const pt of punchMoments) {
+          if (currentTimeSec >= pt && currentTimeSec < pt + 0.16) {
+            isHit = true;
+            break;
+          }
+        }
+
+        if (isHit) {
+          if (flash) flash.style.opacity = '0.6';
+          if (spark) {
+            spark.style.opacity = '1';
+            spark.style.left = '720px';
+            spark.style.top = '480px';
+            spark.style.transform = 'translate(-50%, -50%) scale(1.4)';
+          }
+          if (glove) glove.setAttribute('transform', 'translate(60, -10)');
+          if (traderAvatar) traderAvatar.style.transform = 'translateX(25px) rotate(8deg)';
+          if (mouth) mouth.setAttribute('ry', '18');
+        } else {
+          if (flash) flash.style.opacity = '0';
+          if (spark) spark.style.opacity = '0';
+          if (glove) glove.setAttribute('transform', 'translate(0, 0)');
+          if (traderAvatar) traderAvatar.style.transform = 'none';
+          if (mouth) mouth.setAttribute('ry', '10');
+        }
+
+        // Show "NEW ACCOUNT" badge on second punch onward
+        if (newAccountBadge) {
+          if (currentTimeSec >= 1.45) {
+            newAccountBadge.style.opacity = '1';
+          } else {
+            newAccountBadge.style.opacity = '0';
+          }
+        }
+      }
+
+      // Update Subtitles Karaoke
+      updateKaraokeSubtitles(currentScene, currentTimeSec);
+    };
+
+    function updateKaraokeSubtitles(scene, t) {
+      const container = document.getElementById('karaoke-text-wrapper');
+      if (!container || !scene) return;
+
+      const t_ms = Math.round(t * 1000);
+      const cues = scene.cues || [];
+
+      if (!cues.length) {
+        container.innerHTML = `<span class="karaoke-word spoken">${scene.display_text || ''}</span>`;
+        return;
+      }
+
+      // Check if scene cues changed
+      if (container.dataset.sceneId !== scene.id) {
+        container.dataset.sceneId = scene.id;
+        container.innerHTML = cues.map((c, i) => `<span id="kword-${i}" class="karaoke-word">${c.word}</span>`).join('');
+      }
+
+      cues.forEach((c, i) => {
+        const span = document.getElementById('kword-' + i);
+        if (!span) return;
+        if (t_ms >= c.end_ms) {
+          span.className = 'karaoke-word spoken';
+        } else if (t_ms >= c.start_ms && t_ms < c.end_ms) {
+          span.className = 'karaoke-word active';
+        } else {
+          span.className = 'karaoke-word';
+        }
+      });
+    }
+
+    // Live Playback toggle
+    let isPlaying = false;
+    let playInterval = null;
+    window.togglePlayback = function() {
+      if (isPlaying) {
+        clearInterval(playInterval);
+        isPlaying = false;
+      } else {
+        isPlaying = true;
+        const startTime = performance.now();
+        const initialSeek = currentTimeSec;
+        playInterval = setInterval(() => {
+          const elapsed = (performance.now() - startTime) / 1000;
+          window.seekTime(initialSeek + elapsed);
+        }, 1000 / 60);
+      }
+    };
+
+    // Metadata API
+    window.getShortMetadata = function() {
+      const track = (manifest && manifest[activeLang]) ? manifest[activeLang] : null;
+      return {
+        durationSec: track ? track.duration_sec : 34.0,
+        activeSceneId: activeSceneId,
+        sceneCount: sceneIds.length,
+        lang: activeLang
+      };
+    };
+
+    // Initialize at Frame 0
+    window.seekTime(0);
+  </script>
+</body>
+</html>

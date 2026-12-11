@@ -1,0 +1,23 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "introFrames": 0,
+  "outroFrames": 105,
+  "totalFrames": 840,
+  "durationSeconds": 28.0,
+  "audioSrc": "audio/bf_last_hours_master_mix.mp3",
+  "acts": {
+    "urgency": {
+      "startFrame": 0,
+      "durationFrames": 375,
+      "flipLocalFrame": 168
+    },
+    "showcase": {
+      "startFrame": 375,
+      "durationFrames": 360
+    }
+  },
+  "sfxCues": [],
+  "subtitles": []
+}

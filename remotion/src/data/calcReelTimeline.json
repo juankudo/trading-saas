@@ -1,0 +1,207 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "introFrames": 120,
+  "outroFrames": 180,
+  "totalFrames": 1680,
+  "durationSeconds": 56.0,
+  "audioSrc": "audio/master_mix.mp3",
+  "acts": {
+    "problem": {
+      "startFrame": 120,
+      "durationFrames": 510,
+      "errorLocalFrame": 300
+    },
+    "solution": {
+      "startFrame": 630,
+      "durationFrames": 480,
+      "calcLocalFrame": 150
+    },
+    "showcase": {
+      "startFrame": 1110,
+      "durationFrames": 390
+    }
+  },
+  "sfxCues": [
+    { "id": "typing_1", "frame": 165, "file": "keypress-001.wav" },
+    { "id": "sl_error_impact", "frame": 420, "file": "impactPunch_heavy_000.ogg" },
+    { "id": "astrade_transition", "frame": 630, "file": "impactBell_heavy_000.ogg" },
+    { "id": "setups_calc", "frame": 780, "file": "switch30.ogg" },
+    { "id": "copy_click", "frame": 1260, "file": "click1.ogg" }
+  ],
+  "subtitles": [
+    {
+      "id": 1,
+      "act": "problem",
+      "startFrame": 126,
+      "endFrame": 218,
+      "text": "Calcular el lotaje a mano",
+      "words": [
+        { "text": "Calcular", "startFrame": 126, "endFrame": 144 },
+        { "text": "el", "startFrame": 144, "endFrame": 156 },
+        { "text": "lotaje", "startFrame": 156, "endFrame": 178 },
+        { "text": "a", "startFrame": 178, "endFrame": 190 },
+        { "text": "mano", "startFrame": 190, "endFrame": 218 }
+      ]
+    },
+    {
+      "id": 2,
+      "act": "problem",
+      "startFrame": 222,
+      "endFrame": 312,
+      "text": "en varias cuentas distintas",
+      "words": [
+        { "text": "en", "startFrame": 222, "endFrame": 238 },
+        { "text": "varias", "startFrame": 238, "endFrame": 262 },
+        { "text": "cuentas", "startFrame": 262, "endFrame": 286 },
+        { "text": "distintas", "startFrame": 286, "endFrame": 312 }
+      ]
+    },
+    {
+      "id": 3,
+      "act": "problem",
+      "startFrame": 316,
+      "endFrame": 412,
+      "text": "te hace perder tiempo valioso.",
+      "words": [
+        { "text": "te", "startFrame": 316, "endFrame": 330 },
+        { "text": "hace", "startFrame": 330, "endFrame": 348 },
+        { "text": "perder", "startFrame": 348, "endFrame": 370 },
+        { "text": "tiempo", "startFrame": 370, "endFrame": 390 },
+        { "text": "valioso.", "startFrame": 390, "endFrame": 412 }
+      ]
+    },
+    {
+      "id": 4,
+      "act": "problem",
+      "startFrame": 420,
+      "endFrame": 520,
+      "text": "Un error en tu Stop Loss",
+      "words": [
+        { "text": "Un", "startFrame": 420, "endFrame": 434 },
+        { "text": "error", "startFrame": 434, "endFrame": 456 },
+        { "text": "en", "startFrame": 456, "endFrame": 468 },
+        { "text": "tu", "startFrame": 468, "endFrame": 480 },
+        { "text": "Stop", "startFrame": 480, "endFrame": 500 },
+        { "text": "Loss", "startFrame": 500, "endFrame": 520 }
+      ]
+    },
+    {
+      "id": 5,
+      "act": "problem",
+      "startFrame": 524,
+      "endFrame": 620,
+      "text": "dispara el riesgo sin aviso.",
+      "words": [
+        { "text": "dispara", "startFrame": 524, "endFrame": 548 },
+        { "text": "el", "startFrame": 548, "endFrame": 560 },
+        { "text": "riesgo", "startFrame": 560, "endFrame": 584 },
+        { "text": "sin", "startFrame": 584, "endFrame": 598 },
+        { "text": "aviso.", "startFrame": 598, "endFrame": 620 }
+      ]
+    },
+    {
+      "id": 6,
+      "act": "solution",
+      "startFrame": 638,
+      "endFrame": 730,
+      "text": "Con los setups de AsTrade",
+      "words": [
+        { "text": "Con", "startFrame": 638, "endFrame": 652 },
+        { "text": "los", "startFrame": 652, "endFrame": 666 },
+        { "text": "setups", "startFrame": 666, "endFrame": 690 },
+        { "text": "de", "startFrame": 690, "endFrame": 704 },
+        { "text": "AsTrade", "startFrame": 704, "endFrame": 730 }
+      ]
+    },
+    {
+      "id": 7,
+      "act": "solution",
+      "startFrame": 734,
+      "endFrame": 840,
+      "text": "ingresas un solo Stop Loss",
+      "words": [
+        { "text": "ingresas", "startFrame": 734, "endFrame": 760 },
+        { "text": "un", "startFrame": 760, "endFrame": 774 },
+        { "text": "solo", "startFrame": 774, "endFrame": 796 },
+        { "text": "Stop", "startFrame": 796, "endFrame": 818 },
+        { "text": "Loss", "startFrame": 818, "endFrame": 840 }
+      ]
+    },
+    {
+      "id": 8,
+      "act": "solution",
+      "startFrame": 844,
+      "endFrame": 970,
+      "text": "y calculas todas tus cuentas",
+      "words": [
+        { "text": "y", "startFrame": 844, "endFrame": 858 },
+        { "text": "calculas", "startFrame": 858, "endFrame": 890 },
+        { "text": "todas", "startFrame": 890, "endFrame": 916 },
+        { "text": "tus", "startFrame": 916, "endFrame": 938 },
+        { "text": "cuentas", "startFrame": 938, "endFrame": 970 }
+      ]
+    },
+    {
+      "id": 9,
+      "act": "solution",
+      "startFrame": 974,
+      "endFrame": 1098,
+      "text": "en Forex, Metales e Índices.",
+      "words": [
+        { "text": "en", "startFrame": 974, "endFrame": 990 },
+        { "text": "Forex,", "startFrame": 990, "endFrame": 1018 },
+        { "text": "Metales", "startFrame": 1018, "endFrame": 1052 },
+        { "text": "e", "startFrame": 1052, "endFrame": 1064 },
+        { "text": "Índices.", "startFrame": 1064, "endFrame": 1098 }
+      ]
+    },
+    {
+      "id": 10,
+      "act": "showcase",
+      "startFrame": 1118,
+      "endFrame": 1238,
+      "text": "Mira la calculadora real en acción:",
+      "words": [
+        { "text": "Mira", "startFrame": 1118, "endFrame": 1136 },
+        { "text": "la", "startFrame": 1136, "endFrame": 1148 },
+        { "text": "calculadora", "startFrame": 1148, "endFrame": 1182 },
+        { "text": "real", "startFrame": 1182, "endFrame": 1202 },
+        { "text": "en", "startFrame": 1202, "endFrame": 1216 },
+        { "text": "acción:", "startFrame": 1216, "endFrame": 1238 }
+      ]
+    },
+    {
+      "id": 11,
+      "act": "showcase",
+      "startFrame": 1246,
+      "endFrame": 1366,
+      "text": "cada balance con su lotaje exacto",
+      "words": [
+        { "text": "cada", "startFrame": 1246, "endFrame": 1266 },
+        { "text": "balance", "startFrame": 1266, "endFrame": 1292 },
+        { "text": "con", "startFrame": 1292, "endFrame": 1306 },
+        { "text": "su", "startFrame": 1306, "endFrame": 1320 },
+        { "text": "lotaje", "startFrame": 1320, "endFrame": 1344 },
+        { "text": "exacto", "startFrame": 1344, "endFrame": 1366 }
+      ]
+    },
+    {
+      "id": 12,
+      "act": "showcase",
+      "startFrame": 1372,
+      "endFrame": 1488,
+      "text": "y listo para copiar en un clic.",
+      "words": [
+        { "text": "y", "startFrame": 1372, "endFrame": 1384 },
+        { "text": "listo", "startFrame": 1384, "endFrame": 1404 },
+        { "text": "para", "startFrame": 1404, "endFrame": 1422 },
+        { "text": "copiar", "startFrame": 1422, "endFrame": 1444 },
+        { "text": "en", "startFrame": 1444, "endFrame": 1456 },
+        { "text": "un", "startFrame": 1456, "endFrame": 1470 },
+        { "text": "clic.", "startFrame": 1470, "endFrame": 1488 }
+      ]
+    }
+  ]
+}

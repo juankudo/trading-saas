@@ -1,0 +1,52 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "introFrames": 0,
+  "outroFrames": 0,
+  "totalFrames": 570,
+  "durationSeconds": 19.0,
+  "audioSrc": "audio/astrade_memory_vs_data_mix.mp3",
+  "beats": {
+    "s01": {
+      "startFrame": 0,
+      "durationFrames": 95,
+      "videoSrc": "video/memory_vs_data/s01.mp4"
+    },
+    "s02": {
+      "startFrame": 95,
+      "durationFrames": 120,
+      "videoSrc": "video/memory_vs_data/s02.mp4"
+    },
+    "s03": {
+      "startFrame": 215,
+      "durationFrames": 120,
+      "videoSrc": "video/memory_vs_data/s03.mp4"
+    },
+    "s04": {
+      "startFrame": 335,
+      "durationFrames": 120,
+      "videoSrc": "video/memory_vs_data/s04.mp4"
+    },
+    "s05": {
+      "startFrame": 455,
+      "durationFrames": 115,
+      "videoSrc": "video/memory_vs_data/s05.mp4"
+    }
+  },
+  "subtitles": [
+    {
+      "id": 1,
+      "act": "s01",
+      "startFrame": 3,
+      "endFrame": 90,
+      "text": "Tu memoria te miente",
+      "words": [
+        { "text": "Tu", "startFrame": 3, "endFrame": 18 },
+        { "text": "memoria", "startFrame": 19, "endFrame": 42 },
+        { "text": "te", "startFrame": 43, "endFrame": 58 },
+        { "text": "miente", "startFrame": 59, "endFrame": 90 }
+      ]
+    }
+  ]
+}
