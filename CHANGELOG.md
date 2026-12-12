@@ -5,6 +5,26 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/
 
 ---
 
+## [v3.9.49] - 2026-12-12
+
+### Changed
+- **Auditoría visual en vivo de `@astradehub` y recalibración exacta `41/100 -> 88/100` (`ig-profile`):**
+  - Inspeccionado el perfil público `https://www.instagram.com/astradehub/` en modo solo lectura mediante el navegador integrado (verificando avatar, bio visible, falta de posts fijados, destacadas y Stories activas, más recorte/solapamiento de titulares con el ícono ▶ de Reels en el grid).
+  - Recalibrado [AsTrade_IG_Profile_Optimization.md](file:///e:/Users/Juan/Desktop/trading-saas/content/deliverables/social/AsTrade_IG_Profile_Optimization.md) reemplazando las 5 estimaciones conservadoras por puntajes visuales reales (`photo 5/6`, `grid_legibility 5/8`, `pinned_three 0/10`, `highlights 0/8`, `story_presence 0/6`; total **`41/100`** reales y proyección **`88/100`**).
+
+---
+
+## [v3.9.48] - 2026-12-11
+
+### Added
+- **Paquete completo de optimización, auditoría y planificación semanal para `@astradehub` (`ig-profile`, `ig-audit`, `ig-plan`, `ig-human`):**
+  - Perfil de voz maestro creado en `~/.claude/instagram/voice.md` y respaldado en [AsTrade_IG_Voice_Profile.md](file:///e:/Users/Juan/Desktop/trading-saas/content/deliverables/social/AsTrade_IG_Voice_Profile.md) (voz *faceless* directa, estricta Marca Blanca, CTA palabra clave `DATOS`, oferta `7 días gratis ($0 hoy)` en `https://astradehub.com`).
+  - Auditoría de perfil `/100` (`45/100 → 84/100` proyectado) y textos listos para copiar (Campo Nombre `≤ 30` chars, Bio `≤ 150` chars, enlace HTTPS, `3` Reels fijados, `4` Destacadas y regla de portadas `4:5`) en [AsTrade_IG_Profile_Optimization.md](file:///e:/Users/Juan/Desktop/trading-saas/content/deliverables/social/AsTrade_IG_Profile_Optimization.md).
+  - Auditoría cuantitativa real de las `20` publicaciones actuales leídas vía Zapier (solo lectura) en [AsTrade_IG_Content_Audit.md](file:///e:/Users/Juan/Desktop/trading-saas/content/deliverables/social/AsTrade_IG_Content_Audit.md) + bitácora inicial en `~/.claude/instagram/log.md`.
+  - Plan editorial semanal y ronda diaria de `20` min validados con `caption.py`, `detect.py` y `hookscore.py` en `~/.claude/instagram/plan.md` y [AsTrade_IG_Weekly_Plan.md](file:///e:/Users/Juan/Desktop/trading-saas/content/deliverables/social/AsTrade_IG_Weekly_Plan.md).
+
+---
+
 ## [v3.9.47] - 2026-12-11
 
 ### Added
